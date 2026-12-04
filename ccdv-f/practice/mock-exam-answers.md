@@ -10,7 +10,7 @@ Score per topic. Any topic where you missed two or more: rewatch that episode an
 
 **2 — C.** A real forecast prices input and output separately (output tokens cost more per token) and accounts for caching on the repeated prefix. A drops the expensive side; B borrows someone else's traffic shape; D is a guess dressed up as caution.
 
-**3 — A.** Prompt caching works on a stable prefix, which is exactly what a repeated manual is. B replaces fresh answers with stale guesses for 'similar' questions; C breaks the prefix so nothing caches; D is for non-interactive work and makes users wait.
+**3 — A.** Earlier turns don't change, so they are a stable prefix that grows: a rolling breakpoint at the latest turn lets each request read everything before it from cache. B changes what the model sees and loses context; C changes the first block on every request, so nothing after it is ever read back; D makes a live learner wait.
 
 **4 — D.** Multi-step reasoning with latency to spare is what extended thinking is for, and the eval on hard cases tells you whether it paid off. Temperature (A) changes randomness, not reasoning depth; max_tokens alone (B) only lifts the output ceiling; C removes context the reasoning needs.
 
@@ -22,7 +22,7 @@ Score per topic. Any topic where you missed two or more: rewatch that episode an
 
 **6 — C.** Subagents isolate the heavy, independent work and hand back only what the orchestrator needs, which keeps the main context focused. A and B keep the noise that caused the problem; D throws away the evidence.
 
-**7 — A.** Limits that must always hold belong in code, not in the prompt. B is a request the model may ignore; C may reduce loops but guarantees nothing; D fixes the loop by breaking the agent.
+**7 — A.** Where the loop runs follows the constraints: data location, audit and control. Hosted sessions keep history, sandbox state and outputs on the provider's side, which this policy rules out. B ships first and checks compliance later; C asks a prompt to enforce a storage rule it can't control; D drops the tools, the checkpoints and the hour-long work the task needs.
 
 **8 — D.** Irreversible, costly actions get a deterministic gate plus a human for the risky band. A is advice, not a control; B moves the risk to different hours; C throws away the automation that works for most refunds.
 
@@ -30,11 +30,11 @@ Score per topic. Any topic where you missed two or more: rewatch that episode an
 
 ### EP 03 — The Messages API
 
-**9 — A.** Streaming delivers tokens as they're generated, so time-to-first-text drops even though total time doesn't. Batches (B) are slower by design; C cuts the content users came for; D shows the wrong answer quickly.
+**9 — A.** content_block_stop closes one block, not the message. The tool_use block comes after the text block, the stop reason in message_delta says a tool is pending, and message_stop is the terminal event. B works round the bug and won't hold; C changes nothing, because the tool call was sent and ignored; D repeats a request that was answered correctly.
 
 **10 — B.** Large, non-interactive, deadline-tolerant work is the Message Batches API's job, at a discount. Streaming (A) is for a person watching; C is slow; D works but pays full price and spends rate-limit headroom on work that doesn't need it.
 
-**11 — C.** Back off, respect the server's hint, and shape traffic to the limits you actually have. The SDKs already retry some errors by default, and you can tune that. A makes the spike worse; B is trying to get around limits rather than designing for them; D hides the failure from users.
+**11 — C.** Branch on the error class and guard the side effect. Transient errors are worth a bounded retry; an invalid request fails the same way every time; and a retried turn must not repeat a payment, so the operation keeps one id and its result is checked first. A makes both problems bigger; B throws away recovery from transient faults; D neither removes timeouts nor protects the payment.
 
 **12 — D.** Contractual routing is a requirement from day one, not a later migration. Keeping provider details in configuration keeps the rest of the code clean. A and C break the agreement; B doubles the surface area for no benefit.
 
@@ -44,7 +44,7 @@ Score per topic. Any topic where you missed two or more: rewatch that episode an
 
 **13 — C.** A handful of well-chosen examples in the prompt is the cheapest, strongest way to pin down format. A is a big project for a few examples; B is what's already failing; D adds variation when you want less.
 
-**14 — B.** Long documents go at the top, wrapped in clear tags, with the question at the end, closest to where the answer starts. A buries the question under 80 pages; C means the model never sees both together; D is noise.
+**14 — B.** Grounding needs a way out. Without a permitted 'not found', the model fills the gap from general knowledge in the same confident voice; with citations, each claim can be checked against a passage. A changes randomness, not where the answer comes from; C pushes it further towards inventing; D brings in more outside knowledge when the requirement is the handbook only.
 
 **15 — A.** Constrain the output, then verify it in code: a known failure path with retry or repair. B relies on a request; C moves the problem to someone else; D doesn't scale and still lets mistakes through.
 
@@ -94,7 +94,7 @@ Score per topic. Any topic where you missed two or more: rewatch that episode an
 
 ### EP 09 — Eval, testing & debugging
 
-**29 — A.** Evals compare before and after on the cases that matter, including the ones you're not trying to change. B is anecdote; C makes users the test suite; D is self-grading with no reference.
+**29 — A.** A judge is useful only once it agrees with human reviewers. Calibrate it on labelled cases, fix the rubric where it rewards fluency over evidence, test it with a polished wrong answer and measure again. B: two models can share the same blind spot; C: length isn't evidence; D checks that a field exists, not that the passage supports the claim.
 
 **30 — B.** Diagnose before you treat. The same symptom has different causes, and the trace shows which one this is. A, C and D are fixes chosen before the fault has been found.
 

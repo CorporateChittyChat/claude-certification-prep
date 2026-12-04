@@ -1,7 +1,7 @@
 /* Learning-path data for path.html. Lesson fields: id, title, mins (estimated), links ([icon, label, url]),
    t = flashcard topic index in flashcards-data.js (for the weak-area readout), opt = optional (not needed for
    the certificate). examMap turns the mock exam's domain keys into flashcard topic indexes. Video lengths were
-   read from the playlists on 2026-10-23; reading and build times are estimates. */
+   read from the playlists on 2026-10-23 (CCAR-F on 2026-12-04); reading and build times are estimates. */
 window.PATH_DATA = {
 "ccao-f": {
   "title": "CCAO-F", "name": "Claude Certified Associate – Foundations",
@@ -11,14 +11,14 @@ window.PATH_DATA = {
   "outcomes": [
     "Write prompts that name the role, context, audience and format, and split big jobs into chains",
     "Spot the four tells of a fabricated fact, and know when a qualified human must sign",
-    "Pick the right Claude feature and model rung, and tune before you switch",
+    "Pick the right Claude capability, model tier and effort level, and tune before you switch",
     "Find the one workflow step where Claude pays off, and pitch it honestly",
     "Set up projects with fenced knowledge and keep the setup healthy",
     "Apply the seven high-stakes areas, up-front disclosure and the data-policy gate",
-    "Diagnose a bad output in order: prompt, information, effort, escalate"
+    "Diagnose a weak output or a stale set-up: name the gap or the layer that changed, then fix that"
   ],
-  "prereqs": ["You use Claude at work; no code needed", "About 4–5 hours in total, in 20-minute lessons", "Nothing to install: videos on YouTube, guides on GitHub"],
-  "examMap": {"Domain 1": 0, "Domain 2": 1, "Domain 3": 2, "Domain 4": 3, "Domain 5": 4, "Domain 6": 5, "Domain 7": 6},
+  "prereqs": ["You use Claude at work; no code needed", "About 4–5 hours in total, in 20-minute lessons", "Nothing to install: videos on YouTube, notes and guides on this site"],
+  "examMap": {"Domain 1": 0, "Domain 2": 1, "Domain 3": 2, "Domain 4": 3, "Domain 5": 4, "Domain 6": 5},
   "sections": [
     {"title": "Before you start", "lessons": [
       {"id": "ao-00", "title": "EP 00 · Before you book: five things to know", "mins": 14, "t": 7,
@@ -26,29 +26,28 @@ window.PATH_DATA = {
       {"id": "ao-bonus", "title": "Bonus · Why people fail the CCAO-F exam, and how to fix it", "mins": 66, "opt": true,
        "links": [["▶", "Watch (66 min)", "https://youtu.be/27VlyAMSqO8"]]}
     ]},
-    {"title": "The seven domains", "lessons": [
-      {"id": "ao-d1", "title": "Domain 1 · Prompting and task execution", "mins": 20, "t": 0,
+    {"title": "The six domains (exam guide from 7 December 2026)", "lessons": [
+      {"id": "ao-d1", "title": "Domain 1 · Task definition and prompting", "mins": 20, "t": 0,
        "links": [["📖", "Study notes", "learn.html?track=ccao-f#d1"], ["▶", "Watch EP 01 (7 min)", "https://youtu.be/iF-ohGig97A"], ["📘", "Study guide", "read.html?doc=ccao-f/domains/01-prompting.md"], ["❓", "Worked question Q1", "read.html?doc=ccao-f/practice/episode-questions.md#q1--domain-1-the-format-lottery"], ["🃏", "Flashcards", "flashcards.html?track=ccao-f"]]},
-      {"id": "ao-d2", "title": "Domain 2 · Output evaluation and validation (the biggest slice)", "mins": 26, "t": 1,
+      {"id": "ao-d2", "title": "Domain 2 · Output evaluation and quality control (the biggest slice)", "mins": 26, "t": 1,
        "links": [["📖", "Study notes", "learn.html?track=ccao-f#d2"], ["▶", "Watch EP 02, part A (7 min)", "https://youtu.be/pIaL_jCyt4g"], ["▶", "Watch EP 03, part B (6 min)", "https://youtu.be/BNgWy2hHvz8"], ["📘", "Study guide", "read.html?doc=ccao-f/domains/02-output-evaluation.md"], ["❓", "Worked questions Q2 and Q3", "read.html?doc=ccao-f/practice/episode-questions.md#q2--domain-2a-the-statistic-and-the-hour"]]},
-      {"id": "ao-d3", "title": "Domain 3 · Product and model selection", "mins": 19, "t": 2,
+      {"id": "ao-d3", "title": "Domain 3 · Capability, model and context selection", "mins": 19, "t": 2,
        "links": [["📖", "Study notes", "learn.html?track=ccao-f#d3"], ["▶", "Watch EP 04 (6 min)", "https://youtu.be/6xZXW6I6gl0"], ["📘", "Study guide", "read.html?doc=ccao-f/domains/03-product-and-model-selection.md"], ["❓", "Worked question Q4", "read.html?doc=ccao-f/practice/episode-questions.md#q4--domain-3-the-shallow-analysis"]]},
-      {"id": "ao-d4", "title": "Domain 4 · Workflow integration and solution design", "mins": 20, "t": 3,
+      {"id": "ao-d4", "title": "Domain 4 · Workflow design and integration", "mins": 20, "t": 3,
        "links": [["📖", "Study notes", "learn.html?track=ccao-f#d4"], ["▶", "Watch EP 05 (7 min)", "https://youtu.be/tzEhyG-QbTE"], ["📘", "Study guide", "read.html?doc=ccao-f/domains/04-workflow-integration.md"], ["❓", "Worked question Q5", "read.html?doc=ccao-f/practice/episode-questions.md#q5--domain-4-the-impressive-rebuild"]]},
       {"id": "ao-d5", "title": "Domain 5 · Configuration and knowledge management", "mins": 19, "t": 4,
        "links": [["📖", "Study notes", "learn.html?track=ccao-f#d5"], ["▶", "Watch EP 06 (6 min)", "https://youtu.be/2yhNNgyyDO8"], ["📘", "Study guide", "read.html?doc=ccao-f/domains/05-configuration-and-knowledge.md"], ["❓", "Worked question Q6", "read.html?doc=ccao-f/practice/episode-questions.md#q6--domain-5-the-weekly-report-setup"]]},
-      {"id": "ao-d6", "title": "Domain 6 · Governance, risk and responsible use", "mins": 19, "t": 5,
+      {"id": "ao-d6", "title": "Domain 6 · Responsible use, data protection and governance", "mins": 19, "t": 5,
        "links": [["📖", "Study notes", "learn.html?track=ccao-f#d6"], ["▶", "Watch EP 07 (6 min)", "https://youtu.be/p5fpyypMERM"], ["📘", "Study guide", "read.html?doc=ccao-f/domains/06-governance-risk-responsible-use.md"], ["❓", "Worked question Q7", "read.html?doc=ccao-f/practice/episode-questions.md#q7--domain-6-the-launch-question"]]},
-      {"id": "ao-d7", "title": "Domain 7 · Troubleshooting and optimisation", "mins": 19, "t": 6,
-       "links": [["📖", "Study notes", "learn.html?track=ccao-f#d7"], ["▶", "Watch EP 08 (6 min)", "https://youtu.be/vfaFaZmeXBg"], ["📘", "Study guide", "read.html?doc=ccao-f/domains/07-troubleshooting-and-optimization.md"], ["❓", "Worked question Q8", "read.html?doc=ccao-f/practice/episode-questions.md#q8--domain-7-the-inconsistent-answers"]]}
+      {"id":"ao-d7", "title":"Troubleshooting · now tested inside Domains 1 and 5", "mins":19,"t":6,"links":[["📖", "Study notes: prompt diagnosis (D1)", "learn.html?track=ccao-f#d1"],["📖", "Study notes: configuration lifecycle (D5)", "learn.html?track=ccao-f#d5"],["▶", "Watch EP 08 (6 min)", "https://youtu.be/vfaFaZmeXBg"],["📘", "Study guide", "read.html?doc=ccao-f/domains/07-troubleshooting-and-optimization.md"],["❓", "Worked question Q8", "read.html?doc=ccao-f/practice/episode-questions.md#q8--domain-1-the-inconsistent-answers"]]}
     ]},
     {"title": "Exam rehearsal", "lessons": [
-      {"id": "ao-cards", "title": "All 49 flashcards, then the traps sheet", "mins": 25, "t": 7,
+      {"id": "ao-cards", "title": "All 61 flashcards, then the traps sheet", "mins": 25, "t": 7,
        "links": [["🃏", "Flashcards", "flashcards.html?track=ccao-f"], ["⚠", "Traps and tricks sheet", "flashcards.html?track=ccao-f&mode=traps"]]},
-      {"id": "ao-deck", "title": "Recap deck: all seven domains on slides", "mins": 15,
+      {"id": "ao-deck", "title": "Recap deck: revision slides (laid out in the earlier seven-domain order)", "mins": 15,
        "links": [["🗂", "Recap deck (PDF)", "ccao-f/assets/ccaof-recap-deck.pdf"]]},
       {"id": "ao-exam", "title": "Timed mock exam: 30 questions in 60 minutes", "mins": 60, "exam": true,
-       "links": [["▶", "Sit the mock exam", "ccao-f/practice/mock-exam-player.html"], ["📝", "Answers explained", "read.html?doc=ccao-f/practice/mock-exam-answers.md"]]}
+       "links": [["▶", "Sit the mock exam", "ccao-f/practice/mock-exam-player.html"], ["⏱", "Rehearse the 7 December pace (51 min)", "ccao-f/practice/mock-exam-player.html?min=51"], ["📝", "Answers explained", "read.html?doc=ccao-f/practice/mock-exam-answers.md"]]}
     ]}
   ]
 },
@@ -60,18 +59,18 @@ window.PATH_DATA = {
   "outcomes": [
     "Choose and cost a model on your own labelled data, and use caching, batches and extended thinking where they pay",
     "Decide between a workflow and an agent, and enforce budgets and gates in code",
-    "Use the Messages API well: streaming, batches, backoff on 429s, provider details in configuration",
+    "Use the Messages API well: streaming events, batches, retries by error class, provider details in configuration",
     "Engineer prompts and context: varied examples, untrusted text as data, validated schemas, compaction",
     "Write tool descriptions and MCP servers the model picks correctly",
     "Configure Claude Code: settings precedence, CLAUDE.md and rules, hooks, skills and headless CI",
-    "Turn a business brief into requirements, and ship prompt changes only behind an eval set"
+    "Ship prompt changes only behind an eval set, with an LLM judge calibrated against human labels"
   ],
   "prereqs": ["Python or TypeScript basics", "An API key for the EP 01–04 builds; EP 05–09 run without one", "About 9 hours including the hands-on builds"],
   "examMap": {"Model selection": 0, "Agents & workflows": 1, "The Messages API": 2, "Prompt & context engineering": 3, "Tools & MCP": 4, "Settings & CLAUDE.md": 5, "Claude Code: hooks, skills, headless": 6, "Requirements & build life cycle": 7, "Eval, testing & debugging": 8},
   "sections": [
     {"title": "Before you start", "lessons": [
       {"id": "dv-00", "title": "EP 00 · The exam: format, eligibility, the eight domains", "mins": 11, "t": 9,
-       "links": [["▶", "Watch (6 min)", "https://youtu.be/alqhsExgcR8"], ["📘", "Track overview and episode map", "https://github.com/CorporateChittyChat/claude-certification-prep/tree/main/ccdv-f"]]}
+       "links": [["▶", "Watch (6 min)", "https://youtu.be/alqhsExgcR8"], ["📄", "Exam logistics: what changed on 7 December 2026", "read.html?doc=ccdv-f/exam-logistics.md"], ["📘", "Track overview and episode map", "read.html?doc=ccdv-f/README.md"]]}
     ]},
     {"title": "The episodes: watch, then build", "lessons": [
       {"id": "dv-01", "title": "EP 01 · Model selection and cost optimisation", "mins": 38, "t": 0,
@@ -98,10 +97,59 @@ window.PATH_DATA = {
        "links": [["▶", "Watch (54 min)", "https://youtu.be/KzK9R89sMtM"], ["📖", "Exam technique notes", "learn.html?track=ccdv-f#technique"]]}
     ]},
     {"title": "Exam rehearsal", "lessons": [
-      {"id": "dv-cards", "title": "All 51 flashcards, then the traps sheet", "mins": 25, "t": 9,
+      {"id": "dv-cards", "title": "All 60 flashcards, then the traps sheet", "mins": 25, "t": 9,
        "links": [["🃏", "Flashcards", "flashcards.html?track=ccdv-f"], ["⚠", "Traps and tricks sheet", "flashcards.html?track=ccdv-f&mode=traps"]]},
       {"id": "dv-exam", "title": "Timed mock exam: 30 questions in 60 minutes", "mins": 60, "exam": true,
-       "links": [["▶", "Sit the mock exam", "ccdv-f/practice/mock-exam-player.html"], ["📝", "Answers explained", "read.html?doc=ccdv-f/practice/mock-exam-answers.md"]]}
+       "links": [["▶", "Sit the mock exam", "ccdv-f/practice/mock-exam-player.html"], ["⏱", "Rehearse the 7 December pace (51 min)", "ccdv-f/practice/mock-exam-player.html?min=51"], ["📝", "Answers explained", "read.html?doc=ccdv-f/practice/mock-exam-answers.md"]]}
+    ]}
+  ]
+},
+"ccar-f": {
+  "title": "CCAR-F", "name": "Claude Certified Architect – Foundations",
+  "who": "For people who design Claude-powered systems: agents, tools and MCP, Claude Code for a team, and reliability.",
+  "exam": "ccar-f/practice/mock-exam-player.html", "flash": "flashcards.html?track=ccar-f",
+  "playlist": "https://www.youtube.com/playlist?list=PLAn8gbZHOszE",
+  "outcomes": [
+    "Build agent loops that run on stop_reason, and enforce must-hold rules in code with gates and hooks",
+    "Design coordinator and subagent systems, and pass each subagent the context it needs in its prompt",
+    "Write tool descriptions, structured errors and MCP configurations that an agent uses correctly",
+    "Configure Claude Code for a team: CLAUDE.md scope, commands and skills, path rules, plan mode and CI",
+    "Get reliable structured output with explicit criteria, examples, schemas, validation loops and batches",
+    "Keep long-running work reliable: preserve key facts, escalate on the right triggers and report errors with context",
+    "Trace every claim to its source and send low-confidence results to a person"
+  ],
+  "prereqs": ["You have built with the Claude API, the Agent SDK, Claude Code or MCP; about six months helps", "About 8 hours in total, in lessons of 15 to 55 minutes", "Nothing to install for the notes; the two optional builds run free in mock mode"],
+  "examMap": {"Domain 1": 0, "Domain 2": 1, "Domain 3": 2, "Domain 4": 3, "Domain 5": 4},
+  "sections": [
+    {"title": "Before you start", "lessons": [
+      {"id": "ar-00", "title": "Start here · Why most people fail the CCAR-F exam, and the exam format", "mins": 15, "t": 5,
+       "links": [["▶", "Watch (3 min)", "https://youtu.be/_ZGCvPUaPEU"], ["📖", "Exam technique notes", "learn.html?track=ccar-f#technique"], ["📄", "Exam logistics and the six scenarios", "read.html?doc=ccar-f/exam-logistics.md"], ["🎯", "Six exam tips", "read.html?doc=ccar-f/exam-tips.md"]]}
+    ]},
+    {"title": "The five domains", "lessons": [
+      {"id": "ar-11", "title": "1.1 · Agentic loops", "mins": 54, "t": 0,
+       "links": [["▶", "Watch Lesson 1.1 (39 min)", "https://youtu.be/zWmoAmQ8yEc"], ["📖", "Study notes", "learn.html?track=ccar-f#d1"], ["📘", "Study guide", "read.html?doc=ccar-f/domains/01-agentic-architecture.md"], ["⌨", "Build: 1-1-agentic-loops (Python, free mock mode)", "https://github.com/CorporateChittyChat/claude-certification-prep/tree/main/ccar-f/builds/1-1-agentic-loops"], ["❓", "Worked questions Q1 and Q2", "read.html?doc=ccar-f/practice/episode-questions.md"], ["🃏", "Flashcards", "flashcards.html?track=ccar-f&topic=0"]]},
+      {"id": "ar-12", "title": "1.2 · Multi-agent orchestration: coordinator and subagents", "mins": 46, "t": 0,
+       "links": [["▶", "Watch Lesson 1.2 (31 min)", "https://youtu.be/rN8Ca94FFv0"], ["📖", "Study notes", "learn.html?track=ccar-f#d1"], ["📘", "Study guide", "read.html?doc=ccar-f/domains/01-agentic-architecture.md"]]},
+      {"id": "ar-13", "title": "1.3 · Subagent invocation and context passing", "mins": 26, "t": 0,
+       "links": [["▶", "Watch Lesson 1.3 (14 min)", "https://youtu.be/5alGdyop_0g"], ["📖", "Study notes", "learn.html?track=ccar-f#d1"], ["📘", "Study guide", "read.html?doc=ccar-f/domains/01-agentic-architecture.md"], ["⌨", "Build: 1-3-subagent-context (JavaScript, runs offline)", "https://github.com/CorporateChittyChat/claude-certification-prep/tree/main/ccar-f/builds/1-3-subagent-context"]]},
+      {"id": "ar-14", "title": "1.4 and 1.5 · Workflow enforcement, handoff and Agent SDK hooks", "mins": 38, "t": 0,
+       "links": [["▶", "Watch Lessons 1.4 and 1.5 (8 min)", "https://youtu.be/hzUY5_b5FcU"], ["📖", "Study notes", "learn.html?track=ccar-f#d1"], ["📘", "Study guide", "read.html?doc=ccar-f/domains/01-agentic-architecture.md"]]},
+      {"id": "ar-16", "title": "1.6 and 1.7 · Task decomposition, session state and resumption", "mins": 31, "t": 0,
+       "links": [["▶", "Watch Lessons 1.6 and 1.7 (11 min)", "https://youtu.be/EGyku36yqec"], ["📖", "Study notes", "learn.html?track=ccar-f#d1"], ["📘", "Study guide", "read.html?doc=ccar-f/domains/01-agentic-architecture.md"]]},
+      {"id": "ar-d2", "title": "Domain 2 · Tool design and MCP integration (notes; videos to come)", "mins": 45, "t": 1,
+       "links": [["📖", "Study notes", "learn.html?track=ccar-f#d2"], ["📘", "Study guide", "read.html?doc=ccar-f/domains/02-tool-design-and-mcp.md"], ["❓", "Worked questions Q3 and Q4", "read.html?doc=ccar-f/practice/episode-questions.md"], ["🃏", "Flashcards", "flashcards.html?track=ccar-f&topic=1"]]},
+      {"id": "ar-d3", "title": "Domain 3 · Claude Code configuration and workflows (notes; videos to come)", "mins": 50, "t": 2,
+       "links": [["📖", "Study notes", "learn.html?track=ccar-f#d3"], ["📘", "Study guide", "read.html?doc=ccar-f/domains/03-claude-code-configuration.md"], ["❓", "Worked questions Q5 and Q6", "read.html?doc=ccar-f/practice/episode-questions.md"], ["🃏", "Flashcards", "flashcards.html?track=ccar-f&topic=2"]]},
+      {"id": "ar-d4", "title": "Domain 4 · Prompt engineering and structured output (notes; videos to come)", "mins": 50, "t": 3,
+       "links": [["📖", "Study notes", "learn.html?track=ccar-f#d4"], ["📘", "Study guide", "read.html?doc=ccar-f/domains/04-prompt-engineering-and-structured-output.md"], ["❓", "Worked questions Q7 and Q8", "read.html?doc=ccar-f/practice/episode-questions.md"], ["🃏", "Flashcards", "flashcards.html?track=ccar-f&topic=3"]]},
+      {"id": "ar-d5", "title": "Domain 5 · Context management and reliability (notes; videos to come)", "mins": 45, "t": 4,
+       "links": [["📖", "Study notes", "learn.html?track=ccar-f#d5"], ["📘", "Study guide", "read.html?doc=ccar-f/domains/05-context-management-and-reliability.md"], ["❓", "Worked questions Q9 and Q10", "read.html?doc=ccar-f/practice/episode-questions.md"], ["🃏", "Flashcards", "flashcards.html?track=ccar-f&topic=4"]]}
+    ]},
+    {"title": "Exam rehearsal", "lessons": [
+      {"id": "ar-cards", "title": "All 53 flashcards, then the traps sheet", "mins": 25, "t": 5,
+       "links": [["🃏", "Flashcards", "flashcards.html?track=ccar-f"], ["⚠", "Traps and tricks sheet", "flashcards.html?track=ccar-f&mode=traps"]]},
+      {"id": "ar-exam", "title": "Timed mock exam: 30 questions in 60 minutes", "mins": 60, "exam": true,
+       "links": [["▶", "Sit the mock exam", "ccar-f/practice/mock-exam-player.html"], ["📝", "Answers explained", "read.html?doc=ccar-f/practice/mock-exam-answers.md"]]}
     ]}
   ]
 }};

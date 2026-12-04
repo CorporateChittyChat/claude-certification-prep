@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="../../icons/icon-192.png">
 <meta name="theme-color" content="#1D242F">
 <meta name="apple-mobile-web-app-title" content="Cert Prep">
-<link rel="stylesheet" href="../../theme.css?v=2026110311">
+<link rel="stylesheet" href="../../theme.css?v=2026120501">
 <style>
   /* palette tokens come from theme.css; these two are page-only names for palette colours */
   :root{ --orange-soft:var(--peach); --mark:var(--peach); }
@@ -235,13 +235,14 @@
     <div class="facts">
       <div class="fact"><b>30</b><span>questions</span></div>
       <div class="fact"><b>60:00</b><span>minutes</span></div>
-      <div class="fact"><b>7</b><span>domains</span></div>
+      <div class="fact"><b>6</b><span>domains</span></div>
       <div class="fact"><b>2 min</b><span>per question</span></div>
     </div>
     <ul class="rules">
       <li>Click to select. Right-click or <b>abc̶</b> to strike out.</li>
       <li><b>⚑ Flag</b> to revisit. Review shows flagged and unanswered questions before you submit.</li>
       <li>At zero the exam submits itself.</li>
+      <li>From 7 December 2026 the real exam has 70 items in 120 minutes, about 1 min 43 s each. To rehearse that pace, finish these 30 in about 51 minutes: add <b>?min=51</b> to the address.</li>
     </ul>
     </div>
     <div class="start-side">
@@ -310,71 +311,72 @@
 
 <script>
 /* 30 original questions — claude-certification-prep, ccao-f/practice/mock-exam.md.
+   Domains follow the exam guide v1.1 (effective 7 December 2026): six domains, 4/6/4/6/5/5 questions.
    correct = index into options as authored; display order is rotated per question
    so correct letters spread across A-D on screen. */
 const Q = [
  // Domain 1
- {d:"Domain 1 · Prompting", s:"A colleague's prompt reads “improve this document.” The output is long, generic, and unusable. The highest-value first fix is to:",
+ {d:"Domain 1 · Task definition", s:"A colleague's prompt reads “improve this document.” The output is long, generic, and unusable. The highest-value first fix is to:",
   o:["Run the prompt again — sometimes the second draft is better","Rewrite the prompt to name a role, the audience, the format, and what to skip","Switch to a more capable model","Split the request into ten smaller prompts"], c:1,
   e:"“Improve this document” is underspecified — no role, no audience, no format. A bigger model answers a vague question more fluently, not more usefully."},
- {d:"Domain 1 · Prompting", s:"You're asking Claude a question about a sixty-page policy document pasted into the prompt. Where should the question go?",
-  o:["Before the document, so Claude knows what to look for","After the document, at the end of the prompt","In the middle, next to the most relevant section","In a separate follow-up message with no document attached"], c:1,
-  e:"Long document at the top, question at the end. Putting the question first buries it under sixty pages by the time Claude answers."},
- {d:"Domain 1 · Prompting", s:"One prompt carries your instructions, three paragraphs of background, and a pasted report, all run together. Answers keep confusing the background with the report's content. The fix is to:",
-  o:["Shorten the background","Ask Claude to be more careful about what came from where","Fence each part in its own labeled section — instructions, context, document","Send the background and the report in separate chats"], c:2,
-  e:"Fence the parts with labeled sections so nothing is guessed about where instructions end and the document begins."},
- {d:"Domain 1 · Prompting", s:"A monthly data task — extract figures from five reports, reconcile them, then write a summary — keeps failing when asked as one big prompt. The pattern to reach for is:",
+ {d:"Domain 1 · Task definition", s:"A monthly data task — extract figures from five reports, reconcile them, then write a summary — keeps failing when asked as one big prompt. The pattern to reach for is:",
   o:["A more detailed single prompt covering all three stages","Chaining — extract first, then reconcile, then summarize, each step feeding the next","Asking for the summary first and the reconciliation only if it looks wrong","Repeating the prompt until one run gets all three stages right"], c:1,
   e:"Chaining: each link small enough to inspect, so when something breaks you know which link."},
- {d:"Domain 1 · Prompting", s:"A prompt has been rewritten five times. The answers are accurate every time, but far too slow for the daily deadline it serves. The next move is:",
+ {d:"Domain 1 · Task definition", s:"A prompt has been rewritten five times. The answers are accurate every time, but far too slow for the daily deadline it serves. The next move is:",
   o:["Rewrite number six, focused on brevity","Accept the speed — accuracy matters more","Recognize this is no longer a prompt problem and look at model choice instead","Delete the prompt's examples to make it shorter"], c:2,
   e:"Accurate-but-slow is not a prompt problem — five rewrites proved that. The fix lives in model and effort choice, not rewrite number six."},
+ {d:"Domain 1 · Task definition", s:"A recurring task's outputs have gone inconsistent. The team's proposals: upgrade the model, rewrite the prompt a third time, attach more documents. The right order of work is:",
+  o:["Model upgrade first — inconsistency is a capability problem","Diagnose in order: check the instructions are specific, check the task has the information it needs, then escalate — before spending on anything","All three at once, to fix it fastest","More documents first — context cures inconsistency"], c:1,
+  e:"Diagnose in order — each check costs less than the one after it. Everything-at-once means learning nothing about what fixed it."},
  // Domain 2
- {d:"Domain 2 · Output Evaluation", s:"A market summary cites “the 2025 Meridian Retail Index” — which you cannot find anywhere. The write-up is otherwise excellent. You should treat this as:",
+ {d:"Domain 2 · Output evaluation", s:"A market summary cites “the 2025 Meridian Retail Index” — which you cannot find anywhere. The write-up is otherwise excellent. You should treat this as:",
   o:["A formatting quirk — ask Claude for the correct link","A fabrication tell — verify every claim resting on that source before anything ships","Proof the report is paywalled — cite it as given","Acceptable, as long as the summary's conclusions sound right"], c:1,
   e:"A plausible-sounding source that leads nowhere is fabrication tell number one. Everything resting on it is unverified until a human checks."},
- {d:"Domain 2 · Output Evaluation", s:"An analysis states a precise figure — “a 34.7 percent reduction” — that appears nowhere in the documents you supplied. The precision of the number means:",
+ {d:"Domain 2 · Output evaluation", s:"An analysis states a precise figure — “a 34.7 percent reduction” — that appears nowhere in the documents you supplied. The precision of the number means:",
   o:["Claude computed it from the documents, so it can be trusted","Nothing — precision is not evidence, and an unsourced statistic is a fabrication tell","It came from Claude's general knowledge, which is acceptable for statistics","The documents must contain it somewhere you haven't looked"], c:1,
   e:"Unsourced precision is tell number two — specific enough to feel checked, and nobody checked it. That feeling is the thing to distrust."},
- {d:"Domain 2 · Output Evaluation", s:"You've reviewed a ten-claim output and found one real error. After fixing it, you should:",
+ {d:"Domain 2 · Output evaluation", s:"You've reviewed a ten-claim output and found one real error. After fixing it, you should:",
   o:["Ship it — the error has been corrected","Ask Claude what caused the error","Keep auditing — one found error means others are likely","Regenerate the whole output and use whichever version reads better"], c:2,
   e:"One found error starts the audit; it doesn't end it. The tells travel in groups."},
- {d:"Domain 2 · Output Evaluation", s:"Before a research task, you want the output to be easier to verify. The single most effective instruction to add is:",
+ {d:"Domain 2 · Output evaluation", s:"Before a research task, you want the output to be easier to verify. The single most effective instruction to add is:",
   o:["“Be accurate”","“I don't know is an acceptable answer”","“Double-check everything before answering”","“Write in a confident, authoritative tone”"], c:1,
   e:"Permission to say “I don't know” is the single most effective line for cutting fabricated facts. Self-checking is the trap wearing an instruction's clothes."},
- {d:"Domain 2 · Output Evaluation", s:"Your director needs the conclusion of a forty-page analysis; the delivery team needs the method. Claude produced one detailed step-by-step write-up. The right move is:",
+ {d:"Domain 2 · Output evaluation", s:"Your director needs the conclusion of a forty-page analysis; the delivery team needs the method. Claude produced one detailed step-by-step write-up. The right move is:",
   o:["Send it to both — the content is identical","Send the director the first page only","Produce two shapes of the same content — three lines for the director, the steps for the team","Ask the director to read the summary section"], c:2,
   e:"Same content, different readers, different deliverables. Name the reader, then ask for that shape."},
- {d:"Domain 2 · Output Evaluation", s:"A structured export passed its format validation — every field present, every bracket closed. This guarantees:",
+ {d:"Domain 2 · Output evaluation", s:"A structured export passed its format validation — every field present, every bracket closed. This guarantees:",
   o:["The data inside the fields is correct","The shape only — the contents still need human checking","The totals reconcile","The export is ready for the downstream system, checks complete"], c:1,
   e:"The schema limit: a fixed shape guarantees the shape and nothing else. Contents are still checked by you."},
  // Domain 3
- {d:"Domain 3 · Selection", s:"Every Monday you produce the same status report from the same folder of documents, re-explaining the format each time. The right door is:",
+ {d:"Domain 3 · Capability & model", s:"Every Monday you produce the same status report from the same folder of documents, re-explaining the format each time. The right door is:",
   o:["A longer prompt that includes the format","A project — instructions and knowledge saved once, used by every chat inside it","The most capable model, which needs less explaining","Asking Claude to remember the format at the end of each session"], c:1,
   e:"Same work, same materials, every week — that's a project. Anything else re-pays the explanation tax weekly."},
- {d:"Domain 3 · Selection", s:"You need real percentage changes computed from a spreadsheet's actual figures, then charted. The right door is:",
+ {d:"Domain 3 · Capability & model", s:"You need real percentage changes computed from a spreadsheet's actual figures, then charted. The right door is:",
   o:["Ask Claude to estimate the trends from the file","Code execution — compute and chart from the real data","A carefully-worded prompt asking for precise arithmetic","Research"], c:1,
   e:"Real arithmetic on real data is code execution's job. Asking a language model to “be precise” about computation is hoping, not computing."},
- {d:"Domain 3 · Selection", s:"Eight hundred support tickets need sorting into five categories, one line each. The right rung is:",
+ {d:"Domain 3 · Capability & model", s:"Eight hundred support tickets need sorting into five categories, one line each. The right rung is:",
   o:["The most capable model — quality matters everywhere","A fast, light model — high volume, simple judgment","Split the batch across every model family for comparison","Whichever model the team used last"], c:1,
   e:"High volume, simple judgment — the fast light rung. The heavyweight does it too, at a price the task never earns."},
- {d:"Domain 3 · Selection", s:"A long working session has gone soft — answers drifting, earlier details missed. The best next step is:",
+ {d:"Domain 3 · Capability & model", s:"A long working session has gone soft — answers drifting, earlier details missed. The best next step is:",
   o:["Keep going but write more forceful prompts","Start a clean session carrying forward just the decisions and key state","Paste the full transcript into a new session so nothing is lost","Switch to a bigger model mid-session and continue"], c:1,
   e:"Restart clean with the key state. Pasting the whole history rebuilds the same overloaded window in a new room."},
- {d:"Domain 3 · Selection", s:"A colleague says their analysis is weak and wants budget for the top model. They haven't checked what the current model was given. The first question is:",
-  o:["Whether the budget covers the bigger model's per-run cost","Whether the model actually saw the information the task needs","Which model the competitor teams use","Whether the analysis can be split across two models"], c:1,
-  e:"First staircase step: what's missing? If the model never saw the information, no model will guess it — and no budget line fixes it."},
  // Domain 4
- {d:"Domain 4 · Workflows", s:"You're choosing where Claude helps a five-step process. The step to target is the one where:",
+ {d:"Domain 4 · Workflow design", s:"You're choosing where Claude helps a five-step process. The step to target is the one where:",
   o:["The team complains the loudest","Time consumed and language work — reading, drafting, summarizing — both run high","The newest tools are already installed","Automation is technically easiest, whatever the impact"], c:1,
   e:"Mark every step for time eaten and language work; target where both run high. Loud complaints are how AI ends up where it doesn't pay."},
- {d:"Domain 4 · Workflows", s:"Incoming requests are mostly routine, with a hard minority needing deep analysis. The pattern that fits is:",
+ {d:"Domain 4 · Workflow design", s:"Incoming requests are mostly routine, with a hard minority needing deep analysis. The pattern that fits is:",
   o:["A chain — every request through the same steps","A router — easy items to the fast model, hard ones up the ladder","An autonomous agent deciding everything case by case","Parallel passes over every request regardless of difficulty"], c:1,
   e:"Mixed difficulty is the router's home ground. An agent is the most flexibility and the least control — reached for last."},
- {d:"Domain 4 · Workflows", s:"A team's document review workflow works well in tools that already hold the data. Leadership wants “AI transformation.” The recommendation that survives scrutiny is:",
+ {d:"Domain 4 · Workflow design", s:"A facilities team has mapped its contractor-invoice process. Claude already extracts the line items and flags mismatches against the purchase order, and does both well. The team lead now proposes that Claude should also approve invoices under £500 and release the payment, because “it has not been wrong yet.” Which assessment fits?",
+  o:["Agree: a low value and a clean track record make the approval step safe to hand over","Refuse, and take extraction and flagging back from Claude too, since payments are involved","Keep extraction and flagging with Claude; approval and release stay with a named person, because a payment is hard to reverse and someone must answer for it","Agree, and add a line to the prompt telling Claude to take extra care with payments"], c:2,
+  e:"Assign each step on reversibility, stakes, the need for human judgement and accountability. Extraction is easy to check and undo; releasing money is not, and a person is accountable for it. Doing the neighbouring step well does not earn the approval step: that is over-delegation."},
+ {d:"Domain 4 · Workflow design", s:"A team's document review workflow works well in tools that already hold the data. Leadership wants “AI transformation.” The recommendation that survives scrutiny is:",
   o:["Rebuild the workflow around a new AI-native platform","Wire Claude into the existing tools at the step where it measurably pays, and keep the rest standing","Run the old and a fully new workflow in parallel indefinitely","Wait — transformation this early is all risk"], c:1,
   e:"Augment the healthy. Rebuilding a healthy process around a new tool is how healthy processes die."},
- {d:"Domain 4 · Workflows", s:"Presenting your pilot to stakeholders, the strongest slide reports:",
+ {d:"Domain 4 · Workflow design", s:"Priya built a weekly supplier-performance summary that works well for her. The format lives in her saved chats, the supplier nicknames live in her own memory, and she pastes in the figures each Friday. She is moving teams and Tomas will own the summary from next month. What makes the handover work?",
+  o:["Forward Tomas her best prompt and last week's output","Share her login with Tomas for the first month","Record a video of one Friday run for Tomas to copy","Move it into a shared Project with the format and rules as instructions, the sources attached or connected and the review step named, then run it once with Tomas"], c:3,
+  e:"A repeatable workflow is one a colleague can run and own without its author. The rules, the sources and the review step have to live in a shared Project, not in one person's chats and memory. A prompt or a video carries only part of the set-up."},
+ {d:"Domain 4 · Workflow design", s:"Presenting your pilot to stakeholders, the strongest slide reports:",
   o:["The vendor's published case-study results for teams like yours","Your own pilot's measured numbers, its costs, and the steps that keep a human reviewer","Only the wins — limits invite doubt","A projection of company-wide savings from the vendor's calculator"], c:1,
   e:"Your numbers, from your own pilot, limits included — the pitch that survives its first bad week."},
  // Domain 5
@@ -390,26 +392,25 @@ const Q = [
  {d:"Domain 5 · Configuration", s:"A project's instructions were written eight months ago; the business has since renamed two products and changed the report template. The move is:",
   o:["Nothing — instructions don't expire","Audit the setup: reread instructions against today's purpose, remove stale files, refresh what changed","Add a note telling Claude the instructions may be outdated","Start a new project every month as a rule"], c:1,
   e:"Configuration rots in silence. Audit on a rhythm; a staleness note delegates your maintenance job to the model."},
+ {d:"Domain 5 · Configuration", s:"A recruiting team's Project has produced offer letters in the same layout for months. Since Monday the letters arrive with the sections in a different order and no benefits table. Nobody has edited the Project instructions or the knowledge files. A colleague re-uploaded the team's custom letter Skill on Monday. What should the team check first?",
+  o:["The Skill: compare the re-uploaded version with the previous one, then restore or correct it","The Project instructions: rewrite them with stricter layout rules","The model: move to a more capable tier and regenerate the letters","Memory: reset it for the whole team"], c:0,
+  e:"When an established set-up shifts, ask what changed. The instructions and knowledge are untouched, so they cannot explain it. The layout is the Skill's job, and the Skill is the one layer that changed on the day the letters did."},
  // Domain 6
- {d:"Domain 6 · Governance", s:"Claude drafts rejection letters from screening notes, and a manager proposes auto-sending them to save a day per week. This is:",
+ {d:"Domain 6 · Responsible use", s:"Claude drafts rejection letters from screening notes, and a manager proposes auto-sending them to save a day per week. This is:",
   o:["Fine — rejections are routine correspondence","Not allowed to run unreviewed — employment decisions are high-stakes and a qualified human reviews before anything reaches a candidate","Fine if the letters are polite and well-written","Fine once accuracy exceeds a threshold in testing"], c:1,
   e:"Employment is one of the seven high-stakes areas; rejections are exactly where the rule applies hardest."},
- {d:"Domain 6 · Governance", s:"For a customer-facing assistant, AI involvement must be disclosed:",
+ {d:"Domain 6 · Responsible use", s:"For a customer-facing assistant, AI involvement must be disclosed:",
   o:["At the start of every session","When a customer directly asks","In the terms and conditions page","Only for complex queries where errors are likelier"], c:0,
   e:"At the start, always, for anything customer-facing. On-request is the trap that sounds like balance."},
- {d:"Domain 6 · Governance", s:"A briefing on a contested policy topic presents one position thoroughly and dismisses the opposing view in a single line. This is:",
+ {d:"Domain 6 · Responsible use", s:"A briefing on a contested policy topic presents one position thoroughly and dismisses the opposing view in a single line. This is:",
   o:["Efficient prose — the opposing view was at least mentioned","A slant tell — balance is checked, never assumed, and your review is the last line","Acceptable if the thorough side is the more popular one","A length problem — ask for a longer version"], c:1,
   e:"Opposing views dismissed in a line is slant tell number two. Ask: are both sides treated fairly, and would every group recognize themselves?"},
- {d:"Domain 6 · Governance", s:"A teammate wants to paste a customer list with contact details into Claude to draft outreach emails. Before anything else:",
+ {d:"Domain 6 · Responsible use", s:"A teammate wants to paste a customer list with contact details into Claude to draft outreach emails. Before anything else:",
   o:["Check the organization's data policy — anonymize, get explicit authorization, or keep it out","Proceed — email drafting is a standard use case","Paste it but delete the chat afterwards","Use a personal account to keep it off the company workspace"], c:0,
   e:"Personal information passes the org-policy gate before it enters any tool. The other options are policy violations with extra steps."},
- // Domain 7
- {d:"Domain 7 · Troubleshooting", s:"A recurring task's outputs have gone inconsistent. The team's proposals: upgrade the model, rewrite the prompt a third time, attach more documents. The right order of work is:",
-  o:["Model upgrade first — inconsistency is a capability problem","Diagnose in order: check the instructions are specific, check the task has the information it needs, then escalate — before spending on anything","All three at once, to fix it fastest","More documents first — context cures inconsistency"], c:1,
-  e:"Diagnose in order — each check costs less than the one after it. Everything-at-once means learning nothing about what fixed it."},
- {d:"Domain 7 · Troubleshooting", s:"After tuning, a team runs its heavyweight model on everything — including sorting a thousand routine entries a week — and the bill shows it. The durable fix is:",
-  o:["Keep it — the best model gives the best results everywhere","Fit cost to workload — light model for the high-volume sorting, capable model for the deep judgment work","Run the sorting less often","Cap the number of sorting runs and queue the overflow"], c:1,
-  e:"The heavyweight-for-everything pattern is wasteful by definition. Rationing runs treats the symptom and keeps paying the mismatch."}
+ {d:"Domain 6 · Responsible use", s:"An audit of a sales team finds several people pasting client meeting notes into Claude through personal accounts. The company's AI policy clearly requires the approved workspace for client information. Most of the team say they have never seen the policy, and two say the approved workspace took weeks to get. Which corrective action closes the gap?",
+  o:["Rewrite the policy so that the rule is stricter","Block all AI use by the sales team until further notice","Brief the team on the existing rule, build it into onboarding, and make access to the approved workspace quick","Record the finding and audit the team again next year"], c:2,
+  e:"The rule exists and is clear, so this is a training gap, made worse by friction on the approved route. Rewriting a clear policy changes nothing. Train people and fix the access problem that pushes them to personal accounts."}
 ];
 
 const EXAM_MINUTES = parseInt(new URLSearchParams(location.search).get("min")) || 60;
@@ -418,7 +419,7 @@ const GUIDE_BASE = "../../read.html?doc=ccao-f/domains/";
 const GUIDES = {
   "Domain 1":"01-prompting.md", "Domain 2":"02-output-evaluation.md", "Domain 3":"03-product-and-model-selection.md",
   "Domain 4":"04-workflow-integration.md", "Domain 5":"05-configuration-and-knowledge.md",
-  "Domain 6":"06-governance-risk-responsible-use.md", "Domain 7":"07-troubleshooting-and-optimization.md"
+  "Domain 6":"06-governance-risk-responsible-use.md"
 };
 
 /* qualifier words that decide between two plausible answers */
@@ -605,7 +606,7 @@ function submitExam(auto){
   fb.className = "focus " + (weak.length ? "weak" : "strong");
   fb.innerHTML = weak.length
     ? `<span class="label" style="color:var(--red)">Focus your study here</span><b>${weak.length} domain${weak.length>1?"s":""} below two-thirds.</b> Reread these study guides, then retake the exam:<ul>${weak.join("")}</ul>`
-    : `<span class="label" style="color:var(--green)">Every domain is solid</span><b>All seven domains at two-thirds or better.</b> Skim the takeaways for any you guessed.`;
+    : `<span class="label" style="color:var(--green)">Every domain is solid</span><b>All six domains at two-thirds or better.</b> Skim the takeaways for any you guessed.`;
 
   const list = $("reviewList"); list.innerHTML = "";
   Q.forEach((q,i)=>{

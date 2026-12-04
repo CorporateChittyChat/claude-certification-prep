@@ -1,6 +1,6 @@
 # The episode questions
 
-One worked question per domain, from the [video series](https://www.youtube.com/playlist?list=PLFbwN1bk0S4c). Each episode opens with its question and closes by working it — try each one cold before reading the reveal.
+One worked question per episode, from the [video series](https://www.youtube.com/playlist?list=PLFbwN1bk0S4c). Each episode opens with its question and closes by working it — try each one cold before reading the reveal.
 
 > **These are original practice questions written for this series, in the exam's style. None are from the real exam.**
 
@@ -118,7 +118,9 @@ A customer-facing support assistant built on Claude, and legal wants the complia
 
 ---
 
-## Q8 — Domain 7: the inconsistent answers
+## Q8 — Domain 1: the inconsistent answers
+
+*Recorded as the Domain 7 question (EP 08). From 7 December 2026 troubleshooting is tested inside Domain 1 (Prompt Diagnosis and Iteration) and Domain 5 (Configuration Lifecycle and Degradation).*
 
 Claude gives inconsistent answers on the same recurring task, and Ravi has already rewritten the prompt twice. What should he do first?
 
@@ -129,5 +131,5 @@ Claude gives inconsistent answers on the same recurring task, and Ravi has alrea
 
 <details><summary>Reveal</summary>
 
-**C.** Diagnosis in order, cheapest lever first, measured against criteria — the whole domain in one answer. **B is the trap because it sounds like the cheapest-lever rule** — but he's already rewritten it twice; repeating one check without a plan is motion, not diagnosis. A spends money before finding the fault. D adds noise, not signal. (Domain 7: diagnose in order.)
+**C.** Diagnosis in order, cheapest lever first, measured against criteria — the whole domain in one answer. **B is the trap because it sounds like the cheapest-lever rule** — but he's already rewritten it twice; repeating one check without a plan is motion, not diagnosis. A spends money before finding the fault. D adds noise, not signal. (Diagnose in order: Domain 1 from 7 December 2026, Domain 7 before it.)
 </details>

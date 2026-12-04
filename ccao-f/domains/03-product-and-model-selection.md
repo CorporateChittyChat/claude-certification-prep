@@ -1,5 +1,7 @@
 # Domain 3 — Product and Model Selection
 
+> **From 7 December 2026 (exam guide v1.1):** this guide serves **Domain 3, Capability, Model, and Context Selection (15%)**.
+
 *Companion video: EP 04 in the [series playlist](https://www.youtube.com/playlist?list=PLFbwN1bk0S4c). The upstream domain — before the prompt, before the checking, two choices decide everything: which tool, and which model.*
 
 ## The four moves
@@ -46,6 +48,14 @@ Everything Claude can see in one request lives in one finite context window. As 
 - **Restart clean** with just the key state when a session has gone soft.
 
 Transcripts aren't treasure. Decisions are.
+
+## From 7 December 2026: connectors, effort and memory
+
+**Two more doors.** A **connector** reaches a workplace source that changes: documents in Google Drive, mail in Gmail, entries in a calendar. An upload is a snapshot; a connector reads the source as it is now. Many jobs need a combination: a project for the standing set-up, a connector for the live files, code execution for the totals, a skill for the finished file.
+
+**Two dials, not one.** Beside the model tier sits an **effort level**. Higher effort is more thorough, slower, and uses your allowance faster. Raise the effort before you climb a tier. And the faster, lower-cost setting is the *right* answer whenever it clears the bar: tagging four hundred short messages does not need the top rung. Be ready to say why the alternative is worse. *(As of 4 December 2026 the model menu shows the model and its effort level. Names and line-ups change; the exam does not ask for prices, context-window sizes or rate limits.)*
+
+**Memory is maintained, not trusted.** Review what Claude has remembered, edit what has changed, delete what is wrong or belongs to other work. Use an **incognito chat** when an exchange should leave nothing behind. That is a retention control: it does not change what you typed into the chat, and it is the wrong place for work that must continue next week.
 
 ## Remember
 

@@ -1,5 +1,7 @@
 # Domain 4 — Workflow Integration and Solution Design
 
+> **From 7 December 2026 (exam guide v1.1):** this guide serves **Domain 4, Workflow Design and Integration (18%)**, now the second-largest domain.
+
 *Companion video: EP 05 in the [series playlist](https://www.youtube.com/playlist?list=PLFbwN1bk0S4c). The second-biggest blueprint slice — where single answers become systems, and where the exam's most tempting trap lives: the impressive rebuild.*
 
 ## The four moves
@@ -39,6 +41,16 @@ When you take a Claude solution to stakeholders:
 - Frame it as **capacity moving to better work**, not people being replaced.
 
 An honest pitch survives its first bad week. A hyped one doesn't get a second one. And if the value can't be quantified yet, that's not a presentation problem — it's a signal to pilot longer.
+
+## From 7 December 2026: delegation, handover and honest scope
+
+**Delegation has four criteria.** For each step ask: can a mistake be undone (reversibility), what does an error cost (stakes), does it need human judgement or empathy, and who answers for it (accountability). Then assign the step: **AI-executed**, **human-reviewed** or **human-retained**. Handing Claude a step the criteria keep with a person is **over-delegation**, and it usually happens one step at a time: it drafted the replies well, so it is allowed to send them.
+
+**A deliverable has four stages.** Requirements, research with sources you can open, data analysis by code execution, synthesis into a plan. Check each stage before the next one uses it, and fix the stage that failed, not the final wording.
+
+**Repeatable means a colleague can own it.** A recurring task belongs in a shared project with the rules in the instructions, the sources connected or uploaded, the procedure in a skill and the review step named. Forwarding your best prompt is not a handover.
+
+**Do not understate either.** Telling stakeholders it "only helps with wording" when the pilot showed more is as inaccurate as calling it fully automated. Say what it reliably does, what it does not, and who checks the result.
 
 ## Remember
 

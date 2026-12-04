@@ -1,5 +1,7 @@
 # Domain 5 — Configuration and Knowledge Management
 
+> **From 7 December 2026 (exam guide v1.1):** this guide serves **Domain 5, Configuration and Knowledge Management (15%)**. The domain now also tests tracing a drop in quality to the configuration layer that changed, which used to sit in Domain 7.
+
 *Companion video: EP 06 in the [series playlist](https://www.youtube.com/playlist?list=PLFbwN1bk0S4c). The quiet domain — no clever prompts, just the setup that makes every prompt after it cheaper, faster, and safer.*
 
 ## The four moves
@@ -29,6 +31,23 @@ Three parts, kept **separate**: the **role** Claude plays, the **constraints** i
 Configuration rots in silence: files go stale, sync sources drift, examples stop matching how the business talks. **Audit on a rhythm** — reread the instructions against what the project is actually for *now*, remove what expired, refresh what changed.
 
 And be picky about memory: store the **decisions, preferences, and settled premises** — never the transcripts. A workspace that remembers everything remembers nothing well.
+
+## From 7 December 2026: uploads, instructions and the layer that changed
+
+**Upload or connector.** An upload is a small, fixed copy you curate; its risk is going stale. A connector is the live source; its risk is a scope so wide that irrelevant files compete with the right one. Stable and small: upload. Changing: connect, narrowly. Either way the test is the same: current, relevant, free of noise.
+
+**Every time, or this time.** Persistent instructions hold what is true in every conversation: audience, format, limits, what to do with a request outside the project's purpose. The prompt holds this task and its inputs. A one-off written into the instructions keeps applying after the one-off has passed.
+
+**When quality shifts, ask what changed.**
+
+| Symptom | Layer | Restore by |
+|---|---|---|
+| Cites a retired price list or last year's policy | Knowledge freshness | Replace the superseded source |
+| Details from another client or project appear | Accumulated memory | Delete the entries that do not belong; scope memory to the project |
+| The layout or the steps changed without anyone asking | Skill version | Check the attached version; update or re-upload |
+| Behaviour changed after someone edited the rules | Instructions | Read the edit; restore or correct it |
+
+A layer that has not changed cannot explain a change in output. Two symptoms can mean two layers. A bigger model fixes neither.
 
 ## Remember
 

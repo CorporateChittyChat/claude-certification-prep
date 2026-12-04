@@ -1,5 +1,7 @@
 # Domain 2 — Output Evaluation and Validation
 
+> **From 7 December 2026 (exam guide v1.1):** this guide serves **Domain 2, Output Evaluation and Quality Control (20%)**, still the largest domain.
+
 *Companion videos: EP 02 (Part A, the trust half) and EP 03 (Part B, the shipping half) in the [series playlist](https://www.youtube.com/playlist?list=PLFbwN1bk0S4c). The biggest slice of the exam blueprint — it gets two episodes and the most mock-exam questions.*
 
 **The rule the whole domain runs on: how confident Claude sounds and how correct Claude is are not related.**
@@ -65,6 +67,13 @@ Also: the style of your prompt leaks into the style of the answer — a bullet-h
 - A **one-off answer** → plain prose in the chat.
 
 The container follows the *use*, never the habit. And the schema limit: **a fixed shape guarantees the shape, and nothing else.** Structure can promise every field is present and every bracket closes — it can't promise the numbers are right. Format compliance is not verification. The container is checked by machines; the contents are still checked by you.
+
+## From 7 December 2026: verdicts, depth and two more containers
+
+- **Three verdicts.** After review an output is *ready to use*, *requiring revision* (a better prompt or an edit closes the gap) or *requiring human correction* (the substance is wrong or cannot be confirmed, so a person who knows the subject fixes it).
+- **Review depth follows use.** An internal working draft and a deliverable for a client, a regulator or the public are held to different standards. A close deadline changes how you spend the review time. It does not lower the standard for anything leaving the team.
+- **Uploaded sources are not proof.** A figure in the draft can be in none of the files you attached. Look it up.
+- **Two containers to add to Move 6.** A **code-executed result** when a total, a rate or a chart must be exact: Claude runs code on the real file, so the number is calculated. A **Skill-produced document** when the deliverable is a file in a house format (a deck, a workbook, a formatted report).
 
 ## Remember
 

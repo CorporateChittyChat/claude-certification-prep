@@ -1,5 +1,7 @@
 # Domain 6 — Governance, Risk, and Responsible Use
 
+> **From 7 December 2026 (exam guide v1.1):** this guide serves **Domain 6, Responsible Use, Data Protection, and Governance (17%)**.
+
 *Companion video: EP 07 in the [series playlist](https://www.youtube.com/playlist?list=PLFbwN1bk0S4c). The stakes domain — the heaviest questions on the paper, and the ones your own company will quiz you on long after the exam.*
 
 ## The four moves
@@ -47,6 +49,20 @@ Before anything enters any AI tool, **your organization's policy decides whether
 ### Move 4 — Say the limits
 
 When you present what you built, three things belong in the same breath: what it does well (**your own measured numbers**), what it **costs**, and where it still needs a **human, every single run**. Frame it as capacity moved to better work, never people replaced. If the value can't be quantified yet, pilot longer.
+
+## From 7 December 2026: safeguards, upload judgement and two kinds of gap
+
+**Three classes, written down.** A proposed use is *appropriate*, *appropriate with safeguards* or *inappropriate*. Screen it on task suitability, delegation limits, whether the third-party skills and connectors it relies on can be trusted, and the Anthropic Usage Policy. Record the rationale and the safeguards. A classification nobody wrote down is not a control.
+
+**Protect before you share.** If policy allows analysis only on de-identified data, de-identify *before* the upload: drop the columns the task does not need, replace identifiers with codes, and read the free-text columns, because a comment can identify someone with no name in it. Everything else acts afterwards:
+
+| Control | What it does | What it does not do |
+|---|---|---|
+| Incognito chat | Keeps the chat out of history and memory | Change what you disclosed |
+| Restricted project | Limits who sees files and results | Make identifiable data permitted |
+| Asking Claude to anonymise after upload | Makes a cleaner copy | Undo the disclosure |
+
+**Policy gap or training gap.** Compare what people actually do with the policy. If the policy is silent or vague, that is a **policy gap**: more training cannot help, so get the rule fixed by its owner. If the policy is clear and people do not know or follow it, that is a **training gap**: brief people, build the rule into templates, and remove the friction that pushes them off the approved route. Choose the action that removes the cause.
 
 ## Remember
 

@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="../../icons/icon-192.png">
 <meta name="theme-color" content="#1D242F">
 <meta name="apple-mobile-web-app-title" content="Cert Prep">
-<link rel="stylesheet" href="../../theme.css?v=2026110311">
+<link rel="stylesheet" href="../../theme.css?v=2026120501">
 <style>
   /* palette tokens come from theme.css; these two are page-only names for palette colours */
   :root{ --orange-soft:var(--peach); --mark:var(--peach); }
@@ -242,6 +242,7 @@
       <li>Click to select. Right-click or <b>abc̶</b> to strike out.</li>
       <li><b>⚑ Flag</b> to revisit. Review shows flagged and unanswered questions before you submit.</li>
       <li>At zero the exam submits itself.</li>
+      <li>From 7 December 2026 the real exam has 70 items in 120 minutes (60 scored, 10 unscored and unmarked), about 1 minute 43 seconds each. To rehearse that pace, finish in about 51 minutes: add <b>?min=51</b> to this page's address.</li>
     </ul>
     </div>
     <div class="start-side">
@@ -338,15 +339,15 @@ const Q = [
  },
  {
   "d": "Model selection · EP 01",
-  "s": "An internal assistant sends the same 6,000-token policy manual ahead of every employee's question, and the bill is dominated by input tokens. What reduces cost most directly without changing answer quality?",
+  "s": "A tutoring chatbot holds long conversations: a fixed 4,000-token syllabus and set of rules, then a transcript that grows by a few hundred tokens each turn. The team cached only the syllabus. By turn 40, every request pays full price for about 15,000 tokens of earlier transcript, and the input cost per conversation keeps climbing. Which change reduces cost most without changing the answers?",
   "o": [
-   "Put the manual first as a stable prefix and mark it for prompt caching, so repeat requests read it at the cached rate",
-   "Store Claude's answers and return a stored answer whenever a new question looks similar",
-   "Move the manual after the employee's question so the changing part of the prompt comes first",
-   "Send these interactive questions through the Message Batches API to get the batch discount"
+   "Keep the syllabus breakpoint and add a rolling one at the end of the latest turn, so earlier turns are read from cache",
+   "Summarise the transcript down to its last two messages on every turn",
+   "Put the current date and time at the top of the syllabus so the cache stays fresh",
+   "Move the conversation to the Message Batches API for the half-price rate"
   ],
   "c": 0,
-  "e": "Prompt caching works on a stable prefix, which is exactly what a repeated manual is. B replaces fresh answers with stale guesses for 'similar' questions; C breaks the prefix so nothing caches; D is for non-interactive work and makes users wait."
+  "e": "Earlier turns don't change, so they are a stable prefix that grows: a rolling breakpoint at the latest turn lets each request read everything before it from cache. B changes what the model sees and loses context; C changes the first block on every request, so nothing after it is ever read back; D makes a live learner wait."
  },
  {
   "d": "Model selection · EP 01",
@@ -386,15 +387,15 @@ const Q = [
  },
  {
   "d": "Agents & workflows · EP 02",
-  "s": "An agent sometimes calls the same search tool 40 times in a row on one task, running up cost without making progress. What is the most reliable fix?",
+  "s": "A bank wants an agent that works through loan files for up to an hour per case, running code and reading documents. Policy says customer documents and all session records must stay inside the bank's own cloud account, and every tool call must pass through its internal audit gateway. The team's prototype ran on Anthropic-hosted managed agent sessions. What should production use?",
   "o": [
-   "Enforce a tool-call budget and repeat detection in the agent loop's code, and stop with a clear status when the limit is reached",
-   "Add a line to the system prompt telling the agent not to repeat searches",
-   "Switch to a larger model, which is less likely to loop",
-   "Remove the search tool so the loop cannot happen"
+   "A harness or sandbox the bank hosts itself, so files, session state and logs stay in its account and calls pass the gateway",
+   "The same Anthropic-hosted sessions as the prototype, with the residency question raised for review after launch",
+   "The hosted sessions, with a system-prompt instruction not to retain customer documents",
+   "One long Messages API call with all the documents attached, so that no session exists at all"
   ],
   "c": 0,
-  "e": "Limits that must always hold belong in code, not in the prompt. B is a request the model may ignore; C may reduce loops but guarantees nothing; D fixes the loop by breaking the agent."
+  "e": "Where the loop runs follows the constraints: data location, audit and control. Hosted sessions keep history, sandbox state and outputs on the provider's side, which this policy rules out. B ships first and checks compliance later; C asks a prompt to enforce a storage rule it can't control; D drops the tools, the checkpoints and the hour-long work the task needs."
  },
  {
   "d": "Agents & workflows · EP 02",
@@ -410,15 +411,15 @@ const Q = [
  },
  {
   "d": "The Messages API · EP 03",
-  "s": "Users of a chat interface stare at a blank screen for about eight seconds before a long answer appears all at once. The answer is correct. What improves the experience?",
+  "s": "An assistant streams its replies. When Claude answers with a sentence of text followed by a tool call, the application shows the sentence and then does nothing: the tool never runs. The handler closes the stream as soon as it sees the first content_block_stop event. What is the fix?",
   "o": [
-   "Stream the response so text appears as it is generated",
-   "Send the requests through the Message Batches API",
-   "Lower max_tokens so answers are shorter",
-   "Cache the model's previous answers and show one of them first"
+   "Read until message_stop, handle every content block, and take the stop reason from message_delta",
+   "Tell the model in the system prompt never to write text before calling a tool",
+   "Raise max_tokens so the tool call has room to arrive",
+   "Retry the request whenever a reply contains no tool call"
   ],
   "c": 0,
-  "e": "Streaming delivers tokens as they're generated, so time-to-first-text drops even though total time doesn't. Batches (B) are slower by design; C cuts the content users came for; D shows the wrong answer quickly."
+  "e": "content_block_stop closes one block, not the message. The tool_use block comes after the text block, the stop reason in message_delta says a tool is pending, and message_stop is the terminal event. B works round the bug and won't hold; C changes nothing, because the tool call was sent and ignored; D repeats a request that was answered correctly."
  },
  {
   "d": "The Messages API · EP 03",
@@ -434,15 +435,15 @@ const Q = [
  },
  {
   "d": "The Messages API · EP 03",
-  "s": "During traffic spikes, an application starts receiving 429 rate-limit errors from the API. What is the right response?",
+  "s": "An order agent calls a payment tool, and then the API call for its next turn times out. The wrapper retries any failure up to five times, restarting the turn with a new request id each time. Some customers were charged twice, and requests rejected as invalid were also retried five times. Which change fixes both problems?",
   "o": [
-   "Retry immediately in a tight loop until each request succeeds",
-   "Issue a new API key for each burst of traffic so every key stays under its limit",
-   "Retry with exponential backoff and jitter (honouring retry-after), smooth or queue bursts, and size traffic to your known limits",
-   "Catch the 429 errors and return empty answers so users aren't kept waiting"
+   "Raise the retry limit and lengthen the delay between attempts",
+   "Remove retries altogether and show every failure to the customer",
+   "Retry only transient errors within a bound, fail fast on invalid requests, and give the payment a stable operation id",
+   "Switch to streaming so that timeouts no longer occur"
   ],
   "c": 2,
-  "e": "Back off, respect the server's hint, and shape traffic to the limits you actually have. The SDKs already retry some errors by default, and you can tune that. A makes the spike worse; B is trying to get around limits rather than designing for them; D hides the failure from users."
+  "e": "Branch on the error class and guard the side effect. Transient errors are worth a bounded retry; an invalid request fails the same way every time; and a retried turn must not repeat a payment, so the operation keeps one id and its result is checked first. A makes both problems bigger; B throws away recovery from transient faults; D neither removes timeouts nor protects the payment."
  },
  {
   "d": "The Messages API · EP 03",
@@ -470,15 +471,15 @@ const Q = [
  },
  {
   "d": "Prompt & context engineering · EP 04",
-  "s": "You send an 80-page contract and ask one specific question about the indemnity clause. Where should each part go?",
+  "s": "An HR assistant answers staff questions from the company handbook, which is sent with each request. Asked about a benefit the handbook doesn't mention, it gives a confident, plausible answer that is wrong. What should change?",
   "o": [
-   "The question first, so the model knows what to look for, then the contract",
-   "The contract first in its own tagged section, with the question at the end",
-   "The contract and the question in separate requests, so each stays short",
-   "The question repeated after every chapter of the contract"
+   "Lower the temperature so that answers are more cautious",
+   "Tell it to answer only from the handbook, cite the passage used, and return an explicit \"not found\" result when it is silent",
+   "Add a line telling it always to give the most helpful answer it can",
+   "Move to a larger model that knows more about employment benefits"
   ],
   "c": 1,
-  "e": "Long documents go at the top, wrapped in clear tags, with the question at the end, closest to where the answer starts. A buries the question under 80 pages; C means the model never sees both together; D is noise."
+  "e": "Grounding needs a way out. Without a permitted 'not found', the model fills the gap from general knowledge in the same confident voice; with citations, each claim can be checked against a passage. A changes randomness, not where the answer comes from; C pushes it further towards inventing; D brings in more outside knowledge when the requirement is the handbook only."
  },
  {
   "d": "Prompt & context engineering · EP 04",
@@ -650,15 +651,15 @@ const Q = [
  },
  {
   "d": "Eval, testing & debugging · EP 09",
-  "s": "A team wants to rewrite a production prompt to improve answers on billing questions. How do they know the rewrite is safe to ship?",
+  "s": "A team uses an LLM judge to score a claims assistant's summaries before each release. The scores are high, but adjusters who audit a sample find that many high-scoring summaries state cover the policy doesn't support. What should the team do before trusting the judge as a release gate?",
   "o": [
-   "Run a representative eval set, including billing and other edge cases with graded expectations, on both the old and new prompt, and ship only if billing improves without regressions elsewhere",
-   "Try five billing questions by hand and ship if they look better",
-   "Ship it to everyone and watch for complaints",
-   "Ask the model to rate its own new answers"
+   "Calibrate the judge on adjuster-labelled cases, require the supporting policy passage in the rubric, then re-measure agreement",
+   "Add a second judge model and release when the two judges agree",
+   "Ask the assistant for longer summaries so the judge has more to go on",
+   "Pass any summary that contains a policy reference number"
   ],
   "c": 0,
-  "e": "Evals compare before and after on the cases that matter, including the ones you're not trying to change. B is anecdote; C makes users the test suite; D is self-grading with no reference."
+  "e": "A judge is useful only once it agrees with human reviewers. Calibrate it on labelled cases, fix the rubric where it rewards fluency over evidence, test it with a polished wrong answer and measure again. B: two models can share the same blind spot; C: length isn't evidence; D checks that a field exists, not that the passage supports the claim."
  },
  {
   "d": "Eval, testing & debugging · EP 09",

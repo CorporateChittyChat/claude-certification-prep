@@ -6,6 +6,8 @@ Thirty original questions spread across the CCDV-F series, one topic per episode
 
 **How to sit it:** no notes, 60 minutes, write your letters down, then mark against [mock-exam-answers.md](mock-exam-answers.md). Or take it in the **[interactive player](https://certprep.cardzo.co.in/ccdv-f/practice/mock-exam-player.html)**: timed, with per-topic results.
 
+**Pacing from 7 December 2026:** the real exam has 70 items in 120 minutes (60 scored, 10 unscored and unmarked), about 1 minute 43 seconds each. To rehearse that pace, finish these 30 questions in about 51 minutes; the player accepts `?min=51` at the end of its address.
+
 ---
 
 ### EP 01 — Model selection
@@ -24,12 +26,12 @@ Thirty original questions spread across the CCDV-F series, one topic per episode
 - C. Requests × (input tokens × input price + output tokens × output price), with the repeated system prompt priced at prompt-caching rates
 - D. Requests × total tokens × the output price, as a deliberately pessimistic worst case
 
-**3.** An internal assistant sends the same 6,000-token policy manual ahead of every employee's question, and the bill is dominated by input tokens. What reduces cost most directly without changing answer quality?
+**3.** A tutoring chatbot holds long conversations: a fixed 4,000-token syllabus and set of rules, then a transcript that grows by a few hundred tokens each turn. The team cached only the syllabus. By turn 40, every request pays full price for about 15,000 tokens of earlier transcript, and the input cost per conversation keeps climbing. Which change reduces cost most without changing the answers?
 
-- A. Put the manual first as a stable prefix and mark it for prompt caching, so repeat requests read it at the cached rate
-- B. Store Claude's answers and return a stored answer whenever a new question looks similar
-- C. Move the manual after the employee's question so the changing part of the prompt comes first
-- D. Send these interactive questions through the Message Batches API to get the batch discount
+- A. Keep the syllabus breakpoint and add a rolling one at the end of the latest turn, so earlier turns are read from cache
+- B. Summarise the transcript down to its last two messages on every turn
+- C. Put the current date and time at the top of the syllabus so the cache stays fresh
+- D. Move the conversation to the Message Batches API for the half-price rate
 
 **4.** An application checks loan agreements for covenant breaches. Hard cases need several reasoning steps across clauses, a few extra seconds of latency is acceptable, and accuracy on those hard cases is poor. Which change targets the problem?
 
@@ -54,12 +56,12 @@ Thirty original questions spread across the CCDV-F series, one topic per episode
 - C. Have an orchestrator hand each investigation to a subagent with its own context, and return only condensed findings
 - D. Drop the search tool and let the model answer from what it already knows
 
-**7.** An agent sometimes calls the same search tool 40 times in a row on one task, running up cost without making progress. What is the most reliable fix?
+**7.** A bank wants an agent that works through loan files for up to an hour per case, running code and reading documents. Policy says customer documents and all session records must stay inside the bank's own cloud account, and every tool call must pass through its internal audit gateway. The team's prototype ran on Anthropic-hosted managed agent sessions. What should production use?
 
-- A. Enforce a tool-call budget and repeat detection in the agent loop's code, and stop with a clear status when the limit is reached
-- B. Add a line to the system prompt telling the agent not to repeat searches
-- C. Switch to a larger model, which is less likely to loop
-- D. Remove the search tool so the loop cannot happen
+- A. A harness or sandbox the bank hosts itself, so files, session state and logs stay in its account and calls pass the gateway
+- B. The same Anthropic-hosted sessions as the prototype, with the residency question raised for review after launch
+- C. The hosted sessions, with a system-prompt instruction not to retain customer documents
+- D. One long Messages API call with all the documents attached, so that no session exists at all
 
 **8.** A support agent can issue refunds through a tool. Most refunds are correct, but two large wrong refunds went out last month. What control should be added?
 
@@ -70,12 +72,12 @@ Thirty original questions spread across the CCDV-F series, one topic per episode
 
 ### EP 03 — The Messages API
 
-**9.** Users of a chat interface stare at a blank screen for about eight seconds before a long answer appears all at once. The answer is correct. What improves the experience?
+**9.** An assistant streams its replies. When Claude answers with a sentence of text followed by a tool call, the application shows the sentence and then does nothing: the tool never runs. The handler closes the stream as soon as it sees the first content_block_stop event. What is the fix?
 
-- A. Stream the response so text appears as it is generated
-- B. Send the requests through the Message Batches API
-- C. Lower max_tokens so answers are shorter
-- D. Cache the model's previous answers and show one of them first
+- A. Read until message_stop, handle every content block, and take the stop reason from message_delta
+- B. Tell the model in the system prompt never to write text before calling a tool
+- C. Raise max_tokens so the tool call has room to arrive
+- D. Retry the request whenever a reply contains no tool call
 
 **10.** A nightly job classifies 25,000 product reviews. Nobody is waiting on any single result, and the output is needed by the next working day. Which approach fits?
 
@@ -84,12 +86,12 @@ Thirty original questions spread across the CCDV-F series, one topic per episode
 - C. Standard Messages calls, sent one at a time to keep the order stable
 - D. Standard Messages calls at the highest concurrency the rate limits allow
 
-**11.** During traffic spikes, an application starts receiving 429 rate-limit errors from the API. What is the right response?
+**11.** An order agent calls a payment tool, and then the API call for its next turn times out. The wrapper retries any failure up to five times, restarting the turn with a new request id each time. Some customers were charged twice, and requests rejected as invalid were also retried five times. Which change fixes both problems?
 
-- A. Retry immediately in a tight loop until each request succeeds
-- B. Issue a new API key for each burst of traffic so every key stays under its limit
-- C. Retry with exponential backoff and jitter (honouring retry-after), smooth or queue bursts, and size traffic to your known limits
-- D. Catch the 429 errors and return empty answers so users aren't kept waiting
+- A. Raise the retry limit and lengthen the delay between attempts
+- B. Remove retries altogether and show every failure to the customer
+- C. Retry only transient errors within a bound, fail fast on invalid requests, and give the payment a stable operation id
+- D. Switch to streaming so that timeouts no longer occur
 
 **12.** Your company's cloud agreement requires all Claude traffic to go through Amazon Bedrock rather than the Anthropic API. You're starting a new application. How should you build it?
 
@@ -107,12 +109,12 @@ Thirty original questions spread across the CCDV-F series, one topic per episode
 - C. Include the pairs in the prompt as clearly tagged few-shot examples
 - D. Raise the temperature so the model tries more formats until one fits
 
-**14.** You send an 80-page contract and ask one specific question about the indemnity clause. Where should each part go?
+**14.** An HR assistant answers staff questions from the company handbook, which is sent with each request. Asked about a benefit the handbook doesn't mention, it gives a confident, plausible answer that is wrong. What should change?
 
-- A. The question first, so the model knows what to look for, then the contract
-- B. The contract first in its own tagged section, with the question at the end
-- C. The contract and the question in separate requests, so each stays short
-- D. The question repeated after every chapter of the contract
+- A. Lower the temperature so that answers are more cautious
+- B. Tell it to answer only from the handbook, cite the passage used, and return an explicit "not found" result when it is silent
+- C. Add a line telling it always to give the most helpful answer it can
+- D. Move to a larger model that knows more about employment benefits
 
 **15.** A downstream service rejects any record that doesn't match its JSON schema, and about 2% of model outputs fail. What should the application do?
 
@@ -222,12 +224,12 @@ Thirty original questions spread across the CCDV-F series, one topic per episode
 
 ### EP 09 — Eval, testing & debugging
 
-**29.** A team wants to rewrite a production prompt to improve answers on billing questions. How do they know the rewrite is safe to ship?
+**29.** A team uses an LLM judge to score a claims assistant's summaries before each release. The scores are high, but adjusters who audit a sample find that many high-scoring summaries state cover the policy doesn't support. What should the team do before trusting the judge as a release gate?
 
-- A. Run a representative eval set, including billing and other edge cases with graded expectations, on both the old and new prompt, and ship only if billing improves without regressions elsewhere
-- B. Try five billing questions by hand and ship if they look better
-- C. Ship it to everyone and watch for complaints
-- D. Ask the model to rate its own new answers
+- A. Calibrate the judge on adjuster-labelled cases, require the supporting policy passage in the rubric, then re-measure agreement
+- B. Add a second judge model and release when the two judges agree
+- C. Ask the assistant for longer summaries so the judge has more to go on
+- D. Pass any summary that contains a policy reference number
 
 **30.** An application starts mentioning facts that aren't in the documents it was given. The team calls it hallucination and proposes a bigger model. What should come first?
 

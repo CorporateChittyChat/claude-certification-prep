@@ -1,55 +1,50 @@
-# Claude Certified Architect – Foundations (CCAR-F)
+# CCAR-F — Claude Certified Architect – Foundations
 
-Study material for the architect certification, built alongside the CCAR-F video series on
-[CorporateChittyChat](https://www.youtube.com/@Corporatechittychat). This track is **in progress**: it grows one
-lesson at a time, and the site will list it once the study notes, flashcards and mock exam are ready.
+Study material for Anthropic's architect-track Claude certification. The [CCAO-F track](../ccao-f/) is for people who use Claude at work without writing code, and the [CCDV-F track](../ccdv-f/) is for people who build with it. This one is for people who design the system: agent loops, multi-agent orchestration, tools and MCP, Claude Code for a team, structured output and reliability.
 
-> **Independent study material. Not affiliated with, endorsed by, or approved by Anthropic.** "Claude" and
-> certification names are Anthropic's trademarks, used here only to identify what this material helps you study for.
+The notes follow Anthropic's exam guide: five domains and 30 task statements, one lesson per task statement. The video series is being released lesson by lesson. Six videos are out so far, covering the introduction and all of Domain 1. Every task statement has written notes whether or not its video exists yet.
+
+> Independent study material. Not affiliated with, endorsed by or approved by Anthropic. All practice questions are original, written for this project. None are from the real exam. Exam details change; confirm the current exam guide before you book.
 
 ## What this exam tests
 
-The foundations exams ask whether you can use Claude well. This one asks whether you can **design** with it. It
-assumes you have built something with Claude and run into the problems it asks about. Two people can both drive across
-town, but only the one who has built an engine can tell you why the car stalls.
+The foundations exams ask whether you can use Claude well. This one asks whether you can **design** with it. It assumes you have built something with Claude and run into the problems it asks about. Two people can both drive across town, but only the one who has built an engine can tell you why the car stalls.
 
-## The exam at a glance
+## Where the material lives
 
-As of November 2026. Always confirm against Anthropic's official certification page before you book.
+- **Study notes:** [learn.html?track=ccar-f](https://certprep.cardzo.co.in/learn.html?track=ccar-f) — every task statement with its lesson, decision tables, what to know and the exam traps.
+- **Journey:** [path.html?track=ccar-f](https://certprep.cardzo.co.in/path.html?track=ccar-f) — the lessons in order with time estimates, readiness and the completion certificate.
+- **Videos:** [CCAR-F playlist](https://www.youtube.com/playlist?list=PLAn8gbZHOszE) — 6 videos so far.
+- **Exam facts:** [exam-logistics.md](exam-logistics.md) and [exam-tips.md](exam-tips.md).
 
-| | |
-|---|---|
-| Questions | 60 |
-| Time | 120 minutes |
-| Question types | Pick one answer, or pick several (each question says how many) |
-| Delivery | Proctored through Pearson VUE, online or at a test centre |
-| Pass mark | 720, on a scale of 100 to 1,000 |
-| Valid for | 12 months |
+## Domains, guides and videos
 
-After the exam you get a score report showing your percent correct on each objective, so a weak area cannot hide
-behind a strong one.
-
-## The five domains
-
-They are not weighted equally. Domain 1 is the largest; check the official exam guide for the current weights.
-
-1. **Agentic architecture**: how an agent runs in a loop, hands work to other agents, and stays under control.
-2. **Tools and MCP**: designing the tools an agent can call, and plugging outside services into it.
-3. **Claude Code**: setting it up for real team workflows: settings, hooks, permissions and your build pipeline.
-4. **Prompts and structured output**: prompts that hold up in production, and answers in a shape your code can use.
-5. **Context and reliability**: what goes in the context window, keeping long conversations useful, and keeping a
-   system working when things go wrong.
-
-## Lessons
-
-Every lesson has three parts: the idea in plain words, a build you code along with, and the code in this folder.
-
-| # | Lesson | Video | Build |
+| Domain | Weight | Study guide | Videos out so far |
 |---|---|---|---|
-| 0 | Start here: the exam and the map | [Watch](https://youtu.be/_ZGCvPUaPEU) | — |
-| 1.1 | Agentic loops | Coming soon | [`builds/1-1-agentic-loops/`](builds/1-1-agentic-loops/) |
-| 1.2 | Multi-agent orchestration | Coming soon | — |
-| 1.3 | Subagent invocation and context passing | Coming soon | [`builds/1-3-subagent-context/`](builds/1-3-subagent-context/) |
+| 1. Agentic Architecture & Orchestration | 27% | [01-agentic-architecture.md](domains/01-agentic-architecture.md) | All seven task statements: 1.1, 1.2, 1.3, 1.4 with 1.5, and 1.6 with 1.7 |
+| 2. Tool Design & MCP Integration | 18% | [02-tool-design-and-mcp.md](domains/02-tool-design-and-mcp.md) | Not yet |
+| 3. Claude Code Configuration & Workflows | 20% | [03-claude-code-configuration.md](domains/03-claude-code-configuration.md) | Not yet |
+| 4. Prompt Engineering & Structured Output | 20% | [04-prompt-engineering-and-structured-output.md](domains/04-prompt-engineering-and-structured-output.md) | Not yet |
+| 5. Context Management & Reliability | 15% | [05-context-management-and-reliability.md](domains/05-context-management-and-reliability.md) | Not yet |
+
+## Lessons mapped to videos
+
+| Task statement | Lesson | Video | Build |
+|---|---|---|---|
+| — | Why most people fail the CCAR-F exam, and how to avoid it | [Watch (3 min)](https://youtu.be/_ZGCvPUaPEU) | — |
+| 1.1 | Agentic loops | [Watch (39 min)](https://youtu.be/zWmoAmQ8yEc) | [`builds/1-1-agentic-loops/`](builds/1-1-agentic-loops/) |
+| 1.2 | Multi-agent orchestration: coordinator and subagents | [Watch (31 min)](https://youtu.be/rN8Ca94FFv0) | — |
+| 1.3 | Subagent invocation and context passing | [Watch (14 min)](https://youtu.be/5alGdyop_0g) | [`builds/1-3-subagent-context/`](builds/1-3-subagent-context/), with [practice questions](builds/1-3-subagent-context/practice-questions.md) |
+| 1.4 | Workflow enforcement and handoff | [Watch (8 min)](https://youtu.be/hzUY5_b5FcU), shared with 1.5 | — |
+| 1.5 | Agent SDK hooks: intercepting calls and normalising tool results | [Watch (8 min)](https://youtu.be/hzUY5_b5FcU), shared with 1.4 | — |
+| 1.6 | Task decomposition | [Watch (11 min)](https://youtu.be/EGyku36yqec), shared with 1.7 | — |
+| 1.7 | Session state, resumption and forking | [Watch (11 min)](https://youtu.be/EGyku36yqec), shared with 1.6 | — |
+| 2.1 to 2.5 | Tool interfaces, structured errors, tool distribution, MCP servers, built-in tools | Notes only for now | — |
+| 3.1 to 3.6 | CLAUDE.md, commands and skills, path rules, plan mode, iterative refinement, CI/CD | Notes only for now | — |
+| 4.1 to 4.6 | Explicit criteria, few-shot, tool use and schemas, validation and retry, batch, multi-pass review | Notes only for now | — |
+| 5.1 to 5.6 | Context preservation, escalation, error propagation, codebase exploration, human review, provenance | Notes only for now | — |
+
+When a new video goes live, add it to `path-data.js` and `learn-data-ccar-f.js`, update the counts here, and re-check the playlist total (see the repository's CLAUDE.md, step 1).
 
 ## Running the builds
 
@@ -57,8 +52,24 @@ Every build runs **free by default**. The builds use local examples or mocks, so
 
 If you want to call the real API:
 
-- The API is billed through the **Claude Console**, separately from a claude.ai subscription. **You do not need a Pro
-  plan for this course.** Buy a small amount of API credits instead, and set a monthly spend limit first.
-- **Use Haiku only.** It is the smallest model family and plenty for learning. Confirm the exact model id on the
-  Console's Models page on the day.
+- The API is billed through the **Claude Console**, separately from a claude.ai subscription. **You do not need a Pro plan for this course.** Buy a small amount of API credits instead, and set a monthly spend limit first.
+- **Use Haiku only.** It is the smallest model family and plenty for learning. Confirm the exact model id on the Console's Models page on the day.
 - Keep your key in `.env` (git-ignored). Never commit it or show it in a screenshot.
+
+## How to use it
+
+1. **Read** the task statement in the [study notes](https://certprep.cardzo.co.in/learn.html?track=ccar-f).
+2. **Watch** the lesson video where one exists, and **run** the build for lessons 1.1 and 1.3.
+3. **Answer** the worked question for the domain before you open its reveal: [episode-questions.md](practice/episode-questions.md).
+4. **Revise** with the [flashcards](https://certprep.cardzo.co.in/flashcards.html?track=ccar-f) and the traps sheet.
+5. **Test yourself** with the mock exam once you have covered all five domains.
+
+## Practice
+
+- [Worked questions](practice/episode-questions.md) — two per domain, each with a full trap analysis.
+- [Mock exam](practice/mock-exam.md) — 30 original scenario questions, weighted like the real blueprint (8, 5, 6, 6, 5). Answers and explanations in [mock-exam-answers.md](practice/mock-exam-answers.md).
+- **[Interactive exam player](https://certprep.cardzo.co.in/ccar-f/practice/mock-exam-player.html)** — the same 30 questions as a timed sitting (60:00 countdown, strikethrough, flag for review, per-domain results linked to each study guide).
+
+## A note on product facts
+
+SDK option names, CLI flags, file locations and limits change. The notes say what the exam guide tests and add an as-of date wherever current documentation says more. Check [Anthropic's documentation](https://docs.claude.com) on the day; the design judgement is the durable part.

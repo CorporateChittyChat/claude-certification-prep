@@ -1,5 +1,7 @@
 # Domain 7 — Troubleshooting and Optimization
 
+> **From 7 December 2026 (exam guide v1.1):** troubleshooting is **no longer its own domain; it is tested inside Domain 1 and Domain 5**. Diagnosing a weak prompt is the Prompt Diagnosis and Iteration skill in Domain 1 (15%); a set-up that used to work and has drifted is the Configuration Lifecycle and Degradation skill in Domain 5 (15%); making a recurring task repeatable is in Domain 4 (18%). The moves below are unchanged. Sitting on or before 6 December? It is still Domain 7, at 10%.
+
 *Companion video: EP 08 (series finale) in the [series playlist](https://www.youtube.com/playlist?list=PLFbwN1bk0S4c). The last domain, and the one big idea that closes the series: when output disappoints you, don't guess — diagnose. Every earlier domain becomes a diagnostic step here.*
 
 ## The four moves
@@ -53,4 +55,4 @@ Match the tool to the task, and revisit the match when the workload changes.
 
 ## Practice
 
-Worked question (the inconsistent answers): [Q8](../practice/episode-questions.md#q8--domain-7-the-inconsistent-answers). The [mock exam](../practice/mock-exam.md) carries two more Domain 7 questions.
+Worked question (the inconsistent answers): [Q8](../practice/episode-questions.md#q8--domain-1-the-inconsistent-answers). The [mock exam](../practice/mock-exam.md) carries two more Domain 7 questions.

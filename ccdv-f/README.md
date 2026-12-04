@@ -6,9 +6,16 @@ Episode 00 covers the exam itself: format, eligibility, the eight domains and wh
 
 > Independent study material — not affiliated with or endorsed by Anthropic. All practice questions are original, written for this project. None are from the real exam. Exam details change; confirm the current exam guide before you book.
 
+## From 7 December 2026
+
+The exam guide changed on 7 December 2026 (v1.1): 70 items of which 60 are scored, the same 120 minutes, and new weights. Applications and Integration falls from 33.1% to 20%. Eval, Testing and Debugging rises from 2.6% to 10%, Claude Code from 3.1% to 8%, Agents and Workflows to 17% and Prompt and Context Engineering to 15%. The full table, the pacing and the booking rules are in [exam-logistics.md](exam-logistics.md).
+
+The episodes still map to the same eight domains. The v1.1 guide names some topics the videos do not cover: the streaming event order, retries by error class with an idempotency guard, the Files API, Claude Managed Agents against a self-hosted harness, LLM-judge calibration, prompt-cache breakpoint placement, grounding with citations and "not found", API key handling, and choosing among a Skill, plugin, Rules file, hook, subagent or slash command. The [study notes](https://certprep.cardzo.co.in/learn.html?track=ccdv-f) cover each one, and the mock exam has a question on most of them.
+
 ## Where the material lives
 
-- **Study notes:** [learn.html?track=ccdv-f](https://certprep.cardzo.co.in/learn.html?track=ccdv-f) — the eight domains split into what to know and the exam traps, each linked to its episode and build.
+- **Study notes:** [learn.html?track=ccdv-f](https://certprep.cardzo.co.in/learn.html?track=ccdv-f) — the eight domains and 24 skills of the guide that applies from 7 December 2026, split into what to know and the exam traps, each linked to its episode and build.
+- **Exam facts:** [exam-logistics.md](exam-logistics.md) — format, what changed on 7 December 2026, pacing, booking and retakes.
 
 The developer track is code-first, so its runnable material lives in its own repo:
 

@@ -1,5 +1,7 @@
 # Domain 1 — Prompting and Task Execution
 
+> **From 7 December 2026 (exam guide v1.1):** this guide serves **Domain 1, Task Definition and Prompting (15%)**. The domain now also tests diagnosing a weak prompt, which used to sit in Domain 7: read [the troubleshooting guide](07-troubleshooting-and-optimization.md) with this one.
+
 *Companion video: EP 01 in the [series playlist](https://www.youtube.com/playlist?list=PLFbwN1bk0S4c). Prompting is where every other domain starts — a weak prompt makes good models, good verification, and good setup all look bad.*
 
 ## The four moves
@@ -47,6 +49,19 @@ And know when to stop polishing: some failures are not prompt problems. If the a
 | Rules | Phrase as **do**, not do-not — say what you want, not what to avoid |
 
 Mismatching task shape and strategy is most of the wrong answers you'll meet in this domain.
+
+## From 7 December 2026: name the gap
+
+The updated guide asks you to trace a weak output to a **specification gap** before you touch the prompt. There are four:
+
+| What you see | The gap | The fix |
+|---|---|---|
+| Generic output that could be about any company | Missing context | Add the background, the reader and the source material |
+| A fair answer to a different question | Ambiguous instruction | State the task in one sentence a new colleague could act on |
+| Right content, wrong length, scope or tone | Absent constraint | State the limit, and say what to leave out |
+| Format changes each run, or analysis reads like brainstorming | Wrong strategy for the task type | Examples for format, criteria for analysis, room for ideas |
+
+Then choose: **iterate** when you can name the failing part, **restart** with a corrected brief when the session or the brief is the problem, **change approach** when two or three rounds have not moved the result. Staged work also needs a **validation checkpoint** between steps: confirm the foundation before anything is built on it.
 
 ## Remember
 
