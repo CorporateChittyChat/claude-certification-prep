@@ -225,7 +225,7 @@
   .hb .go{color:var(--orange); font-weight:700;}
   .hb.soon{background:transparent; border-style:dashed;}
   .stats{display:flex; flex-wrap:wrap; gap:12px 34px; margin-top:34px; padding-top:22px; border-top:1px solid #3A4558;}
-  .stat b{display:block; font-size:30px; line-height:1.1; color:var(--orange);}
+  .stat b{display:block; font-size:30px; line-height:1.1; color:var(--orange); font-variant-numeric:tabular-nums;}
   .stat span{font-size:14.5px; color:#C9CDDA;}
 
   /* certifications */
@@ -243,6 +243,7 @@
   .cert ul{list-style:none; display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; font-size:15px;}
   .cert ul a{display:inline-block; text-decoration:none; font-weight:700; padding:6px 12px; border:1px solid var(--line); border-radius:999px; background:var(--paper);}
   .cert ul a:hover{color:var(--orange-ink); border-color:var(--orange);}
+  .cert ul a.drill{background:var(--cream); border-color:var(--peach); color:var(--orange-ink);}
   .cert .foot{margin-top:18px; padding-top:14px; border-top:1px solid var(--line); font-family:var(--mono); font-size:12.5px; letter-spacing:1px; text-transform:uppercase; color:var(--muted);}
   .cert .go{margin-top:12px; font-weight:800; font-size:16.5px; color:var(--orange-ink); text-decoration:none;}
   .cert .go:hover{text-decoration:underline;}
@@ -318,7 +319,7 @@
     .pill{font-size:14px; padding:4px 12px; margin-bottom:14px;}
     .hero h1{font-size:32px; line-height:1.12;} .hero .lead{font-size:17.5px; margin:12px 0 18px;}
     .cta .btn{width:100%; justify-content:center; min-height:52px;}
-    .cta .btn.ghost{display:none;}
+    .cta{gap:10px;} .cta .btn.ghost{min-height:46px;}
     /* the certification tiles become a swipeable row: one tile at a time, the next one peeking in */
     .hbadges{display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:12px; margin:0 calc(-1 * var(--page-pad)); padding:0 var(--page-pad) 8px; scrollbar-width:none;}
     .hbadges::-webkit-scrollbar{display:none;}
@@ -352,7 +353,7 @@
       <p class="lead">Notes for every exam-guide skill, videos, flashcards and timed mock exams. All five Claude certifications are live: Associate, Developer and Architect at Foundations level, Developer and Architect at Professional level. GitHub Foundations and Python are next.</p>
       <div class="cta">
         <a class="btn primary" href="#certs">Choose your certification</a>
-        <a class="btn ghost" href="#faq">Read the FAQ</a>
+        <a class="btn ghost" href="#drills">Timed exam drills · US$9.99</a>
       </div>
       <div class="stats" id="facts"></div>
     </div>
@@ -547,6 +548,7 @@ function badge(id, soon){
   return svg;
 }
 const heroBadges = document.getElementById("heroBadges");
+const DRILLS = ["ccdv-f", "ccdv-p", "ccar-f", "ccar-p"];
 
 const grid = document.getElementById("certGrid");
 let totals = { notes: 0, traps: 0, cards: 0, videos: 0 };
@@ -563,6 +565,9 @@ CERTS.forEach(c => {
     [["🧭", "Journey", "path.html?track=" + c.id], ["📖", "Learn", "learn.html?track=" + c.id], ["▶", "Videos", "videos.html?track=" + c.id], ["🃏", "Flashcards", "flashcards.html?track=" + c.id], ["⏱", "Mock exam", P.exam]].forEach(([i, t, h]) => {
       const li = el("li"), a = el("a"); a.href = h; a.textContent = t; li.append(a); ul.append(li);
     });
+    if(DRILLS.includes(c.id)){
+      const li = el("li"), a = el("a", "drill", "Timed drill · US$9.99"); a.href = "https://drills.cardzo.co.in/buy/" + c.id; li.append(a); ul.append(li);
+    }
     card.append(ul);
   }
   const g = L && L.glance ? Object.fromEntries(L.glance) : null;
@@ -591,8 +596,18 @@ CERTS.forEach(c => {
 });
 
 const facts = document.getElementById("facts");
+/* The totals are counted from the data files on every load; the numbers count up from zero as they arrive. */
+const still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 [[totals.notes, "skill lessons"], [totals.traps, "exam traps explained"], [totals.cards, "illustrated flashcards"], [totals.videos, "videos"]].forEach(([n, t]) => {
-  const f = el("div", "stat"); f.append(el("b", "", String(n)), el("span", "", t)); facts.append(f);
+  const f = el("div", "stat"), b = el("b", "", still ? String(n) : "0");
+  f.setAttribute("role", "group"); f.setAttribute("aria-label", n + " " + t);
+  b.setAttribute("aria-hidden", "true");
+  const s = el("span", "", t); s.setAttribute("aria-hidden", "true");
+  f.append(b, s); facts.append(f);
+  if(still || !n) return;
+  const start = performance.now(), dur = 1100;
+  const tick = now => { const p = Math.min(1, (now - start) / dur); b.textContent = String(Math.round(n * (1 - Math.pow(1 - p, 3)))); if(p < 1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
 });
 
 /* Supporter count: written daily by .github/workflows/supporters.yml; shown once it reaches 3 */
