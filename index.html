@@ -278,6 +278,13 @@
   .teams p{color:#DADCE7; margin-top:8px; max-width:70ch; font-size:17.5px;}
   .teams .btn{white-space:nowrap;}
   @media (max-width:760px){ .teams{grid-template-columns:1fr; padding:24px 20px;} .teams .btn{justify-content:center; white-space:normal;} }
+  .drills{display:grid; gap:18px; background:var(--slate); color:#fff; border-radius:20px; padding:32px 36px;}
+  .drills .label{color:var(--peach);}
+  .drills h2{color:#fff; margin-top:6px;}
+  .drills p{color:#DADCE7; max-width:74ch; font-size:17.5px; margin-top:8px;}
+  .drills-list{display:flex; flex-wrap:wrap; gap:10px;}
+  .drills-list .btn{white-space:nowrap;}
+  @media (max-width:760px){ .drills{padding:24px 20px;} .drills-list .btn{flex:1 1 100%; justify-content:center;} }
   .coffee{display:grid; grid-template-columns:auto 1fr auto; gap:26px; align-items:center; background:var(--cream); border:2px solid var(--peach); border-radius:20px; padding:28px 32px;}
   .coffee .cup{font-size:54px; line-height:1;}
   .coffee h2{font-size:28px;}
@@ -377,6 +384,24 @@
   </div>
 </section>
 
+<section id="drills">
+  <div class="wrap">
+    <div class="drills">
+      <div>
+        <span class="label">Optional, paid</span>
+        <h2>Timed exam drills</h2>
+        <p>Finished the free mock exam and want more? Each drill is a timed practice exam with new questions written for it, drawn fresh on every attempt and marked with explanations. US$9.99 each, tax included, for 30 days of unlimited attempts on any device where you sign in with the same email address. Everything else on this site stays free.</p>
+      </div>
+      <div class="drills-list">
+        <a class="btn primary" href="https://drills.cardzo.co.in/buy/ccdv-f">CCDV-F drill</a>
+        <a class="btn primary" href="https://drills.cardzo.co.in/buy/ccdv-p">CCDV-P drill</a>
+        <a class="btn primary" href="https://drills.cardzo.co.in/buy/ccar-f">CCAR-F drill</a>
+        <a class="btn primary" href="https://drills.cardzo.co.in/buy/ccar-p">CCAR-P drill</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="teams">
   <div class="wrap">
     <div class="teams">
@@ -427,7 +452,7 @@
         </details>
         <details>
           <summary>Is it really free? Do I need an account?</summary>
-          <p>Yes, and no. There is no paywall, no sign-up and no cookies. Your progress (lessons ticked, flashcards known, mock scores) is kept in your own browser only. The site counts anonymous daily totals (visits, lessons opened, mock exams, videos) with no identifier attached, and counts nothing from browsers that ask not to be tracked. The only ask is an optional coffee.</p>
+          <p>Yes, and no. Everything on this site is free, with no paywall, no sign-up and no cookies. Your progress (lessons ticked, flashcards known, mock scores) is kept in your own browser only. The site counts anonymous daily totals (visits, lessons opened, mock exams, videos) with no identifier attached, and counts nothing from browsers that ask not to be tracked. The only asks are an optional coffee and the optional paid exam drills, which live on drills.cardzo.co.in and need a sign-in there; nothing on this site depends on them.</p>
         </details>
         <details>
           <summary>How do I book the real exam?</summary>
@@ -483,7 +508,7 @@
   </div>
 </footer>
 
-<script src="site-nav.js?v=2026120705"></script>
+<script src="site-nav.js?v=2026120801"></script>
 <script src="pulse.js?v=2026120701" defer></script>
 <script src="path-data.js?v=2026120705"></script>
 <script src="flashcards-data.js?v=2026120706"></script>

@@ -168,3 +168,7 @@ The four paid exam drills ($9.99 each) are NOT part of this public repo. Their q
 `C:\Users\Sandhya G\Claude\Claude Code\certprep-drills` (no GitHub remote) and are served only by the Cloudflare Worker
 after a Stripe payment is verified. Never copy drill questions, drill HTML or their explanations into this repo, its
 pages, flashcards or mocks. `.gitignore` blocks `*exam-drill*` and `drills/`.
+The site links to them in two places only: the "Exam drills" link in site-nav.js (to `https://drills.cardzo.co.in/buy/<track>`
+when the track has a drill, flagged `drill: true` in `TRACKS`, otherwise to the drills home) and the "Timed exam drills"
+section on the home page (`#drills`). Never link them from inside lessons, notes, flashcards or mock exams, and keep the
+home FAQ's "Is it really free?" answer saying that the drills are optional and need a sign-in on their own site.

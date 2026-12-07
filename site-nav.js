@@ -6,10 +6,10 @@
 const SOON = [["GITHUB", "GitHub Foundations"], ["PYTHON", "Python – Foundations"]];
 const TRACKS = {
     "ccao-f": { code: "CCAO-F", name: "Associate", exam: "ccao-f/practice/mock-exam-player.html" },
-    "ccdv-f": { code: "CCDV-F", name: "Developer", exam: "ccdv-f/practice/mock-exam-player.html" },
-    "ccdv-p": { code: "CCDV-P", name: "Developer Pro", full: "Claude Certified Developer – Professional", exam: "ccdv-p/practice/mock-exam-player.html" },
-    "ccar-f": { code: "CCAR-F", name: "Architect", exam: "ccar-f/practice/mock-exam-player.html" },
-    "ccar-p": { code: "CCAR-P", name: "Architect Pro", full: "Claude Certified Architect – Professional", exam: "ccar-p/practice/mock-exam-player.html" }
+    "ccdv-f": { code: "CCDV-F", name: "Developer", exam: "ccdv-f/practice/mock-exam-player.html", drill: true },
+    "ccdv-p": { code: "CCDV-P", name: "Developer Pro", full: "Claude Certified Developer – Professional", exam: "ccdv-p/practice/mock-exam-player.html", drill: true },
+    "ccar-f": { code: "CCAR-F", name: "Architect", exam: "ccar-f/practice/mock-exam-player.html", drill: true },
+    "ccar-p": { code: "CCAR-P", name: "Architect Pro", full: "Claude Certified Architect – Professional", exam: "ccar-p/practice/mock-exam-player.html", drill: true }
   };
   const PAGES = [
     ["journey", "Journey", "path.html"],
@@ -165,6 +165,10 @@ const TRACKS = {
     mock.href = TRACKS[track].exam;
     links.append(mock);
   }
+  // paid timed drills live on their own site; a track with a drill links straight to its page
+  const drills = el("a", "", "Exam drills");
+  drills.href = "https://drills.cardzo.co.in/" + (track && TRACKS[track].drill ? "buy/" + track : "");
+  links.append(drills);
   links.append(el("span", "sn-sep"));
   const faq = el("a", "", "FAQ"); faq.href = "./#faq";
   const gh = el("a", "", "GitHub"); gh.href = "https://github.com/CorporateChittyChat/claude-certification-prep";
