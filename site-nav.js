@@ -3,12 +3,12 @@
    data-page: home | journey | learn | videos | flashcards. Built with DOM calls and textContent only. */
 (function(){
   // certifications on the way: listed in both dropdowns with a "Coming soon" tag
-const SOON = [["CCAR-P", "Claude Certified Architect – Professional"],
-              ["GITHUB", "GitHub Foundations"], ["PYTHON", "Python – Foundations"]];
+const SOON = [["GITHUB", "GitHub Foundations"], ["PYTHON", "Python – Foundations"]];
 const TRACKS = {
     "ccao-f": { code: "CCAO-F", name: "Associate", exam: "ccao-f/practice/mock-exam-player.html" },
     "ccdv-f": { code: "CCDV-F", name: "Developer", exam: "ccdv-f/practice/mock-exam-player.html" },
-    "ccar-f": { code: "CCAR-F", name: "Architect", exam: "ccar-f/practice/mock-exam-player.html" }
+    "ccar-f": { code: "CCAR-F", name: "Architect", exam: "ccar-f/practice/mock-exam-player.html" },
+    "ccar-p": { code: "CCAR-P", name: "Architect Pro", full: "Claude Certified Architect – Professional", exam: "ccar-p/practice/mock-exam-player.html" }
   };
   const PAGES = [
     ["journey", "Journey", "path.html"],
@@ -134,7 +134,7 @@ const TRACKS = {
     const target = page && page !== "home" ? PAGES.find(p => p[0] === page) : null;
     a.href = withTrack(target ? target[2] : "path.html", id);
     if(id === track) a.setAttribute("aria-current", "true");
-    a.append(el("b", "", t.code), document.createTextNode("Claude Certified " + t.name + " – Foundations"));
+    a.append(el("b", "", t.code), document.createTextNode(t.full || "Claude Certified " + t.name + " – Foundations"));
     a.addEventListener("click", () => { try{ localStorage.setItem("fc-track", JSON.stringify(id)); }catch(e){} });
     menu.append(a);
   });
@@ -217,7 +217,7 @@ const TRACKS = {
     const m = el("div", "sn-menu");
     Object.entries(TRACKS).forEach(([id, t]) => {
       const a = el("a"); a.href = t.exam;
-      a.append(el("b", "", t.code + " mock exam"), document.createTextNode("Claude Certified " + t.name + " – Foundations"));
+      a.append(el("b", "", t.code + " mock exam"), document.createTextNode(t.full || "Claude Certified " + t.name + " – Foundations"));
       a.addEventListener("click", () => { try{ localStorage.setItem("fc-track", JSON.stringify(id)); }catch(e){} });
       m.append(a);
     });

@@ -1,6 +1,28 @@
-# CCAR-P — Claude Certified Architect – Professional
+# CCAR-P: Claude Certified Architect – Professional
 
-This track is planned. The study notes, flashcards and mock exam are not written yet. This page records the exam facts and the blueprint that applies from 7 December 2026, so the track is built against the right guide.
+Study material for Anthropic's senior architect certification. The [CCAR-F track](../ccar-f/) asks whether you know the right mechanism; this one gives you several sound mechanisms and a constraint, and asks which one an accountable architect would choose. The notes follow the exam guide that applies from 7 December 2026: seven domains and 39 skills, one lesson per skill. Videos are being recorded and will be added lesson by lesson.
+
+## Where the material lives
+
+- **Study notes:** [learn.html?track=ccar-p](https://certprep.cardzo.co.in/learn.html?track=ccar-p): every skill with its lesson, decision tables, what to know and the exam traps.
+- **Journey:** [path.html?track=ccar-p](https://certprep.cardzo.co.in/path.html?track=ccar-p): the lessons in order with time estimates, readiness and the completion certificate.
+- **Flashcards:** [flashcards.html?track=ccar-p](https://certprep.cardzo.co.in/flashcards.html?track=ccar-p), with a printable [traps sheet](https://certprep.cardzo.co.in/flashcards.html?track=ccar-p&mode=traps).
+- **Practice:** [worked questions](practice/episode-questions.md) (one per domain), a 30-question [mock exam](practice/mock-exam.md) with [answers](practice/mock-exam-answers.md), and the timed [player](https://certprep.cardzo.co.in/ccar-p/practice/mock-exam-player.html).
+- **Exam facts:** [exam-logistics.md](exam-logistics.md) and [exam-tips.md](exam-tips.md).
+
+## Domains and study guides
+
+| Domain | Weight from 7 December | Study guide | Lessons |
+|---|---|---|---|
+| 1. Solution design and architecture | 18% | [01-solution-design-and-architecture.md](domains/01-solution-design-and-architecture.md) | 1.1, 1.2, 1.3, 1.4, 1.6, 1.7 |
+| 2. Claude models, prompting and context engineering | 13% | [02-models-prompting-and-context.md](domains/02-models-prompting-and-context.md) | 2.1 to 2.6 |
+| 3. Integration | 21% | [03-integration.md](domains/03-integration.md) | 3.1 to 3.5, 3.7, 3.8, 3.9 |
+| 4. Evaluation, testing and optimisation | 17% | [04-evaluation-testing-and-optimisation.md](domains/04-evaluation-testing-and-optimisation.md) | 4.1, 4.2, 4.7, 4.3, 4.4, 4.5, 4.8 |
+| 5. Governance, safety and risk management | 16% | [05-governance-safety-and-risk.md](domains/05-governance-safety-and-risk.md) | 5.1, 5.6, 5.2, 5.3, 5.4, 5.5 |
+| 6. Stakeholder communication and lifecycle management | 7% | [06-stakeholder-communication-and-lifecycle.md](domains/06-stakeholder-communication-and-lifecycle.md) | 6.3, 6.2, 6.4 |
+| 7. Developer productivity and operational enablement | 8% | [07-developer-productivity-and-enablement.md](domains/07-developer-productivity-and-enablement.md) | 7.1, 7.2, 7.4 |
+
+Lesson numbers follow the exam guide's task numbers, so some numbers are skipped and a few lessons come out of numeric order, as they do in the guide.
 
 > Independent study material. Not affiliated with, endorsed by or approved by Anthropic. Exam details change; confirm the current exam guide before you book.
 
@@ -97,6 +119,6 @@ Integration is now the largest domain. Stakeholder communication halves, but arc
 - Configure the Agent SDK or Claude Code for a team: permission modes, hooks, subagent definitions, headless and CI operation.
 - Keep human ownership of AI-generated code.
 
-## Until this track is built
+## Before you start
 
-The [CCAR-F track](../ccar-f/) covers the foundations the Professional guide recommends: agent loops, orchestration, tools and MCP, Claude Code configuration, structured output and reliability. The [CCDV-F study notes](https://certprep.cardzo.co.in/learn.html?track=ccdv-f) cover caching, error classes, evaluation and security in more depth.
+The [CCAR-F track](../ccar-f/) covers the foundations the Professional guide recommends: agent loops, orchestration, tools and MCP, Claude Code configuration, structured output and reliability. If any of those feel shaky, work through it first.

@@ -69,9 +69,9 @@
   <div id="sections"></div>
   <footer>Independent study material. Not affiliated with, endorsed by or approved by Anthropic. Not a certification, score or prediction.</footer>
 </main>
-<script src="site-nav.js?v=2026120501"></script>
+<script src="site-nav.js?v=2026120702"></script>
 <script src="pulse.js?v=2026120701" defer></script>
-<script src="path-data.js?v=2026120501"></script>
+<script src="path-data.js?v=2026120702"></script>
 <script>
 const PATHS = window.PATH_DATA;
 const $ = id => document.getElementById(id);
@@ -83,7 +83,7 @@ try{ localStorage.setItem("fc-track", JSON.stringify(track)); }catch(e){}
 const P = PATHS[track];
 document.title = track.toUpperCase() + " video series in study order · Cert Prep";
 $("trackLabel").textContent = track.toUpperCase() + " · " + P.name;
-$("playlist").href = P.playlist;
+if(P.playlist) $("playlist").href = P.playlist; else $("playlist").remove();
 
 const ytId = url => { const m = /youtu\.be\/([\w-]{11})|[?&]v=([\w-]{11})/.exec(url); return m ? (m[1] || m[2]) : null; };
 let count = 0;
@@ -122,7 +122,7 @@ P.sections.forEach(sec => {
   });
   $("sections").append(h, grid);
 });
-$("intro").textContent = count + " videos, in watching order.";
+$("intro").textContent = count ? count + " videos, in watching order." : "The videos for this track are being recorded and will appear here in watching order. The study notes, flashcards and mock exam cover every skill now.";
 </script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 
 Free, community-written study material for Anthropic's Claude certifications — study notes per exam domain, original practice questions, a full mock exam, and a printable recap deck.
 
-**Exam guides changed on 7 December 2026.** Associate – Foundations, Developer – Foundations and Architect – Professional moved to new guides (70 items, new domain weights and skills). Architect – Foundations kept its guide. The CCAO-F and CCDV-F material here follows the guides that apply from 7 December; each track's `exam-logistics.md` shows what changed and what applied before.
+**Exam guides changed on 7 December 2026.** Associate – Foundations, Developer – Foundations and Architect – Professional moved to new guides (70 items, new domain weights and skills). Architect – Foundations kept its guide. The CCAO-F, CCDV-F and CCAR-P material here follows the guides that apply from 7 December; each track's `exam-logistics.md` shows what changed and what applied before.
 
 Built alongside the **[CCAO-F Exam Prep video series](https://www.youtube.com/playlist?list=PLFbwN1bk0S4c)** on [CorporateChittyChat](https://www.youtube.com/@Corporatechittychat), a channel for non-developer IT professionals — project managers, business analysts, delivery leads — working with AI. The **[CCDV-F Exam Prep series](https://www.youtube.com/playlist?list=PLHvgccck0QgI)** covers the developer certification, with runnable code in [ccdvf-course](https://github.com/chittychat-studio/ccdvf-course). The **[CCAR-F series](https://www.youtube.com/playlist?list=PLAn8gbZHOszE)** covers the architect certification and is being released lesson by lesson.
 
@@ -15,7 +15,7 @@ Built alongside the **[CCAO-F Exam Prep video series](https://www.youtube.com/pl
 | **Claude Certified Associate – Foundations (CCAO-F)** | Complete | [`ccao-f/`](ccao-f/) — study notes for the six domains and 21 skills of the guide that applies from 7 December 2026, 7 study guides, 38 practice questions, recap deck, video series |
 | **Claude Certified Developer – Foundations (CCDV-F)** | Complete | [`ccdv-f/`](ccdv-f/) — episode index, video series, 30-question mock exam; runnable code per episode in [chittychat-studio/ccdvf-course](https://github.com/chittychat-studio/ccdvf-course) |
 | **Claude Certified Architect – Foundations (CCAR-F)** | Notes complete; videos in progress | [`ccar-f/`](ccar-f/) — 5 domain study guides, notes for all 30 task statements, 10 worked questions, 30-question mock exam, 6 videos so far, and a runnable build for lessons 1.1 and 1.3 (free mock mode, offline tests) |
-| Claude Certified Architect – Professional (CCAR-P) | Planned | [`ccar-p/`](ccar-p/) — exam facts and the blueprint that applies from 7 December 2026 |
+| Claude Certified Architect – Professional (CCAR-P) | Study notes, flashcards and mock exam live; videos being recorded | [`ccar-p/`](ccar-p/): seven domains, 39 skills, on the guide that applies from 7 December 2026 |
 
 Each certification gets its own top-level folder with the same shape: `domains/` study notes, `practice/` questions and mock exams, `assets/` printable material, and a README mapping everything to the companion videos. The developer track is code-first, so its runnable builds live in a separate companion repo and `ccdv-f/` maps each episode to them.
 
@@ -59,7 +59,7 @@ Not affiliated with Anthropic; the home page FAQ says so plainly.
 
 ## Flashcards and traps
 
-**[Flashcards & traps](https://certprep.cardzo.co.in/flashcards.html)** — illustrated flip-card revision for every live track (CCAO-F, CCDV-F and CCAR-F), each answer with a mini diagram, a worked example and a memory hook, plus a "traps only" filter, saved progress, and a printable sheet that puts every exam trap next to the rule that beats it. ([source](flashcards.html))
+**[Flashcards & traps](https://certprep.cardzo.co.in/flashcards.html)** — illustrated flip-card revision for every live track (CCAO-F, CCDV-F, CCAR-F and CCAR-P), each answer with a mini diagram, a worked example and a memory hook, plus a "traps only" filter, saved progress, and a printable sheet that puts every exam trap next to the rule that beats it. ([source](flashcards.html))
 
 ## Contributing
 

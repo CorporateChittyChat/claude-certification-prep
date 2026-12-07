@@ -152,4 +152,887 @@ window.PATH_DATA = {
        "links": [["▶", "Sit the mock exam", "ccar-f/practice/mock-exam-player.html"], ["📝", "Answers explained", "read.html?doc=ccar-f/practice/mock-exam-answers.md"]]}
     ]}
   ]
+},
+"ccar-p": {
+ "title": "CCAR-P",
+ "name": "Claude Certified Architect – Professional",
+ "who": "For senior architects who deliver production Claude systems: design, integration, evaluation, governance and team enablement.",
+ "exam": "ccar-p/practice/mock-exam-player.html",
+ "flash": "flashcards.html?track=ccar-p",
+ "outcomes": [
+  "Decide what Claude does and what people keep, by reversibility, stakes and accountability, and choose the pattern, surface and runtime that fit the constraints",
+  "Choose the model tier, prompting technique, caching and context strategy that meet every latency, cost and quality limit",
+  "Integrate Claude with least privilege, the right retrieval and connection mechanism, and reliable retries without duplicate effects",
+  "Build evaluations from the business process, correct a biased judge, compare configurations fairly and trace a failure to its cause",
+  "Place guardrails and human checkpoints, control the injection surface, and evidence compliance obligations",
+  "Spot undeliverable commitments, write decision records with explicit trade-offs and hand over a complete operating package",
+  "Roll out Claude Code and the Agent SDK across teams with central settings, permissions, hooks and human ownership of code"
+ ],
+ "prereqs": [
+  "You design or run production systems built on Claude; the Architect – Foundations material is recommended first",
+  "About 12 hours in total, in lessons of 15 to 25 minutes",
+  "Nothing to install: every lesson is reading, a worked question and flashcards"
+ ],
+ "examMap": {
+  "Domain 1": 0,
+  "Domain 2": 1,
+  "Domain 3": 2,
+  "Domain 4": 3,
+  "Domain 5": 4,
+  "Domain 6": 5,
+  "Domain 7": 6
+ },
+ "sections": [
+  {
+   "title": "Before you start",
+   "lessons": [
+    {
+     "id": "ap-00",
+     "title": "Start here · The exam format, the binding constraint and the recurring traps",
+     "mins": 20,
+     "t": 7,
+     "links": [
+      [
+       "📖",
+       "Exam technique notes",
+       "learn.html?track=ccar-p#technique"
+      ],
+      [
+       "📄",
+       "Exam logistics and the domain weights",
+       "read.html?doc=ccar-p/exam-logistics.md"
+      ],
+      [
+       "🎯",
+       "Seven exam tips",
+       "read.html?doc=ccar-p/exam-tips.md"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The seven domains",
+   "lessons": [
+    {
+     "id": "ap-11",
+     "title": "1.1 · Delegation: Claude, people or both",
+     "mins": 25,
+     "t": 0,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccar-p#d1-1"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccar-p/domains/01-solution-design-and-architecture.md"
+      ],
+      [
+       "❓",
+       "Worked question",
+       "read.html?doc=ccar-p/practice/episode-questions.md#q1--domain-1-three-library-services-one-set-of-fines-rules"
+      ]
+     ]
+    },
+    {
+     "id": "ap-12",
+     "title": "1.2 · End-to-end architecture and the part that fails first",
+     "mins": 15,
+     "t": 0,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccar-p#d1-2"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccar-p/domains/01-solution-design-and-architecture.md"
+      ]
+     ]
+    },
+    {
+     "id": "ap-13",
+     "title": "1.3 · Choosing the architectural pattern",
+     "mins": 15,
+     "t": 0,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccar-p#d1-3"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccar-p/domains/01-solution-design-and-architecture.md"
+      ]
+     ]
+    },
+    {
+     "id": "ap-14",
+     "title": "1.4 · Multi-agent orchestration and where it breaks",
+     "mins": 15,
+     "t": 0,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccar-p#d1-4"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccar-p/domains/01-solution-design-and-architecture.md"
+      ]
+     ]
+    },
+    {
+     "id": "ap-16",
+     "title": "1.6 · Business value pillars, cost and SLA ceilings",
+     "mins": 15,
+     "t": 0,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccar-p#d1-5"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccar-p/domains/01-solution-design-and-architecture.md"
+      ]
+     ]
+    },
+    {
+     "id": "ap-17",
+     "title": "1.7 · Deployment surface and agent runtime",
+     "mins": 15,
+     "t": 0,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccar-p#d1-6"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccar-p/domains/01-solution-design-and-architecture.md"
+      ],
+      [
+       "🃏",
+       "Flashcards",
+       "flashcards.html?track=ccar-p&topic=0"
+      ]
+     ]
+    },
+    {
+     "id": "ap-21",
+     "title": "2.1 · Model tier selection",
+     "mins": 25,
+     "t": 1,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccar-p#d2-1"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccar-p/domains/02-models-prompting-and-context.md"
+      ],
+      [
+       "❓",
+       "Worked question",
+       "read.html?doc=ccar-p/practice/episode-questions.md#q2--domain-2-the-assistant-that-filled-the-gap"
+      ]
+     ]
+    },
+    {
+     "id": "ap-22",
+     "title": "2.2 · System prompt diagnosis and revision",
+     "mins": 15,
+     "t": 1,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccar-p#d2-2"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccar-p/domains/02-models-prompting-and-context.md"
+      ]
+     ]
+    },
+    {
+     "id": "ap-23",
+     "title": "2.3 · Prompting technique selection",
+     "mins": 15,
+     "t": 1,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccar-p#d2-3"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccar-p/domains/02-models-prompting-and-context.md"
+      ]
+     ]
+    },
+    {
+     "id": "ap-24",
+     "title": "2.4 · Context composition and token economics",
+     "mins": 15,
+     "t": 1,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccar-p#d2-4"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccar-p/domains/02-models-prompting-and-context.md"
+      ]
+     ]
+    },
+    {
+     "id": "ap-25",
+     "title": "2.5 · Cache breakpoints and reusable packaging",
+     "mins": 15,
+     "t": 1,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccar-p#d2-5"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccar-p/domains/02-models-prompting-and-context.md"
+      ]
+     ]
+    },
+    {
+     "id": "ap-26",
+     "title": "2.6 · Reasoning effort and context lifecycle",
+     "mins": 15,
+     "t": 1,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccar-p#d2-6"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccar-p/domains/02-models-prompting-and-context.md"
+      ],
+      [
+       "🃏",
+       "Flashcards",
+       "flashcards.html?track=ccar-p&topic=1"
+      ]
+     ]
+    },
+    {
+     "id": "ap-31",
+     "title": "3.1 · Least-privilege tool configuration",
+     "mins": 25,
+     "t": 2,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccar-p#d3-1"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccar-p/domains/03-integration.md"
+      ],
+      [
+       "❓",
+       "Worked question",
+       "read.html?doc=ccar-p/practice/episode-questions.md#q3--domain-3-the-refund-that-arrived-twice"
+      ]
+     ]
+    },
+    {
+     "id": "ap-32",
+     "title": "3.2 · Authentication and authorisation posture",
+     "mins": 15,
+     "t": 2,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccar-p#d3-2"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccar-p/domains/03-integration.md"
+      ]
+     ]
+    },
+    {
+     "id": "ap-33",
+     "title": "3.3 · Relieving the binding performance constraint",
+     "mins": 15,
+     "t": 2,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccar-p#d3-3"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccar-p/domains/03-integration.md"
+      ]
+     ]
+    },
+    {
+     "id": "ap-34",
+     "title": "3.4 · Instrumentation and monitoring gaps",
+     "mins": 15,
+     "t": 2,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccar-p#d3-4"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccar-p/domains/03-integration.md"
+      ]
+     ]
+    },
+    {
+     "id": "ap-35",
+     "title": "3.5 · Retrieval architecture selection",
+     "mins": 15,
+     "t": 2,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccar-p#d3-5"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccar-p/domains/03-integration.md"
+      ]
+     ]
+    },
+    {
+     "id": "ap-37",
+     "title": "3.7 · Connection mechanism selection",
+     "mins": 15,
+     "t": 2,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccar-p#d3-6"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccar-p/domains/03-integration.md"
+      ]
+     ]
+    },
+    {
+     "id": "ap-38",
+     "title": "3.8 · Progressive discovery or monolithic context loading",
+     "mins": 15,
+     "t": 2,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccar-p#d3-7"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccar-p/domains/03-integration.md"
+      ]
+     ]
+    },
+    {
+     "id": "ap-39",
+     "title": "3.9 · Production reliability controls",
+     "mins": 15,
+     "t": 2,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccar-p#d3-8"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccar-p/domains/03-integration.md"
+      ],
+      [
+       "🃏",
+       "Flashcards",
+       "flashcards.html?track=ccar-p&topic=2"
+      ]
+     ]
+    },
+    {
+     "id": "ap-41",
+     "title": "4.1 · Evaluation coverage gaps",
+     "mins": 25,
+     "t": 3,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccar-p#d4-1"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccar-p/domains/04-evaluation-testing-and-optimisation.md"
+      ],
+      [
+       "❓",
+       "Worked question",
+       "read.html?doc=ccar-p/practice/episode-questions.md#q4--domain-4-the-right-passage-the-wrong-day"
+      ]
+     ]
+    },
+    {
+     "id": "ap-42",
+     "title": "4.2 · Deriving evaluations from business processes",
+     "mins": 15,
+     "t": 3,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccar-p#d4-2"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccar-p/domains/04-evaluation-testing-and-optimisation.md"
+      ]
+     ]
+    },
+    {
+     "id": "ap-47",
+     "title": "4.7 · LLM-as-judge design and bias",
+     "mins": 15,
+     "t": 3,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccar-p#d4-3"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccar-p/domains/04-evaluation-testing-and-optimisation.md"
+      ]
+     ]
+    },
+    {
+     "id": "ap-43",
+     "title": "4.3 · Experimental design for configuration comparison",
+     "mins": 15,
+     "t": 3,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccar-p#d4-4"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccar-p/domains/04-evaluation-testing-and-optimisation.md"
+      ]
+     ]
+    },
+    {
+     "id": "ap-44",
+     "title": "4.4 · Root-cause isolation from logs and traces",
+     "mins": 15,
+     "t": 3,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccar-p#d4-5"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccar-p/domains/04-evaluation-testing-and-optimisation.md"
+      ]
+     ]
+    },
+    {
+     "id": "ap-45",
+     "title": "4.5 · Cost and latency optimisation",
+     "mins": 15,
+     "t": 3,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccar-p#d4-6"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccar-p/domains/04-evaluation-testing-and-optimisation.md"
+      ]
+     ]
+    },
+    {
+     "id": "ap-48",
+     "title": "4.8 · Model version migration",
+     "mins": 15,
+     "t": 3,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccar-p#d4-7"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccar-p/domains/04-evaluation-testing-and-optimisation.md"
+      ],
+      [
+       "🃏",
+       "Flashcards",
+       "flashcards.html?track=ccar-p&topic=3"
+      ]
+     ]
+    },
+    {
+     "id": "ap-51",
+     "title": "5.1 · Guardrail placement",
+     "mins": 25,
+     "t": 4,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccar-p#d5-1"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccar-p/domains/05-governance-safety-and-risk.md"
+      ],
+      [
+       "❓",
+       "Worked question",
+       "read.html?doc=ccar-p/practice/episode-questions.md#q5--domain-5-the-sailing-that-moved-itself"
+      ]
+     ]
+    },
+    {
+     "id": "ap-56",
+     "title": "5.6 · Prompt injection surface and controls",
+     "mins": 15,
+     "t": 4,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccar-p#d5-2"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccar-p/domains/05-governance-safety-and-risk.md"
+      ]
+     ]
+    },
+    {
+     "id": "ap-52",
+     "title": "5.2 · Risk assessment and ranking",
+     "mins": 15,
+     "t": 4,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccar-p#d5-3"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccar-p/domains/05-governance-safety-and-risk.md"
+      ]
+     ]
+    },
+    {
+     "id": "ap-53",
+     "title": "5.3 · Human-in-the-loop checkpoints",
+     "mins": 15,
+     "t": 4,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccar-p#d5-4"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccar-p/domains/05-governance-safety-and-risk.md"
+      ]
+     ]
+    },
+    {
+     "id": "ap-54",
+     "title": "5.4 · Architectural controls for compliance obligations",
+     "mins": 15,
+     "t": 4,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccar-p#d5-5"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccar-p/domains/05-governance-safety-and-risk.md"
+      ]
+     ]
+    },
+    {
+     "id": "ap-55",
+     "title": "5.5 · Bias source identification and mitigation",
+     "mins": 15,
+     "t": 4,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccar-p#d5-6"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccar-p/domains/05-governance-safety-and-risk.md"
+      ],
+      [
+       "🃏",
+       "Flashcards",
+       "flashcards.html?track=ccar-p&topic=4"
+      ]
+     ]
+    },
+    {
+     "id": "ap-63",
+     "title": "6.3 · Commitments the architecture cannot meet",
+     "mins": 25,
+     "t": 5,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccar-p#d6-1"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccar-p/domains/06-stakeholder-communication-and-lifecycle.md"
+      ],
+      [
+       "❓",
+       "Worked question",
+       "read.html?doc=ccar-p/practice/episode-questions.md#q6--domain-6-the-note-that-was-reliable"
+      ]
+     ]
+    },
+    {
+     "id": "ap-62",
+     "title": "6.2 · Architecture decision records",
+     "mins": 15,
+     "t": 5,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccar-p#d6-2"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccar-p/domains/06-stakeholder-communication-and-lifecycle.md"
+      ]
+     ]
+    },
+    {
+     "id": "ap-64",
+     "title": "6.4 · Operational handoff completeness",
+     "mins": 15,
+     "t": 5,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccar-p#d6-3"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccar-p/domains/06-stakeholder-communication-and-lifecycle.md"
+      ],
+      [
+       "🃏",
+       "Flashcards",
+       "flashcards.html?track=ccar-p&topic=5"
+      ]
+     ]
+    },
+    {
+     "id": "ap-71",
+     "title": "7.1 · Packaging and distributing Claude Code workflows",
+     "mins": 25,
+     "t": 6,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccar-p#d7-1"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccar-p/domains/07-developer-productivity-and-enablement.md"
+      ],
+      [
+       "❓",
+       "Worked question",
+       "read.html?doc=ccar-p/practice/episode-questions.md#q7--domain-7-the-hook-that-never-fired"
+      ]
+     ]
+    },
+    {
+     "id": "ap-72",
+     "title": "7.2 · Agent SDK and Claude Code configuration",
+     "mins": 15,
+     "t": 6,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccar-p#d7-2"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccar-p/domains/07-developer-productivity-and-enablement.md"
+      ]
+     ]
+    },
+    {
+     "id": "ap-74",
+     "title": "7.4 · Accountability for AI-generated code",
+     "mins": 15,
+     "t": 6,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccar-p#d7-3"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccar-p/domains/07-developer-productivity-and-enablement.md"
+      ],
+      [
+       "🃏",
+       "Flashcards",
+       "flashcards.html?track=ccar-p&topic=6"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Exam rehearsal",
+   "lessons": [
+    {
+     "id": "ap-cards",
+     "title": "All 51 flashcards, then the traps sheet",
+     "mins": 30,
+     "t": 7,
+     "links": [
+      [
+       "🃏",
+       "Flashcards",
+       "flashcards.html?track=ccar-p"
+      ],
+      [
+       "⚠",
+       "Traps and tricks sheet",
+       "flashcards.html?track=ccar-p&mode=traps"
+      ]
+     ]
+    },
+    {
+     "id": "ap-exam",
+     "title": "Timed mock exam: 30 questions in 60 minutes",
+     "mins": 60,
+     "exam": true,
+     "links": [
+      [
+       "▶",
+       "Sit the mock exam",
+       "ccar-p/practice/mock-exam-player.html"
+      ],
+      [
+       "⏱",
+       "Rehearse the real pace (51 min)",
+       "ccar-p/practice/mock-exam-player.html?min=51"
+      ],
+      [
+       "📝",
+       "Answers explained",
+       "read.html?doc=ccar-p/practice/mock-exam-answers.md"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
 }};
