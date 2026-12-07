@@ -59,6 +59,8 @@ Three checks: drop what leaves the binding constraint failing; drop what pushes 
 
 ### Move 4: Find the gap, then the fastest alert (3.4)
 
+**Targets before telemetry.** Before you instrument anything, agree the metrics and the **slices** (by intent, channel, language, tool), then the **SLOs** (a target for each indicator over a window, such as 99.5% of quoted times correct over 28 days) and the **error budgets** (the failures that target allows, with a policy for when the budget is spent, such as freezing prompt and model changes). Only then instrument the fields that compute them, and after that build dashboards, burn-rate alerts, baseline thresholds and runbooks. Give answer quality its own SLO. This is general reliability practice, not Anthropic guidance.
+
 Agents are non-deterministic: **read the trace**, never re-run to "see if it repeats", and count failures across many requests. A trace holds prompt version, model id, retrieved context, tool calls and results, tokens, cost, per-step latency, per-call status and error, and the response, joined by one **correlation id**.
 
 Telemetry (as of December 2026): the Agent SDK exports OpenTelemetry traces, metrics and logs, all **off until enabled**; traces are a beta needing one more setting; prompt text, tool inputs, tool results and response text are **excluded by default**. Claude Code traces cover Agent SDK sessions, with subagent calls nested under the tool call that started them. The Claude API can export Messages API and Managed Agents traces (beta) to a Console **destination** whose default content mode is **Metadata only**.
@@ -69,7 +71,7 @@ Alert on guard metrics at the **tail (p99)**, from **measured baselines**, on **
 
 The gap is the first "no": which signal changed, was it recorded, was it watched? Choose the alert that **fires first**, then the cheaper signal.
 
-> **The exam trap:** more uptime and latency alerts when dashboards are green and answers are wrong. Green means running, not right.
+> **The exam trap:** more uptime and latency alerts when dashboards are green and answers are wrong. Green means running, not right. In an order question, instrumenting everything or building dashboards first is the trap: targets and budgets come before them.
 
 ### Move 5: Cheapest architecture whose failure you can accept (3.5)
 
@@ -82,8 +84,9 @@ Three architectures: **pre-built RAG pipeline**, **agentic search with tools** (
 | Exact codes | BM25 (hybrid with embeddings) |
 | Conceptual | Embedding search |
 | Recall-critical | Hybrid search plus reranking |
+| Filter and aggregate (how many, totals, every X where Y) | A read-only SQL or query tool on the database; similarity search returns a top-k sample and cannot count |
 
-**Contextual retrieval:** Claude writes a 50 to 100 token context placing each chunk in its document, prepended before embedding (**contextual embeddings**) and before building the keyword index (**contextual BM25**). A generic document summary gave very limited gains. Anthropic's best result combined both with **reranking from 150 candidates** and the **top 20 chunks** (better than 10 or 5). Measure **recall@20** on a labelled set before and after each change, separately from answer quality. Chunk at headings when structure is guaranteed; keep tables whole.
+**Contextual retrieval:** Claude writes a 50 to 100 token context placing each chunk in its document, prepended before embedding (**contextual embeddings**) and before building the keyword index (**contextual BM25**). A generic document summary gave very limited gains. Anthropic's best result combined both with **reranking from 150 candidates** and the **top 20 chunks** (better than 10 or 5). Measure **recall@20** on a labelled set before and after each change, separately from answer quality. **Chunk by corpus shape:** code by function, class or syntax tree with its file path; short records one per chunk with fields as metadata; documents with guaranteed headings by section, tables whole; prose without reliable structure by semantic boundary or fixed size with overlap; transcripts by exchanges. Tables used for counts go into a database, not an index.
 
 **Fallbacks:** fixed-size chunks with overlap when there is no reliable structure; the keyword index for missed exact matches; search again or say "not found" when nothing relevant returns. Confident wrong answers after a refresh: check re-indexing and the same embedding model for documents and queries.
 
@@ -106,7 +109,7 @@ Compare MCP, a direct API or CLI, and an agent handoff against **latency, securi
 
 Read four cues: **surface-to-slice ratio**, **frequency**, **stability** (cache order is tools, then system, then messages; a change invalidates that level and later ones) and **latency** (each discovery is a turn). Up front suits a small, stable surface: fewer than 10 tools, or every tool used on every request. Growth costs window space (caching lowers price, not size), accuracy (past 30 to 50 tools; context rot) and price.
 
-Discovery mechanisms: **skills** (progressive disclosure), **tool search** (`defer_loading: true`; deferred tools stay out of the cached prefix; never defer the search tool itself) and **just-in-time retrieval**. Help search with users' words in descriptions, a service prefix, and monitoring of discovered tools. A tool marked `defer_loading` cannot also carry `cache_control`: put the cache breakpoint on a non-deferred tool.
+Discovery mechanisms: **skills** (progressive disclosure), **tool search** (`defer_loading: true`; deferred tools stay out of the cached prefix; never defer the search tool itself) and **just-in-time retrieval**. Help search with users' words in descriptions, a service prefix, a system-prompt line naming the tool categories, and monitoring of discovered tools. As of December 2026 (check docs.claude.com) tool search has a regex and a BM25 variant, searches names, descriptions and argument names and descriptions, and defers MCP connector servers through the toolset's `default_config`. A tool marked `defer_loading` cannot also carry `cache_control`: put the cache breakpoint on a non-deferred tool.
 
 Compare what one request pays. A cache read costs about 0.1 times the base input price on most models, so for a housing association with a 4,000-token core and 39,000 tokens of rarely used tools: everything up front and cached pays the equivalent of about 4,300 full-price tokens a message and chooses among 134 tools; the hybrid pays about 400 and chooses among 4 plus the search tool, with no extra turn on common messages; deferring everything adds a search turn to almost every message. Check the cached core meets the model's minimum cacheable length.
 
@@ -139,8 +142,9 @@ A tool action runs twice through your retry, Claude's new call, or a restarted t
 - Remove, scope down or replace; never log your way out of a tool the role does not need.
 - Every hop shows its own badge. Stronger sign-in is not a narrower scope.
 - Fix the failing number without spending the other; cite both.
+- Targets before telemetry: metrics, slices, SLOs and error budgets, then instrumentation.
 - Green dashboards mean running, not right. The first "no" is the gap.
-- Cheapest retrieval whose failure you can accept, and measure recall.
+- Cheapest retrieval whose failure you can accept, and measure recall. Chunk by shape; count with a query, not a search.
 - If the other side does not decide, it is a tool.
 - Hot core cached, long tail discovered.
 - Key the action, not the attempt.

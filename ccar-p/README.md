@@ -7,7 +7,7 @@ Study material for Anthropic's senior architect certification. The [CCAR-F track
 - **Study notes:** [learn.html?track=ccar-p](https://certprep.cardzo.co.in/learn.html?track=ccar-p): every skill with its lesson, decision tables, what to know and the exam traps.
 - **Journey:** [path.html?track=ccar-p](https://certprep.cardzo.co.in/path.html?track=ccar-p): the lessons in order with time estimates, readiness and the completion certificate.
 - **Flashcards:** [flashcards.html?track=ccar-p](https://certprep.cardzo.co.in/flashcards.html?track=ccar-p), with a printable [traps sheet](https://certprep.cardzo.co.in/flashcards.html?track=ccar-p&mode=traps).
-- **Practice:** [worked questions](practice/episode-questions.md) (one per domain), a 30-question [mock exam](practice/mock-exam.md) with [answers](practice/mock-exam-answers.md), and the timed [player](https://certprep.cardzo.co.in/ccar-p/practice/mock-exam-player.html).
+- **Practice:** [worked questions](practice/episode-questions.md) (one per domain), a 70-question [mock exam](practice/mock-exam.md) at the real exam's length with [answers](practice/mock-exam-answers.md), and the timed [player](https://certprep.cardzo.co.in/ccar-p/practice/mock-exam-player.html).
 - **Exam facts:** [exam-logistics.md](exam-logistics.md) and [exam-tips.md](exam-tips.md).
 
 ## Domains and study guides

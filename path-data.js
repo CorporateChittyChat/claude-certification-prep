@@ -993,7 +993,7 @@ window.PATH_DATA = {
    "lessons": [
     {
      "id": "ap-cards",
-     "title": "All 51 flashcards, then the traps sheet",
+     "title": "All 67 flashcards, then the traps sheet",
      "mins": 30,
      "t": 7,
      "links": [
@@ -1011,19 +1011,14 @@ window.PATH_DATA = {
     },
     {
      "id": "ap-exam",
-     "title": "Timed mock exam: 30 questions in 60 minutes",
-     "mins": 60,
+     "title": "Timed mock exam: 70 questions in 120 minutes, the real length",
+     "mins": 120,
      "exam": true,
      "links": [
       [
        "▶",
        "Sit the mock exam",
        "ccar-p/practice/mock-exam-player.html"
-      ],
-      [
-       "⏱",
-       "Rehearse the real pace (51 min)",
-       "ccar-p/practice/mock-exam-player.html?min=51"
       ],
       [
        "📝",

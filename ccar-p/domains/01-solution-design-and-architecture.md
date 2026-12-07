@@ -24,6 +24,10 @@ Justify each with three tests. **Reversibility:** can a wrong result be undone, 
 
 First guide from AI Fluency's 4D framework (Delegation): simple but time-consuming work suits Claude, uncertain work suits a thinking partner, work short of information needs data first, critical judgement may stay exclusively human. Its terms map across: Automation and Agency are delegated, Augmentation is collaborative, work reserved for human execution is retained.
 
+**Not a model job.** Before the three tests, ask whether a model belongs on the component at all. A rule that fully decides the result goes to code; a hard deadline of tens of milliseconds (scoring a card payment) stays with a scoring model or rules engine; lookup across millions of records is a search index or database. Claude can sit beside them: a written reason for each flag, a query built from a question, a summary of the hits.
+
+The **AI Fluency four Ds** (checked on Anthropic Academy, December 2026): **Delegation** (what work goes to AI), **Description** (communicating goal, context and format), **Discernment** (judging output critically), **Diligence** (responsible use, data care, owning the result). Architect's mapping: the delegation map, the prompt and tool descriptions, evaluation and output checks, governance. Stems may use the labels; the three tests still decide.
+
 Accountability never moves. Anthropic's commercial terms make the customer decide whether outputs fit its purpose and where people review them. The Usage Policy requires a **qualified person**, with authority to change it, to meaningfully review a **High-risk AI Recommendation** (legal advice to an individual is one example) before anyone relies on it or acts on it. Collaboration with a rubber-stamp reviewer is delegation by accident; delegated work still needs samples and totals, because outputs vary run to run.
 
 The tool list is the control: a prompt rules block guides but enforces nothing. For payments, give a tool that **queues** a payment and none that moves money. Against **indirect prompt injection**: least privilege; untrusted text inside a **tool result**, never the system prompt or a plain user text block; a tool description naming the content; a JSON wrapper; and a system prompt stating that tool content is untrusted and never overrides it.
@@ -78,9 +82,11 @@ A non-fork subagent starts **empty**: its **brief** carries objective, output fo
 | Control flow | Wrong order; one slow agent stalls a waiting coordinator; effort mismatch (50 subagents for a simple query; use one agent, 3 to 10 tool calls; SDK caps on nesting, concurrency, spend) |
 | Result synthesis | Lost attribution; no integration pass; missing result not marked |
 
+**Tool sprawl.** One agent whose tool list grows across unrelated domains loses selection accuracy (most errors pick another domain's tool) and pays for every definition on every request. Split by specialism: a subagent per domain with a short tool list and only its own credentials, dispatched by code when the domain is already known. A **router call** that trims one agent's list adds a model call per request and keeps every credential in one place. Keep one agent when single tasks need several domains' tools at once.
+
 **Observability:** log each agent's brief, tool calls, output and cost; `parent_tool_use_id` marks subagent messages in the Agent SDK. **Error recovery:** save results and **checkpoint**, resume not restart; retry in code and tell the agent; **gates** between stages; the coordinator **names the missing part**.
 
-> **The exam trap:** "more subagents" or "a larger model" for gaps and duplicates (fix the briefs); assuming subagents see the coordinator's conversation; free-text hand-offs; full restarts.
+> **The exam trap:** "more subagents" or "a larger model" for gaps and duplicates (fix the briefs); a router call or a bigger model for tool sprawl across domains (split by specialism); assuming subagents see the coordinator's conversation; free-text hand-offs; full restarts.
 
 ### Move 5 · Ceilings cut, outcomes rank (1.6)
 

@@ -25,6 +25,18 @@ When a failure escapes a passing suite, it missed one of three things: a **dimen
 
 Accuracy compares an answer with the expected answer you wrote; groundedness compares it with the passages it was given. Wrong grading targets: the format, one score for the whole output, the reply, a proxy. Grade code-checkable fields with code; give the judge the rest. Latency: time to first token for streamed chat, total completion time (baseline latency) for pipelines, targets on p95 or p99. Safety example from Anthropic: under 0.1% of 10,000 outputs flagged for toxicity. A **success metric** should improve; a **guard metric** must not worsen. Leading signals (refusal rate) warn; lagging proof (a formal evaluation) decides. Push a proxy hard and it can rise while the outcome stays flat: the **proxy trap**.
 
+Pick the **kind of test** by the risk the requirement names:
+
+| Test type | Catches | When |
+|---|---|---|
+| Unit (your own code, fixed inputs, no model call) | Logic errors in code you control | Every commit |
+| Integration or end-to-end (agent, tools, a test instance of the downstream system) | Broken contracts at the seams; actions that never land | Before release and before any supplier or tool change |
+| Smoke (a handful of cases) | A build that no longer starts or answers | Every pull request |
+| Regression (inputs that failed before) | A fixed fault returning after a prompt, template or model change | Full suite, required check |
+| Adversarial (injections, leading questions) | Safety and security failures | Before go-live and after changes |
+
+Unit tests built on responses the team wrote prove only the team's assumption: a supplier's format change needs an end-to-end test against the supplier's test instance, with code checking the final state.
+
 > **The exam trap:** lifting the accuracy target when a reply contradicts the passage it was handed. Accuracy never compares replies with passages. Also wrong: a metric for the step that worked (retrieval, when the trace shows the right passage), a post-release survey, mean latency as the SLA, harmful-output rate alone.
 
 ### Move 2 · Derive the evaluation from the process (4.2)
@@ -39,7 +51,9 @@ Each evaluation serves one decision: a prompt edit, a model swap or the release 
 
 **Populations:** representative and edge (missing, irrelevant, overlong, harmful or ambiguous input) at production share; adversarial (injection, leading questions) and regression (one per incident) sized by risk. **Golden set:** versioned, held out (no case doubles as a few-shot example), refreshed. Report standard error and a confidence interval; run a power analysis; over-sample high-stakes behaviour. **Pairing rule:** code (exact match, string match, schema validation) where it can grade; a judge with a detailed rubric where it cannot; people to check the judge and settle unclear cases. Prefer more automated cases over fewer hand-graded ones.
 
-> **The exam trap:** judging a prompt change by a business outcome measured weeks after release. Also wrong: a round-number threshold, more happy-path cases for recurring incidents, eval cases pasted in as few-shot examples, human review of every case, an unvalidated judge.
+**Acceptance is not correctness.** A 94% acceptance rate shows reviewers took the drafts, and checking falls as trust grows. Score a blind sample of accepted drafts against expert answers worked out from the source, by case type. Errors clustered on a rule the system never saw are a **scope gap**: add the rule to the specification and the cases, then score again. Every stated requirement (cost ceiling, response time, access) gets its own metric; write criteria and slices first, then label the set, then score.
+
+> **The exam trap:** judging a prompt change by a business outcome measured weeks after release. Also wrong: a round-number threshold, more happy-path cases for recurring incidents, eval cases pasted in as few-shot examples, human review of every case, an unvalidated judge, a reviewer acceptance rate offered as accuracy.
 
 ### Move 3 · Calibrate the judge, then correct the bias (4.7)
 
@@ -117,6 +131,8 @@ Count fixes as well as regressions; a model that fails 19 cases can have at most
 
 - A new metric must fail the release that failed. Groundedness compares with passages, accuracy with expected answers.
 - Grade an agent by the final state of its records, never its reply.
+- Test where the risk lives: unit for your code, end-to-end for seams, regression for old faults, adversarial for hostile input.
+- Acceptance is not correctness: score accepted drafts blind against expert answers; a cluster on an unseen rule is a scope gap.
 - Floor from the cost of one wrong answer. Evaluate the step the decision changes; check the outcome after launch.
 - Representative and edge at production share; adversarial and regression by risk. Golden sets: versioned, held out, refreshed.
 - Find what the judge's disagreements share; correct the judge, not the assistant.

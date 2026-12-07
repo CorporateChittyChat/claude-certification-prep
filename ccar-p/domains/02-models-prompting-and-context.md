@@ -48,12 +48,14 @@ Each instruction: where it applies, exact format, what to do instead, and **the 
 
 Three habits over-constrain: a rule for every past failure (use a few diverse canonical examples instead), a format tighter than the task, and forceful wording. Claude Opus 4.5 and 4.6 respond more strongly to system prompts, so "CRITICAL: You MUST use this tool" written for older models can cause overuse; write "Use this tool when...". Test one legitimate request per new rule.
 
+**Rules that clash** are a behaviour gap. When two instructions can apply to one request ("under 60 words" and "list every fee band"), Claude settles it silently and differently from run to run. Decide it yourself: remove one, narrow one so they never meet, or add one line saying which wins and why. Capitals on one side and examples showing both behaviours settle nothing. Retest requests on both sides.
+
 A prompt is one layer. A rule that must hold every time also gets a check in code (lesson 5.1); the exam guide's Sample 2 rejects an option for relying on model behaviour.
 
 > **The exam trap:** capitals, CRITICAL and one rule per incident. They add nothing the prompt was missing. Also wrong: a bigger model or a lower temperature after an invented fact (Claude 4.7 and later, and Claude Mythos Preview, reject a non-default temperature); keeping every field required with a bold "never invent" rule (make the field nullable); a vaguer prompt; and a code check when the question asks how to revise the prompt.
 
 **Remember**
-- Scope, format, behaviour: name the gap.
+- Scope, format, behaviour: name the gap. Two rules that clash: say which wins.
 - Every rule with its reason, plus an escape hatch and a route onward.
 
 ### Move 3: Cheapest technique for the failure you see (2.3)

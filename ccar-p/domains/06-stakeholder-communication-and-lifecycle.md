@@ -6,7 +6,7 @@
 
 One idea runs through the whole domain: **say only what you can measure, and write down everything the next person needs.** A promise in a contract, a risk in a decision record and a page in a handover pack fail the same way: they claim more than the evidence shows, or they leave out the one thing someone else will need.
 
-## The six moves
+## The seven moves
 
 ### Move 1: Check every commitment before anyone signs (6.3)
 
@@ -67,6 +67,25 @@ Commit looser than the envelope (10 s where you measured 7): the gap is headroom
 
 Wrong options come in four families: **accept** (sign the number, price before discovery), **hide** (delete a step, narrow silently), **refuse or go over the owner**, and **add process** with no measurement.
 
+**Before any promise: discovery and requirements (6.3).** A request arrives as a wish ("help with complaints"). Break it into **actors** (who uses it, who is affected, who owns the result), **triggers** (what starts each piece of work), **outcomes** (what is checkably different afterwards) and **constraints**. Run discovery with a method: a short workshop per constraint area with its owner, real examples gathered beforehand, open questions listed with owners. It ends with requirements and gating criteria the sponsor signs.
+
+| Statement | Kind | Still needs |
+|---|---|---|
+| "Drafts a reply citing the policy clause" | Functional | An acceptance test on real cases |
+| "Replies in under 20 seconds" | Non-functional: latency | Percentile, measurement point, window |
+| "Must not cost much" | Non-functional: cost, not yet a requirement | A figure per item and a stop level |
+| "Text stays in the UK" | Non-functional: residency | The setting and its evidence |
+| "Every draft traceable to its sender" | Non-functional: auditability | The log field and its retention |
+| "Staff should like it" | A wish | A criterion, thresholds, a baseline |
+
+Every requirement gets a **success threshold** (go) and a **stop threshold** (pause or rethink) against a **measured baseline**, agreed before building; agreed afterwards, the results choose the target.
+
+**Scope moves.** For a late addition, write the impact (work, new evaluation cases, date, cost, risk against the success criteria) and give the sponsor three choices: **defer, descope or extend**. Record the choice in the change log, and in a decision record if the design changes. Never absorb it quietly: the time comes out of testing.
+
+**Alignment is a routine:** papers and evidence before each review, decisions written with an owner and a date, assumptions revisited on a cadence (fortnightly in build, monthly live), disagreements settled openly with dissent recorded. A feedback session ends with owned, dated actions.
+
+> **Also a trap:** building the evaluation set first and setting the pass mark from the first results; saying yes to a late feature in the meeting; treating "fast, cheap and secure" as requirements because everyone nodded.
+
 ### Move 3: Seven parts, checked against every constraint (6.2)
 
 An **architecture decision record (ADR)** covers one decision: the choice, who made it, why, and the risks the **owner** agreed to carry. The **sponsor** pays. ADRs are long-standing software practice, not an Anthropic product.
@@ -114,6 +133,19 @@ So write behaviour as a **measurement**: rate, population and interval; what was
 
 > **The exam trap:** the most reassuring revision ("stricter prompt, temperature 0") is the least supported. Choose the one with a rate, an interval, a population, the untested cases and a named catcher, which meets every obligation inside the decision instead of listing it as accepted risk.
 
+**Briefing each audience (6.2).** The ADR keeps the reasoning; a briefing gets the decision taken. **Lead with the decision**, your recommendation and the headline risk, then give each audience its section, all citing **one table of figures**, with single-audience detail in an appendix.
+
+| Audience | Lead with | Must also see |
+|---|---|---|
+| Executive or sponsor | The decision asked, outcome, cost | Trade-off and residual risk, with who accepts it |
+| Engineering | Rationale and chosen design | Alternatives and why they lost; interfaces; open questions |
+| Security and compliance | Data flows and trust boundaries | Threats, control-to-obligation map, residual risk and its acceptor, audit evidence |
+| Product | What changes for users | Scope, exclusions, dates |
+
+A committee with mixed concerns (finance, legal, IT) gets one document circulated in advance: a one-page decision summary, then a short section per concern.
+
+> **Also a trap:** walking the whole committee through the full technical design, or sending each reader a version holding only its own figures. The first hides the decision; the second lets one reader accept a risk another never saw.
+
 ### Move 5: Two questions and four tasks test a handover pack (6.4)
 
 Test every page: would it change what a competent engineer who was not there would do?
@@ -145,8 +177,24 @@ Specify each fix as **document, content, owner, place**. "Write better documenta
 
 > **The exam trap:** **more of what exists** (diagrams, limitations, another walkthrough), **the build team on call**, and **waiting for production**. Add the missing kind of document and watch the team use it.
 
+### Move 7: Build guides for builders, and keep evidence across the lifecycle (6.4)
+
+**Implementation guide.** For a team that will build the design rather than run it. First name the audience and agree the outline with its lead. Then six parts: **component responsibilities** (what each does and must not do), **interface contracts** (inputs, outputs, schemas, errors, limits), **sequence diagrams of the main flows** with the failure path, **configuration parameters with defaults and safe ranges** (model ID, `max_tokens`, timeouts, retries, thresholds; which need a decision record to change), a **known-limitations register** with measured rates, and an **on-call playbook stub** that grows into the runbooks.
+
+**Continuity across phases** (discovery, design, build, pilot, production, iteration, retirement). Carry the **evaluation set** forward, growing it from production failures and rerunning it at each phase gate so scores stay comparable. End each phase with **lessons learned** the next phase reads. Choose the next change from telemetry, graded samples, regression results and feedback, ranked by harm or cost.
+
+| Change | Route |
+|---|---|
+| Prompt edit, new example, more documents of the same kind | Iterate: regression suite, then ship |
+| Successor model before a retirement date, interfaces unchanged | Iterate: rerun the full baseline before the date |
+| The agent carries out what it used to draft; a read-only tool starts writing; a new data class crosses a boundary | **Back to design**: decision record, contracts, risk register, gates, extended evaluations |
+
+> **The exam trap:** a new responsibility shipped as an ordinary prompt iteration because the regression suite passed, or a fresh evaluation set started for production so nothing compares with the pilot.
+
 ## Remember
 
+- Discovery: actors, triggers, outcomes, constraints. Functional and non-functional requirements, each with success and stop thresholds against a baseline.
+- Late additions: impact, then the sponsor chooses defer, descope or extend.
 - Every commitment, its owner, and a measurement or dependency document behind it.
 - Six elements; commit inside the envelope.
 - No promise above a best-effort platform: own components, named dependency, fallback counted as available.
@@ -155,8 +203,11 @@ Specify each fix as **document, content, owner, place**. "Write better documenta
 - ADR: seven parts, every constraint checked, a rate with an interval and an owner, a recommendation.
 - Owners trade cost, quality, scope and date. Nobody signs away an obligation.
 - Disagree with evidence, then build the owner's choice; never silently, never over their head first.
+- Brief with the decision first, a section per audience, one set of figures.
 - Handover: safe to change, able to notice damage. Assumption, dependency, runbook entry.
 - Document, content, owner, place. Beside the code.
+- Implementation guide: audience and outline first, then responsibilities, contracts, flows, configuration with defaults, limitations, playbook.
+- Carry the evaluation set through every phase. New responsibility or contract: back to design.
 
 ## Practice
 

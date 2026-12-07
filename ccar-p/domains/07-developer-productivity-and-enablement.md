@@ -64,6 +64,8 @@ Exam order: unchangeable requirement, managed; everyone needs it, force-enable; 
 
 > **The exam trap:** teams copying the parts into their own repositories (copies drift); project-level `enabledPlugins` when everyone must have it (editable, not installed); an unchangeable rule in a deployed CLAUDE.md (guidance only); locking everything (nothing adapts); controls on laptops but not on the CI runner.
 
+**Before the pilot, and who publishes skills.** A pilot needs a baseline measured without Claude, the managed versus project split decided, managed settings confirmed with `/status` on each pilot machine, shared settings and CLAUDE.md committed, and success criteria with an end date. Configure as you go and the pilot measures a moving target. For skills at scale, use **federated authorship behind a central gate**: domain teams write and test skills (each with a named owner), the platform group reviews scripts, secrets, descriptions and context cost, publishes through the company marketplace as versioned plugins, and retires unused ones.
+
 **Remember (7.1)**
 
 - Plugin = manifest + five kinds of part. Read every hook and server first.
@@ -72,6 +74,7 @@ Exam order: unchangeable requirement, managed; everyone needs it, force-enable; 
 - Deny anywhere beats allow everywhere; teams add, never remove.
 - Console API key: different organisation. Put the managed file on the runner.
 - `allowManagedHooksOnly` stops committed hooks, not a repository's `.mcp.json` servers.
+- Pilot only on a decided, delivered, measured baseline. Teams author skills; a central gate publishes them.
 
 Worked question: [Q7, the hook that never fired](../practice/episode-questions.md#q7--domain-7-the-hook-that-never-fired)
 
@@ -130,6 +133,26 @@ No one behind the permission host: `--permission-prompts none` or `permissionPro
 
 > **The exam trap:** bypassPermissions on a shared runner so CI "stops waiting": no checks, no injection protection. Use dontAsk, an exact allow list and a cap. Also wrong: a CLAUDE.md sentence as the control, `--bare` with a hook guardrail, a "read-only" reviewer with Bash, `allowedTools` as a restriction.
 
+### Which settings file wins
+
+As of December 2026 (check docs.claude.com), the highest level that sets a key wins:
+
+| Level, highest first | File | Use it for |
+|---|---|---|
+| Managed | `managed-settings.json`, MDM or OS policy, server-managed | Policy no one may change |
+| Command line | `--settings` (one session) | A one-run experiment |
+| Project local | `.claude/settings.local.json` (kept out of git) | Your override in one repository; "don't ask again" approvals |
+| Shared project | `.claude/settings.json` (committed) | Team rules, hooks, plugins, project environment variables |
+| User | `~/.claude/settings.json` | Your theme, editor mode, default model, personal allows everywhere |
+
+Permission **lists merge** across levels, then **deny, ask, allow** decide regardless of level: a user-level deny blocks a project allow, and a local allow cannot silence a project ask. Trace a surprise with `/status` (sources loaded), `/permissions` (resolved rules), then the files from managed down; `claude doctor` lists rejected entries. `~/.claude.json` holds app state and local or user MCP servers; permissions or hooks there are ignored.
+
+### When an MCP server will not show up
+
+Status: `claude mcp list`, `claude mcp get <name>` or `/mcp`. Scopes: local (default), project (`.mcp.json` at the repository root, committed), user; a name clash goes to local, then project, then user, whole entry. A dismissed one-time approval leaves a project server disabled: `claude mcp reset-project-choices`, restart, approve (`-p` runs load project servers without asking, so CI can work while a laptop does not). `mcpServers` in `settings.json` is never read. Relative paths in `command` or `args` fail from other folders. `MCP_TIMEOUT` for slow starts; `claude --debug=mcp` when a connected server lists no tools; `claude --safe-mode` to rule your configuration in or out.
+
+Put help where developers work (terminal, IDE extensions, pull requests), not in a chat bot outside the repository and its guardrails.
+
 **Remember (7.2)**
 
 - Must never happen: a deny rule or a hook, never a sentence.
@@ -137,6 +160,8 @@ No one behind the permission host: `--permission-prompts none` or `permissionPro
 - Text rules miss child processes: add the sandbox.
 - Read-only means no Bash. Plan holds for subagents.
 - CI: dontAsk, exact allow list, no `--bare` with hook guardrails, a cap.
+- Settings: managed, command line, local, project, user; lists merge; deny, ask, allow.
+- MCP: listed, approved, started, serving.
 
 Worked question: [Q7, the hook that never fired](../practice/episode-questions.md#q7--domain-7-the-hook-that-never-fired)
 
@@ -165,6 +190,8 @@ Claude Approvals: if the policy lets Claude approve, GitHub can count that as th
 Audit merges: count only `APPROVED` reviews by a `User` other than the author on the head commit; check bot-opened pull requests by hand.
 
 > **The exam trap:** "Code Review found nothing and the tests passed, so merge." Code Review advises; it never approves. Also wrong: a CLAUDE.md rule to wait, the trailer or metrics as the control, a ban on AI code, approval from the summary, self-review. The right answer has the code host enforcing a person's approval with no bypass.
+
+**Generated documentation** follows the same path: Claude reads the code first and names the files each section rests on, and the document goes through the same pull request and named approval as code.
 
 **Remember (7.4)**
 

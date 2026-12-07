@@ -52,7 +52,7 @@ The wrong options are rarely nonsense. They are real techniques used at the wron
 
 ## Before you book
 
-- Sit the [mock exam](practice/mock-exam-player.html) under time: 30 questions in 60 minutes is the same pace as the real exam.
+- Sit the [mock exam](practice/mock-exam-player.html) under time: 70 questions in 120 minutes, the same length and pace as the real exam.
 - Check your weakest domain on the [learning path](https://certprep.cardzo.co.in/path.html?track=ccar-p) and revisit it before booking.
 - Exam content is confidential. You accept a non-disclosure agreement before the exam starts. Nothing in this project reproduces exam items.
 

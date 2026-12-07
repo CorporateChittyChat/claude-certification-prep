@@ -33,7 +33,21 @@ Write the misuse path in four steps: the entry point and the author of that text
 
 > **The exam trap:** a stronger system prompt, a bigger model, or a weekly sample of logged replies. The first two leave the capability connected; the third is detective and the harm has already landed. Equally wrong at the other end: removing the tool, or gating every call, when the stem states a use that needs it. Scope it in code so only the misuse fails.
 
-**Remember:** words ask, code decides; place the control where the paths meet; remove what nobody legitimately needs.
+**What a Skill can hold, and what it cannot.** A Skill is instructions, scripts and reference files that Claude follows by choice, so it is the place for content rules (sections, wording, checklists, claims never to make) and never the place for a control. Caller authorisation (the role read from the login and checked in the tool's code), the audit log (written by your code at the call) and retention (set in your stores) belong to the application. A veterinary group's approved letter Skill keeps the letter's structure; `send_discharge_letter` itself refuses a dose change from a non-vet and writes who sent each letter.
+
+| Concern | Where it lives |
+|---|---|
+| Sections, wording, checklists | The Skill |
+| Claims never to make | The Skill, plus an output gate if a breach must never reach a person |
+| Who may run an action | The tool's code, role from the login |
+| Who did what | The tool's code, written at the call |
+| Retention and access | Stores and platform settings |
+
+**Keep the layers tested.** Check a pre-execution allowlist in tool code (recipients, hosts, record types, amounts) before any call that sends or changes something, validate the output's shape and its business rules, and keep every red-team payload, beside the honest requests that must still pass, as an **adversarial regression set** rerun after each change to the prompt, model, tool, Skill or screen.
+
+> **Also a trap:** "add the approval rule and the logging rule to the approved Skill, no release needed". Both become requests Claude may not follow, and a note Claude writes is not an audit record.
+
+**Remember:** words ask, code decides; place the control where the paths meet; remove what nobody legitimately needs; a Skill shapes content, the application authorises and logs.
 
 ### Move 2: Keep outside text as data, and shrink what it can reach (5.6)
 
@@ -80,7 +94,21 @@ Separate workloads into **workspaces** with their own lower limits, cap turns pe
 
 > **The exam trap:** a high per-step accuracy figure offered as the risk assessment for a multi-step agent. Errors flow into later steps, and accuracy says nothing about what a wrong action costs or how you would notice it. Also wrong: ranking by likelihood, a review step with no measured override rate, and treating the spend cap as one application's limit.
 
-**Remember:** can't undo, can't see: top of the register; one injection row, owned by least privilege; the spend cap belongs to the whole organisation.
+**Inventory before rating.** Two passes come first. **Assets**, each with its sensitivity: the data read (which is personal or regulated), the money it can move, the tools that change things, the decisions about people its output feeds. **Actors and routes**: customers typing, outsiders whose text arrives in documents or tool results, staff with wider access, vendors and their servers, your own scheduled jobs. Only then list failures and rate exposure; a blast radius rated before the inventory is a guess.
+
+**Two kinds of failure mode.**
+
+| | Infrastructure fault | Model-intrinsic failure |
+|---|---|---|
+| Examples | Timeout, 429, 529, outage, bad deployment | Confident wrong answer, over-refusal, skipped instruction, schema miss, drift after a change |
+| The request | Fails | Succeeds with HTTP 200 |
+| Detection | Status codes, health checks, error rate | Code checks against a source, graded samples, regression reruns, override rates |
+
+A register whose only detection for a model-intrinsic row is the API error rate has no detection for that row.
+
+> **Also a trap:** scoring likelihood and impact for each threat a workshop names before anyone lists the assets, or counting an error-rate alert as the detection for wrong answers.
+
+**Remember:** assets and actors before ratings; quiet failures return 200; can't undo, can't see: top of the register; one injection row, owned by least privilege; the spend cap belongs to the whole organisation.
 
 ### Move 4: Gate the call you cannot take back (5.3)
 
@@ -100,7 +128,11 @@ The **Usage Policy** names eleven High-risk Areas (among them legal, medical, cr
 
 > **The exam trap:** approval on every tool call when the stem mentions a backlog; a gate on the plan instead of the irreversible call; a review after the action has left; a second or more senior reviewer who sees nothing new; escalation on the model's self-reported confidence. The guide's rule: the gate for an irreversible step is deterministic, not left to the model's judgement.
 
-**Remember:** gate what you cannot take back; constrain or sample the rest; a gate without an override rate is unproven.
+**When volume beats capacity, stratify.** Read in full every item an objective trigger selects, and spend the rest on a random slice of routine items, reporting an error rate per stratum. A train operator drafts 2,400 compensation replies a day and can review 450: the 160 awards over £100, the 40 whose award fails a code check against the timetable record and the 20 where a customer asked for a person are all read (220); the other 230 slots sample the 2,180 routine replies, about one in ten. An even 19% sample would leave about four in five high-value replies unread; dropping the routine slice would leave drift there unseen.
+
+**Escalation triggers are objective:** worded so two engineers route the same case the same way, computed in code, tested against outcomes. Value or impact thresholds, policy categories, failed checks, classifier flags, a request for a person, repeated failure in one conversation. A model's confidence in itself qualifies only once shown to predict errors. Before a pilot, write down the oversight points, sampling rates, triggers and who receives escalations.
+
+**Remember:** gate what you cannot take back; constrain or sample the rest; read every triggered item and a random slice of the routine; a gate without an override rate is unproven.
 
 ### Move 5: Match the control to the noun in the obligation (5.4)
 
@@ -115,7 +147,26 @@ Name what the obligation is about: **location, duration, the fields sent, an acc
 
 > **The exam trap:** zero data retention offered for a residency obligation (it acts on a period, not a place). Close behind: encryption, a notice or consent while the same fields are still sent; the tenant named in the system prompt; the vendor agreement left until renewal.
 
-**Remember:** match the control to the noun; the scope is every copy; agreements before data.
+**Before mapping: applicability and vendor terms.** Settle which regimes apply to which data (legal or the data protection officer decides; you bring the data inventory) and what each vendor's agreement covers, leaves out and leaves to you. Evidence built on a feature the agreement does not cover fails at audit.
+
+**GDPR** (EU; the UK has the UK GDPR). Articles checked December 2026:
+
+| Duty (article) | Control | Evidence |
+|---|---|---|
+| Processor terms (28) | Terms with every processor before personal data reaches it: documented instructions, security, control of further processors, help with requests, delete or return at the end | Signed or incorporated terms; processor list |
+| Minimisation, storage limitation (5) | Only the fields needed; a retention period per copy, enforced | Field list per hop; deletion job records |
+| People's rights (12, 15 to 22) | Inventory of copies; find, correct or erase each | Request log: action within one month (extendable by two for complex or numerous requests) |
+| Impact assessment (35) | Before processing likely to be high risk | The signed assessment |
+| Breach (33) | Detection and a notification route | Notice to the supervisory authority within 72 hours where feasible |
+| Solely automated significant decisions (22) | A person who genuinely decides | Review records |
+
+On Anthropic's side, as of December 2026 (check the current terms): the **Data Processing Addendum is incorporated into the Commercial Terms**, so accepting them accepts it, with the customer as controller and Anthropic as processor. Through another platform, that platform's terms govern. Every other processor, including anything fed by a connector, needs its own terms.
+
+**HIPAA: what the BAA covers** (Anthropic's BAA help article, as of December 2026; check it). Covered: the first-party API in a **HIPAA-ready organisation**; **Claude Enterprise once the Primary Owner turns on the HIPAA configuration and accepts the BAA** (no coverage before that); Claude in Microsoft Foundry. Only the organisation that accepted it. Not covered, and not available to HIPAA-ready API organisations: Batch API, Files API, Skills API, code execution, web fetch. Data sent to third parties through MCP servers or connectors is outside Anthropic's BAA; Claude Code through Bedrock, Google Cloud or Foundry is outside it too, so confirm the cloud provider's agreement. The customer keeps PHI in covered features, reviews skills and plugins before staff get them, and owns exported telemetry. ZDR is not a HIPAA prerequisite, and a plan alone is not coverage.
+
+> **Also a trap:** "Enterprise plus zero data retention makes it HIPAA compliant", and "the model provider's DPA covers the analytics tool we connected". Coverage comes from the agreement and its covered list, for each party that receives the data.
+
+**Remember:** match the control to the noun; the scope is every copy; agreements before data, one per party that receives it.
 
 ### Move 6: Find the bias source before you fix it (5.5)
 
@@ -136,11 +187,11 @@ Bias is measured in **outcomes per cohort**, because proxies (working hours, occ
 ## Remember
 
 - A control closes a path only if the harm cannot happen when the model chooses wrong, and it keeps the stated use working.
-- Words ask. Code decides. Remove what no legitimate use needs.
+- Words ask. Code decides. Remove what no legitimate use needs. A Skill holds content rules; the application authorises and logs.
 - Outside text: tool_result, JSON, source named, screened. Least privilege for what the screen misses.
-- Rank by undo, then detection. Likelihood only breaks ties.
-- Gate the irreversible call itself, deterministically; measure the reviewer.
-- Match the control to what the obligation names, at every copy.
+- Inventory assets and actors first. Rank by undo, then detection. Likelihood only breaks ties. Quiet failures return 200.
+- Gate the irreversible call itself, deterministically; measure the reviewer. Stratify review: every triggered item, plus a random slice of the routine.
+- Match the control to what the obligation names, at every copy. GDPR: processor terms with every processor. HIPAA: the BAA's covered list decides.
 - Find the bias source from the evidence, then fix that source.
 
 ## Practice
