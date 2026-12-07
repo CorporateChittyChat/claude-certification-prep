@@ -148,7 +148,8 @@ Do these in order; the home page counts and the readiness maths depend on the da
 - At 02:30 UTC (08:00 India) the Worker emails yesterday's dashboard (tiles, a table per certification, 14 days of
   visitors, pages viewed, with the site's icon) from `reports@hirevelle.cardzo.co.in`, the domain verified in the
   owner's Resend account, to hello@cardzo.co.in, once per day (table `sent`), and drops totals older than 400 days.
-- Secrets: `RESEND_API_KEY` (set with `pulse/set-resend-key.ps1`) and `REPORT_KEY` (kept in the gitignored
+- Secrets: `RESEND_API_KEY` (the same key as the diyadvent-pay Cloud Run service, copied on 7 December 2026; if
+  it is rotated, update both, here with `pulse/set-resend-key.ps1`) and `REPORT_KEY` (kept in the gitignored
   `pulse/.report-key`), which unlocks `GET /preview?day=YYYY-MM-DD` and `POST /send?day=` as `Authorization: Bearer`.
 - A new track needs its id in `TRACKS` in both `pulse.js` and `pulse/src/counts.mjs`, and a name in
   `pulse/src/report.mjs`. A new page needs its name in `PAGES` there. Tests: `cd pulse && npm test`; deploy with
