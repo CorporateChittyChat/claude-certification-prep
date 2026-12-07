@@ -500,7 +500,7 @@ window.LEARN_DATA["ccar-f"] = {
      ],
      "scope": "Configure subagent invocation and spawning: the Task tool and the allowedTools requirement, AgentDefinition (description, system prompt, tool restrictions), explicit context passing with structured data that preserves attribution, parallel spawning in one response, goal-oriented coordinator prompts, and fork-based session management.",
      "lesson": [
-      "Task statement 1.2 describes the architecture; 1.3 is the wiring. The coordinator spawns a subagent by calling the Task tool, and its allowedTools must include 'Task'. This is a yes-or-no requirement: three well-defined subagents and no Task tool means zero delegation. The failure is quiet. The coordinator tends to describe what it would delegate instead of doing it, and nothing shows up as an error, so check the tool list actually sent and look for real tool calls. Current docs name the tool Agent, with Task still accepted, and describe allowedTools as a pre-approval list (as checked for our Lesson 1.3 video; confirm at docs.claude.com). The exam guide says Task and allowedTools, so answer in those words.",
+      "Task statement 1.2 describes the architecture; 1.3 is the wiring. The coordinator spawns a subagent by calling the Task tool, and its allowedTools must include 'Task'. This is a yes-or-no requirement: without Task in allowedTools the coordinator cannot invoke any subagent, however well each one is defined, so three well-defined subagents and no Task tool means zero delegation. When delegation never happens, check the tool list actually sent and look for real subagent calls in the run. Current docs name the tool Agent, with Task still accepted, and describe allowedTools as an auto-approve list: leaving Agent off does not remove the tool, but every spawn then goes to the permission callback, which denies it in an unattended run (course notes, checked 6 October 2026; confirm at docs.claude.com). The outcome is the same, no subagent runs, and the exam guide says Task and allowedTools, so answer in those words.",
       "Each subagent type is described by an AgentDefinition. The description tells the coordinator when to use it, so write it like a job advert: what it does and when to call it. A vague description sends work to the wrong specialist. The system prompt carries its instructions and expertise. The tool restrictions scope it to its role: a web researcher gets search, a document reader gets file reading, a reviewer gets read-only tools. A short, relevant tool list improves tool choice and limits what can go wrong.",
       "Because context is isolated, the subagent's prompt is its only input. Rule one: include complete findings from prior agents. If synthesis needs the web results and the document analysis, the coordinator pastes both into the synthesis prompt. Rule two: use a structured format that separates content from metadata. The claim is content. The source URL, document name and page number are metadata. Keep them in separate fields of the same record so each claim still points to its evidence after the handoff.",
       "Only a subagent's final message returns to the coordinator; its tool calls and their results stay inside it. So the coordinator can pass on only what the subagent chose to report. Each research brief must therefore name the fields to return, such as claim, source URL and title for the web researcher, and claim, document name and page for the reader. If a brief does not ask, the reply may be prose with no page numbers in it.",
@@ -574,7 +574,7 @@ window.LEARN_DATA["ccar-f"] = {
      "traps": [
       {
        "move": "Define the subagents and assume the coordinator can now delegate",
-       "why": "Without 'Task' in allowedTools it cannot invoke any of them, and it fails quietly by narrating. Add the tool."
+       "why": "Without 'Task' in allowedTools it cannot invoke any of them, however well they are defined (in current SDKs each spawn goes to the permission callback and is denied in an unattended run). Add the tool."
       },
       {
        "move": "Rewrite the synthesis subagent's prompt to demand citations",
@@ -804,7 +804,7 @@ window.LEARN_DATA["ccar-f"] = {
       "Interception is for policy. A hook on the payout tool blocks any payout above the set limit and routes the case to a person. A hook on the transfer tool blocks the call until the required check has passed in this session, and its reason tells the agent to run the check first. A hook on a discount tool pauses anything above the allowed rate for a manager. Test the boundary: a limit of 'above 500' allows exactly 500.",
       "The decision framework is one line. If a rule must be followed 100% of the time, use a hook. If it is a preference and an occasional miss is acceptable, use the prompt. The question is never whether prompts are 'good enough' in general; it is whether the consequence of one failure justifies a guarantee. A hook for reply formatting is overhead with no benefit.",
       "The same reasoning applies to normalisation. 'Tell the model in the system prompt how to read each format' leaves the interpretation to the model on every turn. A hook does the conversion once, in code, the same way each time.",
-      "Current SDK details, as checked for our hooks lesson (September and October 2026; confirm at docs.claude.com): hooks are registered by event in the SDK options with a matcher on the tool name. A PreToolUse hook returns a permission decision of allow, deny, ask or defer, with a reason, and can supply updatedInput. A PostToolUse hook returns updatedToolOutput, which works for built-in and MCP tools. The exam guide names PostToolUse and describes the other as tool-call interception. Hooks also exist for other events, such as PreCompact before a conversation is compacted; the pattern is the same: a 'pre' event can inspect and block, a 'post' event can only react."
+      "Current SDK details, as checked for our hooks lesson (September and October 2026; confirm at docs.claude.com): hooks are registered by event in the SDK options with a matcher on the tool name. A PreToolUse hook returns a permission decision of allow, deny, ask or defer, with a reason, and can supply updatedInput. A PostToolUse hook returns updatedToolOutput, which works for built-in and MCP tools. The exam guide names PostToolUse and describes the other as tool-call interception. Hooks also exist for session events, and the course's practice questions use one of them, PreCompact (beyond the guide; course notes, checked against the hooks reference in September 2026). It fires just before Claude Code compacts the conversation: with the matcher manual when someone types /compact, or auto when the context reaches the auto-compact size. It receives the transcript path, the trigger and any instructions given to /compact, so it can archive the full transcript before the summary throws detail away. Exit code 2, or a block decision in its JSON output, stops the compaction, and PostCompact fires afterwards carrying the summary. The pattern is the same as for tools: a 'pre' event can inspect and block, a 'post' event can only react."
      ],
      "tables": [
       {
@@ -875,7 +875,8 @@ window.LEARN_DATA["ccar-f"] = {
       "A pre-execution hook sees the call, not the result, so it cannot normalise results.",
       "Hooks give deterministic guarantees; prompt instructions give probabilistic compliance.",
       "Choose hooks over prompts when the business rule requires guaranteed compliance; keep prompts for preferences.",
-      "A blocked call should return a reason the model can act on (verify first, or escalated to review)."
+      "A blocked call should return a reason the model can act on (verify first, or escalated to review).",
+      "Beyond the guide: PreCompact runs before /compact (matcher manual) or auto-compaction (matcher auto), can archive the transcript and can block with exit code 2; PostCompact only sees the summary."
      ],
      "build": [
       "Worked question",
@@ -1613,6 +1614,7 @@ window.LEARN_DATA["ccar-f"] = {
       "Not every large tool set should be split by role. If many of the tools are variations of one job, splitting just moves the pile to another agent. Consolidate them into one tool whose parameter names the operation, for example a single transform tool with an enum of operations in place of a dozen near-identical ones. The model then chooses among a few tools and picks the operation inside the call. Nothing is lost, and current tool guidance recommends the same thing. Moving tools onto a second MCP server does not help at all: the model sees every connected server's tools as one flat list.",
       "Generic tools should be replaced with constrained ones where the role is narrow. A fetch_url tool can retrieve anything. A load_document tool that validates the address as a document can retrieve only what the document-analysis agent needs. The purpose is clearer in the description, the misuse is impossible rather than discouraged, and side effects are fewer. This is least privilege applied to tool design. Consolidation reduces how many tools there are; constraint reduces what a tool can reach. They do not conflict.",
       "Sometimes an agent needs another role's capability often. The naive design sends every such request to the coordinator, which delegates, waits and passes the answer back. Each trip costs round trips and latency, and for a simple lookup that is waste. The better pattern is a scoped cross-role tool: a deliberately limited version of the capability, handed directly to the agent that needs it, for the frequent simple case only. The guide's example is a verify_fact tool on the synthesis agent. Complex cases, those needing several sources or judgement, still go through the coordinator. Scope it in the schema, not just the description: if the tool accepts one claim and one already-collected source id, the agent cannot use it to run open searches.",
+      "Here is that schema, and what strict mode will accept. The verify_fact tool takes two string properties, claim and source_id, where source_id carries a pattern such as ^SRC-[0-9]{4}$, both are required and additionalProperties is false, so a call can hold one claim and one already-collected source and nothing else: no query, no URL, no list. With strict: true the API holds Claude's input to that schema. Strict tool use supports enum, pattern and an array minItems of 0 or 1, but a schema sent as written with maxItems, maxLength, minimum or maximum is rejected with a 400 error (course notes; confirm at docs.claude.com). So 'one claim per call' is a single string field, not an array with maxItems: 1, and a limit the schema cannot express, such as how many checks one report may run, belongs in the code that executes the tool.",
       "tool_choice controls how the model treats the tools on a request. With auto, the default, the model decides whether to call a tool or reply in text; that suits ordinary conversation. With any, the model must call a tool and chooses which; use it when you need structured output and there are several possible schemas, for example an extraction step that must pick one of three document schemas and must never reply in prose. With a forced tool, {\"type\": \"tool\", \"name\": \"extract_metadata\"}, the model must call that tool; use it to guarantee a mandatory first step.",
       "Forced selection fixes the order of the first step only. Force extract_metadata on the first request, then process the following steps in later turns with auto so the model can choose among the enrichment tools. A prompt instruction saying \"always extract metadata first\" is a request the model may skip; the forced choice is a guarantee.",
       "The exam guide tests auto, any and forced selection for those jobs. Current docs (checked 4 December 2026) also list none, note that any and forced make the response begin with the tool call (no text first), and say that some newer models, and manual extended thinking on any model, reject any and forced selection with a 400 error; the documented route there is auto with strict tool use or structured outputs. Know that for real work. On the exam, answer with the guide's three."
@@ -1671,6 +1673,39 @@ window.LEARN_DATA["ccar-f"] = {
          "A mandatory first step; later turns return to auto"
         ]
        ]
+      },
+      {
+       "cap": "What a strict tool schema can and cannot carry (course notes; confirm at docs.claude.com)",
+       "h": [
+        "Limit you want",
+        "How to express it"
+       ],
+       "r": [
+        [
+         "A fixed set of values",
+         "enum"
+        ],
+        [
+         "An identifier format such as SRC-0042",
+         "pattern"
+        ],
+        [
+         "No extra fields",
+         "additionalProperties: false"
+        ],
+        [
+         "One claim per call",
+         "A single string field, not an array with maxItems: 1 (maxItems is rejected with a 400)"
+        ],
+        [
+         "A length or numeric range (maxLength, minimum, maximum)",
+         "Rejected under strict mode; check it in the tool's code"
+        ],
+        [
+         "How many checks a report may run",
+         "Count in the code that runs the tool"
+        ]
+       ]
       }
      ],
      "code": {
@@ -1687,7 +1722,8 @@ window.LEARN_DATA["ccar-f"] = {
       "Use forced selection to make a specific tool run first (extract_metadata before enrichment), then handle later steps in follow-up turns.",
       "Use any when the model must return structured output from one of several schemas rather than conversational text.",
       "Variations of one job are consolidated into a parameterised tool; splitting the tools across more MCP servers changes nothing.",
-      "Constrain a scoped tool in its schema, so the limit is structural rather than a request in the description."
+      "Constrain a scoped tool in its schema, so the limit is structural rather than a request in the description.",
+      "Under strict: true, enum, pattern and minItems of 0 or 1 work; maxItems, maxLength, minimum and maximum are rejected with a 400. Limits the schema cannot express go in the tool's code."
      ],
      "build": [
       "Worked question",
@@ -1770,10 +1806,11 @@ window.LEARN_DATA["ccar-f"] = {
      "lesson": [
       "An MCP server connects Claude to an outside system: a tracker, a database, an internal API. Where you configure it decides who gets it. Project scope is a .mcp.json file in the repository root. It is version-controlled, so everyone who clones the repository gets the same servers. Use it for shared team tooling. User scope is ~/.claude.json in your home directory. It is personal, never committed and not shared; use it for experimental servers and personal integrations.",
       "A logistics team whose developers all need the issue tracker and the shipment database puts both servers in .mcp.json. The one developer trialling a code-search server puts it in her own ~/.claude.json until it is worth proposing to the team. Configure the tracker in ~/.claude.json instead and every other developer simply does not have it, and nothing tells them why.",
-      "Credentials do not go in the shared file. .mcp.json supports environment variable expansion: write ${GITHUB_TOKEN} and each developer's own token is substituted when the configuration loads. The file holds names, not values, so it is safe to commit; each person authenticates as themselves; rotating a token changes no file; and no secret enters the repository's history. A private repository is not a secret store. Current docs (checked 4 December 2026) allow expansion in command, args, env, url and headers, and a second form, ${VAR:-default}, which falls back to a default when the variable is unset.",
+      "Credentials do not go in the shared file. .mcp.json supports environment variable expansion: write ${GITHUB_TOKEN} and each developer's own token is substituted when the configuration loads. The file holds names, not values, so it is safe to commit; each person authenticates as themselves; rotating a token changes no file; and no secret enters the repository's history. A private repository is not a secret store. Current docs (checked 4 December 2026) allow expansion in command, args, env, url and headers, and a second form, ${VAR:-default}, which falls back to a default when the variable is unset. An unset ${VAR} with no default does not stop the rest of the configuration loading: Claude Code warns and carries on (course notes, checked 6 October 2026), so do not count on a missing token to fail visibly.",
+      "An entry in .mcp.json takes one of two shapes, both in the code below. A remote server declares \"type\": \"http\" and a url (plus headers if it needs them). A local server declares a command and its args and talks over stdio, standard input and output. An entry with a url and no type is a configuration error: Claude Code reads it as a stdio server, skips it and tells you to add the type, so a teammate who copies only the address gets no tools from that server.",
       "Tools from all configured servers are discovered at connection time and are available to the agent simultaneously. There is no activation step and no single \"current\" server; within one task the agent can use the tracker's tools and the database's tools together. The cost is that every server adds to what the model must choose from, so connect what the work needs.",
-      "MCP resources are for showing, tools are for acting. A resource exposes a content catalogue up front: issue summaries, a documentation hierarchy, a database schema. Without one, an agent discovers what exists by exploratory calls, listing tables and then describing each. With a schema resource it already knows and goes straight to the query it needs. Expose catalogues as resources; keep tools for queries and changes.",
-      "MCP tools compete with built-in tools for selection, and the description decides the contest. Built-in tools such as Grep are described in detail. If a more capable MCP tool arrives with \"Searches code\", the agent keeps using Grep. The fix is the one from task 2.1: describe the MCP tool's capabilities and outputs in detail, including when it is the better choice. Adding a system-prompt rule, or removing the built-in tool, is the wrong lever; the first is unreliable and the second breaks the work Grep still does well.",
+      "MCP resources are for showing, tools are for acting. A resource exposes a content catalogue up front: issue summaries, a documentation hierarchy, a database schema. Without one, an agent discovers what exists by exploratory calls, listing tables and then describing each. With a schema resource it already knows and goes straight to the query it needs. Expose catalogues as resources; keep tools for queries and changes. Current state (course notes, checked 6 October 2026): the MCP specification calls resources application-driven. The server lists them, but the host application decides when one is attached to the model's context, so the agent sees a resource only when the host shows it; Claude Code does this through @server:resource mentions and a resource-listing tool. On the exam, keep the guide's framing: a resource exposes the catalogue up front so the agent skips exploratory calls.",
+      "MCP tools compete with built-in tools for selection, and the description decides the contest. Built-in tools such as Grep are described in detail. If a more capable MCP tool arrives with \"Searches code\", the agent keeps using Grep. The fix is the one from task 2.1: describe the MCP tool's capabilities and outputs in detail, including when it is the better choice. Adding a system-prompt rule, or removing the built-in tool, is the wrong lever; the first is unreliable and the second breaks the work Grep still does well. Put the essentials first: Claude Code cuts a tool description that runs past its length limit, and the model sees only the text before the cut (course notes, checked 14 November 2026), so the first sentence should say what the tool does and when to prefer it.",
       "Build or use? For a standard integration such as Jira, GitHub or Slack, evaluate an existing community server first. It already covers the common operations, others maintain it, and it costs you no development time. Reserve a custom server for team-specific workflows, business logic that must live in the tool, or internal systems that nothing else covers. Scripting the service's REST API through Bash, or exporting its data to files, gives up discoverable tools and clean credential handling.",
       "The exam guide tests two scopes, project and user, and says tools are discovered at connection time and available at once. Current Claude Code docs (checked 4 December 2026) describe three scopes: local, the default, private to you in one project and stored in ~/.claude.json; project, in .mcp.json; and user, across all your projects, also in ~/.claude.json. When the same server is defined twice, local wins over project, which wins over user. Claude Code also uses tool search by default, loading a tool's full definition only when needed. On the exam, use the guide's framing: .mcp.json shared, ~/.claude.json personal."
      ],
@@ -1861,7 +1898,10 @@ window.LEARN_DATA["ccar-f"] = {
       "Enhance MCP tool descriptions with capabilities and outputs so the agent does not prefer a built-in tool such as Grep over a more capable MCP tool.",
       "Choose an existing community MCP server for standard integrations such as Jira; build custom only for team-specific workflows.",
       "A private repository does not make a committed token safe; every clone and the history carry it.",
-      "Current docs add a local scope and precedence local, project, user; the exam guide's two-scope answer is the one to give."
+      "Current docs add a local scope and precedence local, project, user; the exam guide's two-scope answer is the one to give.",
+      "A remote server in .mcp.json needs \"type\": \"http\" plus url; a local one needs command and args (stdio). A url with no type is read as stdio and skipped.",
+      "An unset ${VAR} with no default only produces a warning; the rest of the configuration still loads.",
+      "Long tool descriptions are cut at a length limit in Claude Code, so put what the tool does and when to use it at the start."
      ],
      "build": [
       "Worked question",
@@ -1895,6 +1935,10 @@ window.LEARN_DATA["ccar-f"] = {
       {
        "move": "Commit an experimental server to .mcp.json to try it out",
        "why": "That pushes an untested server to the whole team. Trial it in your own ~/.claude.json first."
+      },
+      {
+       "move": "Add the team's remote MCP server to .mcp.json with just its url, since the address is all it needs",
+       "why": "Without \"type\": \"http\" Claude Code reads the entry as a stdio server, skips it and asks for the type. A remote entry needs type http and the url; a local one needs command and args."
       }
      ]
     },
@@ -1949,7 +1993,8 @@ window.LEARN_DATA["ccar-f"] = {
       "A payroll developer chasing a wrong overtime figure starts from the error text in the logs. One Grep finds the file that raises it. Reading that file shows it imports a rates module. Reading the rates module shows the faulty rounding. Three focused steps, three files in context, instead of the whole repository.",
       "Wrappers hide callers. A function is often defined in one module and re-exported by another, sometimes under a new name, through an index or barrel file. Files that import it under the new name never contain the original name, so a single Grep for the original misses them. Trace it properly: find the definition; Read the defining module and the wrappers to list every exported name; then Grep for each name across the codebase. The guide states this as identifying all exported names first, then searching for each.",
       "The same reasoning gives the sequence for a deprecation: Grep for the function name to find the callers; Glob for the test files that sit beside those callers by naming convention, because a test that reaches the function through its source module may never mention the function's name; then Grep again for any wrapper names. Starting with Glob finds nothing, because the function's name is not in any path.",
-      "The exam guide tests Read then Write as the fallback when Edit cannot find unique anchor text. Current Claude Code also offers two cheaper moves that stay on Edit: widen the matched text with surrounding lines until it is unique, or use the replace-all option when every occurrence should change. In real work try those first. On the exam, the named fallback is Read plus Write, and Edit-first is the rule either way."
+      "The exam guide tests Read then Write as the fallback when Edit cannot find unique anchor text. Current Claude Code also offers two cheaper moves that stay on Edit: widen the matched text with surrounding lines until it is unique, or use the replace-all option when every occurrence should change. In real work try those first. On the exam, the named fallback is Read plus Write, and Edit-first is the rule either way.",
+      "A version note to recognise, not to answer with. Current state (course notes, checked 14 October 2026): on macOS, Linux and WSL, current Claude Code leaves Glob and Grep out of the default tool set and searches with find and grep through the Bash tool instead; naming Grep and Glob in --tools or --allowedTools when the session starts brings them back. The exam guide lists them as built-in tools, so on the exam treat Grep and Glob as built-in."
      ],
      "tables": [
       {
@@ -2151,7 +2196,7 @@ window.LEARN_DATA["ccar-f"] = {
       "Large files are hard to maintain, and two mechanisms keep them modular. The first is the @ import: a line made of @ and a path, such as @./standards/logging.md, which pulls that file in. A package's CLAUDE.md can import only the standards its maintainers know are relevant, so a shared standard lives in one place and is not copied. The exam guide names this the @import syntax; in the file you write @ followed by the path. The second mechanism is the .claude/rules/ folder, where each topic has its own file, for example testing.md, api-conventions.md and deployment.md, instead of one monolithic file.",
       "Be clear about what each mechanism changes. An import tidies the source, but the imported text still loads with the file that names it, so the session carries the same amount. A rule file with no frontmatter also loads in every session. Only a rule file with a paths field loads conditionally, and that is task statement 3.3.",
       "When behaviour differs between sessions or between developers, check what was loaded before changing any wording. The exam guide tests /memory for this: it shows which memory files are loaded so you can see that a file is missing or that an unexpected one is present. It is a diagnostic. It does not load, reload or activate anything; files load by their level and location. Current docs (checked 4 December 2026) also describe /context, which lists the memory files loaded at launch. On the exam, the answer is /memory.",
-      "Current docs add detail that explains several distractors. All applicable files are joined into the context, broadest scope first, and nothing declares a winner when two instructions contradict each other. CLAUDE.md shapes behaviour but is not a hard enforcement layer. A rule that must hold on every run, such as a blocked path or a required formatter, belongs in settings.json permissions or a hook, which the client enforces whatever the model decides. After /compact, the project-root file is read again from disk, while subfolder files and path-scoped rules return only when a matching file is next touched."
+      "Current docs add detail that explains several distractors. All applicable files are joined into the context, broadest scope first, and nothing declares a winner when two instructions contradict each other. CLAUDE.md shapes behaviour but is not a hard enforcement layer. A rule that must hold on every run, such as a blocked path or a required formatter, belongs in settings.json permissions or a hook, which the client enforces whatever the model decides. The two systems differ in exactly this way: settings.json has a strict precedence chain, managed policy over local over project over user, with managed always winning, while CLAUDE.md files are concatenated and a contradiction may resolve either way. So an option claiming that the more specific CLAUDE.md wins, or that user level overrides project level, is wrong; move the rule into settings.json or a hook. When a hook carries the rule, its matcher names the tool or tools (Edit|Write), and an optional if field uses permission-rule syntax, Tool(specifier), to match the tool and its arguments together: Edit(src/**) runs the hook only for files under src/, Edit(*.ts) only for TypeScript files, and with no if field the hook runs on every call the matcher accepts (course notes; confirm at code.claude.com). After /compact, the project-root file is read again from disk, while subfolder files and path-scoped rules return only when a matching file is next touched."
      ],
      "tables": [
       {
@@ -2188,6 +2233,31 @@ window.LEARN_DATA["ccar-f"] = {
          "One focused file per topic instead of a monolith"
         ]
        ]
+      },
+      {
+       "cap": "Two systems, two conflict rules",
+       "h": [
+        "",
+        "CLAUDE.md files",
+        "settings.json"
+       ],
+       "r": [
+        [
+         "What happens to several files",
+         "Joined into the context, broadest scope first",
+         "Merged by precedence"
+        ],
+        [
+         "Who wins a contradiction",
+         "Nobody is guaranteed to; either may be followed",
+         "Managed policy, then local, then project, then user"
+        ],
+        [
+         "Use it for",
+         "Guidance the model weighs",
+         "Rules the client must enforce (permissions; hooks)"
+        ]
+       ]
       }
      ],
      "code": {
@@ -2203,7 +2273,8 @@ window.LEARN_DATA["ccar-f"] = {
       "/memory verifies which memory files are loaded and helps diagnose behaviour that differs across sessions. It loads nothing.",
       "Imports and unscoped rule files do not reduce context. Only path-scoped rules load conditionally.",
       "CLAUDE.md is guidance. A rule that must always hold goes in settings.json permissions or a hook.",
-      "Contradicting instructions in two files have no guaranteed winner; remove the contradiction instead of relying on order."
+      "Contradicting instructions in two files have no guaranteed winner; remove the contradiction instead of relying on order.",
+      "settings.json precedence: managed policy > local > project > user, managed always wins. CLAUDE.md has no precedence, so move a rule that must win into settings or a hook."
      ],
      "build": [
       "Worked question",
@@ -2237,6 +2308,10 @@ window.LEARN_DATA["ccar-f"] = {
       {
        "move": "Keep everything in one long root CLAUDE.md under headings",
        "why": "It becomes hard to maintain and every session carries all of it. Use topic files in .claude/rules/ and imports per package."
+      },
+      {
+       "move": "Rely on the user-level CLAUDE.md to override the project-level one for your own sessions",
+       "why": "CLAUDE.md files are joined, not ranked: neither user nor project is guaranteed to win a contradiction. Precedence exists only in settings.json (managed > local > project > user), so a rule that must win goes there or in a hook."
       }
      ]
     },
@@ -2286,7 +2361,7 @@ window.LEARN_DATA["ccar-f"] = {
       "The second is allowed-tools. The exam guide describes it as restricting tool access during the skill's execution, for example limiting a skill to file write operations so that it cannot take a destructive action, or limiting an analysis skill to reading. The third is argument-hint, which the guide describes as prompting the developer for required parameters when they invoke the skill without arguments, such as the module path to analyse.",
       "Know the gap between the guide and the product, because it explains wording you may see. Current docs (checked 4 December 2026) say allowed-tools lists tools Claude can use without asking permission while the skill is active, and argument-hint is the hint shown during autocomplete. In current Claude Code the way to take tools away is disallowed-tools or permission deny rules. The docs also list description, which is what Claude matches a request against. On the exam, answer with the guide's wording: allowed-tools restricts, argument-hint prompts.",
       "The choice between a skill and CLAUDE.md is a choice about timing. CLAUDE.md is always loaded, so it suits universal standards that apply to every task. A skill is invoked on demand, so it suits a task-specific workflow: a release check, a migration procedure, an incident write-up. Put a workflow in CLAUDE.md and every unrelated session pays for it. Put an always-on convention in a skill and it is absent until someone invokes it.",
-      "To adapt a team skill for yourself without affecting anyone, create a personal variant under ~/.claude/skills/ with a different name. A different name avoids clashing with the shared one. Editing the project copy changes the workflow for the whole team, which is rarely what a personal preference should do."
+      "To adapt a team skill for yourself without affecting anyone, create a personal variant under ~/.claude/skills/ with a different name. A different name avoids clashing with the shared one. Names do clash in two documented ways: when a skill and a file in .claude/commands/ share a name, the skill wins; and a personal skill with the same name as the team skill overrides the team version for the developer who made it, so that person silently stops running the shared workflow. A new name is what keeps the variant separate. Editing the project copy changes the workflow for the whole team, which is rarely what a personal preference should do."
      ],
      "tables": [
       {
@@ -2321,6 +2396,11 @@ window.LEARN_DATA["ccar-f"] = {
          "A standard that applies to every task",
          "CLAUDE.md or .claude/rules/",
          "Always loaded"
+        ],
+        [
+         "A skill and a command, or a personal and a team skill, with the same name",
+         "The skill beats the command; the personal skill overrides the team one for its owner",
+         "Avoid: give a variant its own name"
         ]
        ]
       },
@@ -2362,6 +2442,7 @@ window.LEARN_DATA["ccar-f"] = {
       "argument-hint (exam guide): prompts the developer for required parameters when the skill is invoked without arguments.",
       "Skill: on-demand, task-specific workflow. CLAUDE.md: always-loaded, universal standards.",
       "A personal variant goes in ~/.claude/skills/ under a different name so teammates are unaffected.",
+      "Same name: a skill beats a command, and your personal skill shadows the team skill for you only. Give a variant its own name.",
       "A team command must be in the repository; a file in a home directory reaches nobody else.",
       "Current docs describe allowed-tools as pre-approval and argument-hint as an autocomplete hint; answer the exam with the guide's wording."
      ],
@@ -2564,7 +2645,7 @@ window.LEARN_DATA["ccar-f"] = {
       "Decide before you start. When the requirement itself states the complexity, such as dozens of files or decisions about boundaries, plan mode is the choice from the first step. Starting in direct execution and switching only if trouble appears means discovering dependencies late and redoing work. Writing very detailed instructions up front and executing directly has the same flaw: it assumes you already know the right structure without having explored the code.",
       "The two modes combine. Use plan mode to investigate and design, then direct execution to implement the agreed plan. A library migration shows it well: in plan mode, find every file that uses the old library, map the differences and settle the replacement pattern; then execute, applying that one pattern file by file. Deciding the pattern once is what keeps the result consistent.",
       "Discovery is noisy. File listings, search results and code excerpts pile up in the conversation, and on a multi-phase task they can exhaust the context window before implementation begins. The Explore subagent runs the discovery in its own isolated context and returns a summary. The main conversation keeps the findings and none of the bulk.",
-      "Current docs (checked 6 October 2026 in the owner's notes) list the ways into plan mode: start with claude --permission-mode plan, press Shift+Tab until the status shows plan mode, or prefix a prompt with /plan. The exam tests the decision, not the keystrokes."
+      "Current docs (as given in the course notes, checked 6 October 2026) list the ways into plan mode: start with claude --permission-mode plan, press Shift+Tab until the status shows plan mode, or prefix a prompt with /plan. The exam tests the decision, not the keystrokes."
      ],
      "tables": [
       {
@@ -2820,6 +2901,22 @@ window.LEARN_DATA["ccar-f"] = {
       [
        "fixtures",
        "prepared test data and helpers that tests are expected to reuse"
+      ],
+      [
+       "anthropics/claude-code-action@v1",
+       "the GitHub Action that runs Claude Code inside a workflow job (beyond the exam guide)"
+      ],
+      [
+       "interactive or automation mode",
+       "no prompt input: the action waits for an @claude mention; a prompt input: it runs on the event that started the workflow"
+      ],
+      [
+       "claude_args",
+       "the one action input that carries every CLI flag, such as --append-system-prompt, --allowedTools and --max-turns"
+      ],
+      [
+       "git worktree",
+       "a second working directory for the same repository, on its own branch, so parallel sessions do not overwrite each other's files"
       ]
      ],
      "scope": "Integrate Claude Code into CI/CD: the -p flag, structured output with --output-format json and --json-schema, CLAUDE.md as project context, independent review sessions, and avoiding duplicate findings and duplicate tests.",
@@ -2831,7 +2928,11 @@ window.LEARN_DATA["ccar-f"] = {
       "Review in a separate session. The session that generated the code holds the reasoning behind each decision, and it tends to accept what it has already justified. An independent review instance sees only the code and judges it on its merits. The cause is carried-over context, not a weaker model and not a full window, so the fix is a fresh invocation, not a bigger model. The same idea returns in Domain 4 as multi-instance review.",
       "Reviews re-run on every push, and without care each run repeats itself. Include the prior review findings in the context and instruct Claude to report only new issues and issues that are still unaddressed. Otherwise developers see the same comments again after every commit and stop reading them. Test generation has the same problem: provide the existing test files so the run suggests what is missing and not scenarios the suite already covers.",
       "Pick the API by whether someone is waiting. A pre-merge check blocks developers, so it needs real-time calls. An overnight technical-debt report or a weekly audit can use the Message Batches API at half the cost, because results within 24 hours are acceptable. The official sample question on this splits the two workloads; it does not move both.",
-      "Current docs add headless controls beyond the guide's list (taken from the owner's notes dated 14 November 2026 and not re-checked on 4 December). --append-system-prompt adds your rules to the default prompt, while --system-prompt replaces it and drops the built-in tool guidance. --max-turns caps agentic turns. --allowedTools limits what runs without a permission prompt. --bare skips discovery of CLAUDE.md, hooks and MCP servers for speed, so a run that depends on CLAUDE.md must not use it. With a schema, the validated data is in the structured_output field of the JSON result."
+      "Current docs add headless controls beyond the guide's list (as given in the course notes, checked 14 November 2026; confirm at code.claude.com). --append-system-prompt adds your rules to the default prompt, while --system-prompt replaces it and drops the built-in tool guidance. --max-turns caps agentic turns. --allowedTools limits what runs without a permission prompt. --bare skips discovery of CLAUDE.md, hooks and MCP servers for speed, so a run that depends on CLAUDE.md must not use it. With a schema, the validated data is in the structured_output field of the JSON result.",
+      "Beyond the guide, and worth knowing: readers who sat the exam report four or five questions on GitHub Actions, which the guide never names. Anthropic's pipeline integration is the action anthropics/claude-code-action@v1. It runs Claude Code headlessly inside a workflow job, is built on the Agent SDK and accepts the same flags as a claude -p run. Its mode follows one input. Leave prompt out and it runs in interactive mode: it waits for the trigger phrase, @claude by default, in an issue or pull request comment and answers there. Set prompt and it runs in automation mode, starting on whatever event fired the workflow, such as a pull request opening or a cron schedule. Claude reads CLAUDE.md as project context on every run, with or without a prompt, so CLAUDE.md never stands in for a missing prompt.",
+      "Every CLI flag travels in one input, claude_args, written as you would write the flags on the command line: --append-system-prompt to add review criteria without replacing the default prompt, --allowedTools, --max-turns, --model, --mcp-config. There is no separate action input for a system prompt, a tool allowlist or a turn cap. With a plain-text prompt Claude starts with no shell and no GitHub API access: it gets only the tools the workflow grants, through --allowedTools in claude_args or a permissions.allow rule in the settings input. In automation mode the result goes to the workflow run log unless the prompt says where to post and Claude holds a tool that can post there. Workflows written before v1 used other names: custom_instructions is now --append-system-prompt inside claude_args, direct_prompt is now prompt, and the mode input is gone because the action works the mode out.",
+      "Two setup details turn up as distractors. actions/checkout is the step that puts the repository on the runner; without it there are no files to read, although Claude can still read the pull request itself through the action's GitHub tools. The credential is a repository secret, passed as anthropic_api_key for an API key or claude_code_oauth_token for a subscription token, never a literal in the YAML. The workflow's permissions block limits what can be written back, and the action needs id-token: write for its default GitHub App sign-in. (Course notes, checked against the Claude Code GitHub Actions docs again in December 2026; confirm at code.claude.com.)",
+      "Also beyond the guide, and in the course's practice questions: parallel sessions on git worktrees. A worktree is a second working directory for the same repository, with its own branch and the same history. claude --worktree <name> creates one under .claude/worktrees/<name>/ on a branch called worktree-<name> and starts the session inside it; git worktree add does the same by hand, with a path and branch you choose. Three sessions extracting three services from one monolith then never touch each other's files, and each has a full context budget of its own. Nothing locks a file the sessions share: they coordinate by order, so the first merges and the next rebases onto that result before it edits the shared file. A custom subagent can run in a worktree of its own with isolation: worktree in its frontmatter. (Course notes, checked against the worktrees docs in September 2026; confirm at code.claude.com.)"
      ],
      "tables": [
       {
@@ -2870,11 +2971,48 @@ window.LEARN_DATA["ccar-f"] = {
          "Message Batches API; keep blocking checks real-time"
         ]
        ]
+      },
+      {
+       "cap": "Claude Code GitHub Action (v1): what each setting decides",
+       "h": [
+        "Setting",
+        "Effect"
+       ],
+       "r": [
+        [
+         "No prompt input",
+         "Interactive mode: waits for @claude in a comment and replies there"
+        ],
+        [
+         "prompt input set",
+         "Automation mode: runs on the workflow's event (a pull request, a schedule)"
+        ],
+        [
+         "claude_args",
+         "Every CLI flag: --append-system-prompt, --allowedTools, --max-turns, --model, --mcp-config"
+        ],
+        [
+         "--allowedTools in claude_args, or permissions.allow in settings",
+         "The tools Claude may use, including any tool that posts comments"
+        ],
+        [
+         "actions/checkout step",
+         "Puts the repository's files on the runner"
+        ],
+        [
+         "anthropic_api_key or claude_code_oauth_token",
+         "Taken from a repository secret, never written into the file"
+        ],
+        [
+         "Pre-v1 inputs",
+         "custom_instructions became --append-system-prompt; direct_prompt became prompt; mode was removed"
+        ]
+       ]
       }
      ],
      "code": {
-      "cap": "A review step that cannot hang and that a script can read",
-      "text": "# generation and review are separate invocations: no shared session\nclaude -p \"Review the diff in this pull request for security issues.\nPrevious findings: $(cat prior-findings.json)\nReport only new issues and previous ones that are still present.\" \\\n  --output-format json \\\n  --json-schema \"$(cat review-schema.json)\" > review.json"
+      "cap": "A review step that cannot hang and that a script can read, then the same idea as a GitHub Actions job",
+      "text": "# generation and review are separate invocations: no shared session\nclaude -p \"Review the diff in this pull request for security issues.\nPrevious findings: $(cat prior-findings.json)\nReport only new issues and previous ones that are still present.\" \\\n  --output-format json \\\n  --json-schema \"$(cat review-schema.json)\" > review.json\n\n# .github/workflows/review.yml (excerpt): automation mode, because prompt is set\non:\n  pull_request:\n    types: [opened, synchronize]\njobs:\n  review:\n    runs-on: ubuntu-latest\n    permissions:\n      contents: read\n      pull-requests: write\n      id-token: write\n    steps:\n      - uses: actions/checkout@v6          # the repository's files on the runner\n      - uses: anthropics/claude-code-action@v1\n        with:\n          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}   # a secret, never a literal\n          prompt: \"Review this pull request against the checklist in CLAUDE.md and comment on each finding.\"\n          claude_args: |\n            --append-system-prompt \"Report only critical findings.\"\n            --allowedTools \"mcp__github_inline_comment__create_inline_comment,Read,Grep,Glob\"\n            --max-turns 10"
      },
      "know": [
       "-p (or --print) runs Claude Code non-interactively; it is the fix for a CI job that hangs waiting for input.",
@@ -2886,7 +3024,11 @@ window.LEARN_DATA["ccar-f"] = {
       "Document what makes a valuable test and which fixtures exist to cut low-value generated tests.",
       "CLAUDE_HEADLESS and --batch do not exist; stdin redirection is a workaround, not the answer.",
       "Blocking pre-merge checks stay real-time; overnight or weekly jobs can use the Message Batches API.",
-      "Current docs: --append-system-prompt adds to the default prompt, --system-prompt replaces it; --bare skips CLAUDE.md."
+      "Current docs: --append-system-prompt adds to the default prompt, --system-prompt replaces it; --bare skips CLAUDE.md.",
+      "Beyond the guide: anthropics/claude-code-action@v1 runs in interactive mode with no prompt input (waits for @claude) and in automation mode with one (runs on the workflow event). CLAUDE.md is read on every run but never replaces the prompt.",
+      "All CLI flags go in claude_args. Claude has no shell or GitHub tools until --allowedTools (or settings permissions.allow) grants them, so it cannot post without a granted tool.",
+      "actions/checkout puts the files on the runner; the key is a repository secret (anthropic_api_key or claude_code_oauth_token). Pre-v1: custom_instructions is now --append-system-prompt, direct_prompt is now prompt.",
+      "Parallel sessions: one git worktree each (claude --worktree <name>). Nothing locks shared files: the first merges, the next rebases. A subagent can use isolation: worktree."
      ],
      "build": [
       "Worked question",
@@ -2924,6 +3066,26 @@ window.LEARN_DATA["ccar-f"] = {
       {
        "move": "Move the blocking pre-merge check to the Message Batches API for the saving",
        "why": "Batch results can take up to 24 hours with no latency guarantee. Developers are waiting. Batch the overnight work only."
+      },
+      {
+       "move": "Leave the action's prompt input empty because CLAUDE.md already holds the review instructions",
+       "why": "With no prompt the action runs in interactive mode and waits for an @claude mention, so nothing runs when the pull request opens. CLAUDE.md is read as context on every run but does not replace the prompt. Set prompt for automation mode."
+      },
+      {
+       "move": "Look for a system_prompt or allowed_tools input on the v1 action",
+       "why": "v1 has no separate inputs for those. Pass the flags as one string in claude_args: --append-system-prompt, --allowedTools, --max-turns."
+      },
+      {
+       "move": "Set a prompt asking for review comments and expect them to appear on the pull request",
+       "why": "With a plain-text prompt Claude has no shell or GitHub tools until the workflow grants them, so the result lands in the run log. Grant the posting tool with --allowedTools in claude_args or permissions.allow in settings."
+      },
+      {
+       "move": "Write the API key into the workflow file because the repository is private",
+       "why": "Every clone and the history then carry the key. Store it as a repository secret and pass it as anthropic_api_key (or claude_code_oauth_token for a subscription)."
+      },
+      {
+       "move": "Run three Claude Code sessions in one checkout to split the monolith in parallel",
+       "why": "They edit the same working files and overwrite each other. Give each session its own worktree (claude --worktree <name>); nothing locks shared files, so merge one and rebase the next onto it."
       }
      ]
     }

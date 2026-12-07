@@ -2176,7 +2176,8 @@ window.LEARN_DATA["ccar-p"] = {
       "TTL 5 minutes by default, refreshed free, counted from the start of the request; 1 hour for gaps of 5 to 60 minutes; pre-warm with max_tokens 0 before a known rush.",
       "Below the model's minimum prefix length (512 tokens on the four current tiers as of December 2026) the request runs uncached, silently. A broken cache shows only as a bigger bill, so alert on a falling cache-read share.",
       "Features share an entry only with the same sections in the same order, the same tools and the same workspace.",
-      "Skills: container.skills, the code execution tool, a fixed order in the system prompt. Keep the list identical across a cached sequence; custom Skills do not sync between surfaces."
+      "Skills: container.skills, the code execution tool, a fixed order in the system prompt. Keep the list identical across a cached sequence; custom Skills do not sync between surfaces.",
+      "SKILL.md frontmatter (as of December 2026, check docs.claude.com): name at most 64 characters, lowercase letters, numbers and hyphens only, no XML tags, and not containing the reserved words \"anthropic\" or \"claude\"; description non-empty, at most 1,024 characters, no XML tags, and saying both what the Skill does and when to use it."
      ],
      "build": [
       "Worked question",
@@ -2341,7 +2342,7 @@ window.LEARN_DATA["ccar-p"] = {
      ],
      "code": {
       "cap": "One main-loop request for the seed bank (illustrative; tool types and beta headers as of December 2026, check docs.claude.com)",
-      "text": "{\n  \"model\": \"<pinned model ID from your sweep>\",\n  \"max_tokens\": 12000,\n  \"output_config\": { \"effort\": \"low\" },\n  \"tools\": [\n    { \"type\": \"memory_20250818\", \"name\": \"memory\" },\n    { \"name\": \"get_germination_test\", \"...\": \"...\" },\n    { \"name\": \"get_storage_log\", \"...\": \"...\" },\n    { \"name\": \"get_accession\", \"...\": \"...\" },\n    { \"name\": \"flag_anomaly\", \"description\": \"Call when the three records of a lot disagree.\" }\n  ],\n  \"context_management\": {\n    \"edits\": [{\n      \"type\": \"clear_tool_uses_20250919\",\n      \"exclude_tools\": [\"memory\"],\n      \"clear_at_least\": { \"type\": \"input_tokens\", \"value\": 15000 },\n      \"keep\": { \"type\": \"tool_uses\", \"value\": 4 },\n      \"trigger\": { \"type\": \"input_tokens\", \"value\": 50000 }\n    }]\n  }\n}\n// Beta headers (as of December 2026): context-management-2025-06-27 and compact-2026-09-04.\n// The separate compaction request sends the full kept history with compaction {type: summarize}\n// and no context_management; a stop_reason of compaction means a summary came back.\n// The high-effort anomaly request: no tools, no history; treat any stop_reason other than end_turn as no decision."
+      "text": "{\n  \"model\": \"<pinned model ID from your sweep>\",\n  \"max_tokens\": 12000,\n  \"output_config\": { \"effort\": \"low\" },\n  \"tools\": [\n    { \"type\": \"memory_20250818\", \"name\": \"memory\" },\n    { \"name\": \"get_germination_test\", \"...\": \"...\" },\n    { \"name\": \"get_storage_log\", \"...\": \"...\" },\n    { \"name\": \"get_accession\", \"...\": \"...\" },\n    { \"name\": \"flag_anomaly\", \"description\": \"Call when the three records of a lot disagree.\" }\n  ],\n  \"context_management\": {\n    \"edits\": [{\n      \"type\": \"clear_tool_uses_20250919\",\n      \"exclude_tools\": [\"memory\"],\n      \"clear_at_least\": { \"type\": \"input_tokens\", \"value\": 15000 },\n      \"keep\": { \"type\": \"tool_uses\", \"value\": 4 },\n      \"trigger\": { \"type\": \"input_tokens\", \"value\": 50000 }\n    }]\n  }\n}\n// Beta headers (as of December 2026): context-management-2025-06-27 and compact-2026-09-04.\n// Send the compaction header on the compaction request AND on every later request\n// whose history still carries the returned compaction block.\n// The separate compaction request sends the full kept history with compaction {type: summarize}\n// and no context_management; a stop_reason of compaction means a summary came back.\n// The high-effort anomaly request: no tools, no history; treat any stop_reason other than end_turn as no decision."
      },
      "know": [
       "Decide effort and the lifecycle strategy from session length, latency requirement and accuracy requirement, for the whole session.",
@@ -2581,7 +2582,7 @@ window.LEARN_DATA["ccar-p"] = {
       "Finish with one sentence per tool naming the task it serves; no sentence, no tool."
      ],
      "build": [
-      "Worked question",
+      "Worked question (domain 3)",
       "read.html?doc=ccar-p/practice/episode-questions.md#q3--domain-3-the-refund-that-arrived-twice"
      ],
      "traps": [
@@ -2784,7 +2785,7 @@ window.LEARN_DATA["ccar-p"] = {
       "Attribution needs a credential per caller and per environment: service account keys for unattended workloads, a workspace per environment."
      ],
      "build": [
-      "Worked question",
+      "Worked question (domain 3)",
       "read.html?doc=ccar-p/practice/episode-questions.md#q3--domain-3-the-refund-that-arrived-twice"
      ],
      "traps": [
@@ -2990,7 +2991,7 @@ window.LEARN_DATA["ccar-p"] = {
       "The justification names both numbers and their sources: the p95 from traces, the error rate from evaluations."
      ],
      "build": [
-      "Worked question",
+      "Worked question (domain 3)",
       "read.html?doc=ccar-p/practice/episode-questions.md#q3--domain-3-the-refund-that-arrived-twice"
      ],
      "traps": [
@@ -3232,7 +3233,7 @@ window.LEARN_DATA["ccar-p"] = {
       "Gap = first 'no' among: which signal changed, was it recorded, was it watched. Prefer the alert that fires first, then the cheaper signal."
      ],
      "build": [
-      "Worked question",
+      "Worked question (domain 3)",
       "read.html?doc=ccar-p/practice/episode-questions.md#q3--domain-3-the-refund-that-arrived-twice"
      ],
      "traps": [
@@ -3485,7 +3486,7 @@ window.LEARN_DATA["ccar-p"] = {
       "Filter-and-aggregate questions (how many, totals, every X where Y) go to a read-only SQL or query tool; top-k similarity search cannot count."
      ],
      "build": [
-      "Worked question",
+      "Worked question (domain 3)",
       "read.html?doc=ccar-p/practice/episode-questions.md#q3--domain-3-the-refund-that-arrived-twice"
      ],
      "traps": [
@@ -3679,7 +3680,7 @@ window.LEARN_DATA["ccar-p"] = {
       "Hand off only to a counterpart that reasons. A fixed operation is a tool. A subagent gets only its prompt unless it is a fork."
      ],
      "build": [
-      "Worked question",
+      "Worked question (domain 3)",
       "read.html?doc=ccar-p/practice/episode-questions.md#q3--domain-3-the-refund-that-arrived-twice"
      ],
      "traps": [
@@ -3869,7 +3870,7 @@ window.LEARN_DATA["ccar-p"] = {
       "Tool search (as of December 2026): regex or BM25 variant; searches names, descriptions and argument names and descriptions; MCP connector servers are deferred through the toolset's default_config. At least one tool, normally the search tool, stays non-deferred."
      ],
      "build": [
-      "Worked question",
+      "Worked question (domain 3)",
       "read.html?doc=ccar-p/practice/episode-questions.md#q3--domain-3-the-refund-that-arrived-twice"
      ],
      "traps": [
@@ -4363,7 +4364,7 @@ window.LEARN_DATA["ccar-p"] = {
       "Match the test to the named risk: a seam between systems needs an integration or end-to-end test against a test instance; old faults returning need regression cases; hostile input needs adversarial cases. Unit tests prove only your own code, on inputs you wrote."
      ],
      "build": [
-      "Worked question",
+      "Worked question (domain 4)",
       "read.html?doc=ccar-p/practice/episode-questions.md#q4--domain-4-the-right-passage-the-wrong-day"
      ],
      "traps": [
@@ -4593,7 +4594,7 @@ window.LEARN_DATA["ccar-p"] = {
       "Every stated requirement (a cost ceiling, a response-time limit, an access need) gets its own metric and target. Criteria and slices first, then the labelled set, then scoring."
      ],
      "build": [
-      "Worked question",
+      "Worked question (domain 4)",
       "read.html?doc=ccar-p/practice/episode-questions.md#q4--domain-4-the-right-passage-the-wrong-day"
      ],
      "traps": [
@@ -4674,7 +4675,7 @@ window.LEARN_DATA["ccar-p"] = {
       "A judge is worth having only while its grades follow what an expert would say. When the two part company, there are two families of cause: the judge is badly built, or it is biased, meaning it keeps favouring something the rubric never asked for. The exam guide names four biases. Position: when comparing two answers, the judge favours one slot, typically whichever it reads first. Verbosity: longer answers earn better grades. Self-preference: answers written by the judge's own model earn better grades. Judge drift: grades shift over time though the answers being graded have not changed. Picture a dental group whose assistant drafts replies to patients about proposed treatment. Every reply must carry four facts from the treatment record: the treatment, the patient's cost, how to confirm the appointment, and the date to confirm by. Ines runs the evaluation. A judge scores every test reply and, before each release, compares replies from two prompt versions. Each month two senior practice managers hand-grade 150 stored replies.",
       "Inspect the build before hunting for bias, since a design fault can pass for one. A judge involves eight design choices. Rubric: precise, unambiguous rules, and possibly several rubrics for one use case or even one criterion. Output: a fixed result such as correct or incorrect, or a score from 1 to 5; verdicts in free prose are hard to audit at volume, and structured outputs let you send a JSON schema with the request so the response must conform and your code can tally grades. Unknown: offer an unknown option, otherwise the judge must guess whenever it is unsure. Reasoning: run the judge with thinking on so it reasons before scoring, which helps most on complex calls. Explanation: request a short justification per grade; models asked for a bare number gravitate to the middle of the scale (around 6), so request strengths, weaknesses and reasoning alongside the score. Keep that justification a short explanation field: as of December 2026 the structured outputs page warns that a schema property asking for the model's step-by-step reasoning can draw a refusal (stop_reason \"refusal\"), so the reasoning itself belongs in thinking (check docs.claude.com). Inputs: wrap the source, the answer and the rubric in separate XML tags so they cannot blur together; one Anthropic Academy example omits the expected answer and has the judge decide from the source document, so a reply is not marked down merely for different wording. Judge model: generally not the model that wrote the answers. One answer or two: grade answers individually, or compare two versions.",
       "Anthropic's research team used a judge on its research agent's output. It tried a separate judge for each rubric rule and also a single call with one prompt; the single call, returning a score from 0.0 to 1.0 plus a pass or fail, tracked human judgement most consistently. Ines's judge reads record, reply and rubric in separate tags and returns pass, fail or unknown with a justification.",
-      "Calibration runs in six steps. People grade a sample blind (the managers' 150); the judge grades the same replies; count agreement (125 of 150 in May). Go through each disagreement noting length, author model, grading date and, for comparisons, slot in the pair. Remove the cause: an ambiguous rubric gets sharper rules and a re-run, while disagreements sharing one trait get the correction for that bias. Repeat on a schedule, and occasionally read graded replies yourself, because a judge needs a human watching it as well. The diagnostic rule: disagreements scattered across every sort of reply suggest an unclear rubric; disagreements stacked on one trait suggest a bias. Switching to hand-grading everything is the wrong response. It is flexible and high quality but slow and costly, and Anthropic advises avoiding it where you can; keep people for the calibration sample, which Anthropic's research team also found catches things automated grading misses.",
+      "Calibration runs in six steps. People grade a sample blind (the managers' 150); the judge grades the same replies; count agreement (125 of 150 in May). Go through each disagreement noting length, author model, grading date and, for comparisons, slot in the pair. Remove the cause: an ambiguous rubric gets sharper rules and a re-run, while disagreements sharing one trait get the correction for that bias. After a correction, re-grade the same hand-graded sample and compare agreement group by group: a fresh sample would mix the effect of the correction with the effect of different replies. Repeat on a schedule, and occasionally read graded replies yourself, because a judge needs a human watching it as well. The diagnostic rule: disagreements scattered across every sort of reply suggest an unclear rubric; disagreements stacked on one trait suggest a bias. Switching to hand-grading everything is the wrong response. It is flexible and high quality but slow and costly, and Anthropic advises avoiding it where you can; keep people for the calibration sample, which Anthropic's research team also found catches things automated grading misses.",
       "Position bias appears only in head-to-head comparisons. Ines pits prompt v6 against v7 on 160 pairs, v6 always shown first. The judge chooses the first reply 118 times. The managers compare 40 of the pairs blind, preferring v7 in 22, v6 in 12, and undecided in 6. Correction: put each pair to the judge in both orders and award a win only when it picks the same reply both times; any other outcome is a tie. Re-run with v7 first, the judge switches its pick on 96 pairs, which become ties; of the 64 left, v7 takes 39 and v6 25. Slot one still tempts the judge, but no longer decides the winner. Another route is to score each reply on its own against the rubric and compare pass rates, since a judge reading one answer has no order to favour. Adding more pairs is the trap, because the judge repeats the same slip on every new pair.",
       "Verbosity bias rewards length. Of May's 150 replies, 50 exceed 220 words. The judge passes 46 of those 50; the managers pass 30. Eighteen of the 25 disagreements involve long replies, and in 17 the judge passed what the managers failed. Reading them, Ines finds pasted leaflet text and no confirm-by date. The rubric already listed all four facts but was silent on length, so the judge was passing replies that broke a rule. Correction: make sure every rule names a fact the reply must contain, instruct the judge to verify each fact against the record, and state in the rubric that length earns nothing. Then re-split agreement by length (32 of 50 long versus 93 of 100 short before the fix) and confirm the long group catches up. Telling the assistant to write more briefly is the trap: the judge would go on rewarding length, so its grades would keep measuring length alongside quality.",
       "Self-preference favours the judge's own model. Ines's judge runs on a different model from the assistant, but the team now trials a candidate assistant built on the judge's model. The judge passes 141 of the candidate's 160 replies and 128 of the current assistant's 160, a lead of about 8 points. The managers grade 80 from each and pass 66 and 64, a lead of about 2.5. Correction: score both sets with a judge model that produced neither, and check it against the hand-graded sample before deciding. The existing judge shares the candidate's model, so it cannot referee this one.",
@@ -4771,11 +4772,12 @@ window.LEARN_DATA["ccar-p"] = {
       "Self-preference: a judge model that wrote neither set of answers.",
       "Drift: pin a model ID (not an alias), version rubric and prompt, re-grade a fixed human-graded set after every change.",
       "Calibrate on a blind hand-graded sample; keep people for that sample, not for every answer.",
+      "After a fix, re-grade the same calibration sample, not a new one, so the change in agreement is the correction's alone.",
       "Ask for structured output with an unknown option and an explanation; thinking on; inputs in separate XML tags.",
       "Keep the justification a short explanation field; a schema field demanding step-by-step reasoning can draw a refusal (as of December 2026). Treat any stop_reason other than end_turn as no grade."
      ],
      "build": [
-      "Worked question",
+      "Worked question (domain 4)",
       "read.html?doc=ccar-p/practice/episode-questions.md#q4--domain-4-the-right-passage-the-wrong-day"
      ],
      "traps": [
@@ -4951,7 +4953,7 @@ window.LEARN_DATA["ccar-p"] = {
       "Risky swaps: shadow, then canary, then A/B, with numbered versions and a tested rollback."
      ],
      "build": [
-      "Worked question",
+      "Worked question (domain 4)",
       "read.html?doc=ccar-p/practice/episode-questions.md#q4--domain-4-the-right-passage-the-wrong-day"
      ],
      "traps": [
@@ -5313,7 +5315,7 @@ window.LEARN_DATA["ccar-p"] = {
       "Run independent, read-only tool calls in parallel."
      ],
      "build": [
-      "Worked question",
+      "Worked question (domain 4)",
       "read.html?doc=ccar-p/practice/episode-questions.md#q4--domain-4-the-right-passage-the-wrong-day"
      ],
      "traps": [
@@ -5489,7 +5491,7 @@ window.LEARN_DATA["ccar-p"] = {
       "Roll back model ID and prompt version together."
      ],
      "build": [
-      "Worked question",
+      "Worked question (domain 4)",
       "read.html?doc=ccar-p/practice/episode-questions.md#q4--domain-4-the-right-passage-the-wrong-day"
      ],
      "traps": [

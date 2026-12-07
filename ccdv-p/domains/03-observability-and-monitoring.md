@@ -53,7 +53,7 @@ Two requirements are judged together: **debuggability** (you can find the step t
 - Every mode exports IDs; the API drops a `user.id` in baggage only if it holds an email address. Export an HMAC.
 - A span has its feature's ZDR eligibility: Managed Agents is not eligible (except self-hosted under Legacy ZDR); cache diagnostics is eligible with a qualification. Message threads are not eligible and the tool runner uses one by default: set `thread=False`.
 
-The `OTEL_LOG_USER_PROMPTS`, `OTEL_LOG_ASSISTANT_RESPONSES` (falls back to the prompts setting: set it to 0 if you want prompts only), `OTEL_LOG_TOOL_DETAILS`, `OTEL_LOG_TOOL_CONTENT` and `OTEL_LOG_RAW_API_BODIES` variables each add content; leave them unset unless the pipeline is approved for the data. Production on Metadata only, Full content only in a test environment with invented data, and a collector rule that strips content anyway.
+The `OTEL_LOG_USER_PROMPTS` (under detailed beta tracing it also adds the response text on a span), `OTEL_LOG_ASSISTANT_RESPONSES` (falls back to the prompts setting: set it to 0 if you want prompts only), `OTEL_LOG_TOOL_DETAILS`, `OTEL_LOG_TOOL_CONTENT` and `OTEL_LOG_RAW_API_BODIES` variables each add content; leave them unset unless the pipeline is approved for the data. Production on Metadata only, Full content only in a test environment with invented data, and a collector rule that strips content anyway.
 
 > **The exam trap:** switching production to Full content because the organisation has ZDR. ZDR stops at Anthropic; your vendor keeps what you send, and the API will not stop you. Also wrong: a Console destination alone for an agent whose tools run in your code, halving a total that looks doubled, adding cache counts to span input, hunting the prompt when diagnostics show no divergence, a member number in the user ID "because it is metadata", a thinking summary as proof of why the agent acted, switching tracing off for ZDR, rerunning a question to reproduce a wrong answer, and more logging offered as a control (it detects rather than prevents).
 
@@ -116,7 +116,7 @@ Give the tail hash its own salt. Put the session ID in `conversation_id` (export
 1. Define failure signals beyond ERROR status (refusal, cut-off at `max_tokens` or the context window, no output, thumbs-down); UNSET means the application cancelled, and is normal on stream spans.
 2. Set integration faults such as 429 bursts aside, and split the rest by symptom.
 3. Name the cuts before looking, by the things that change.
-4. Compare each group with the rest: the difference must beat z times its standard error, with z corrected for the number of groups (Bonferroni: 1.96 for one, about 3.07 for 23) and enough stored failures.
+4. Compare each group with the rest: the difference must beat z times its standard error, with z corrected for the number of groups and enough stored failures. Anthropic says only to correct for many comparisons; Bonferroni (1.96 for one, about 3.07 for 23), the 10-failure minimum and reading 20 traces are this course's choices.
 5. Confirm the standout on fresh traffic.
 6. Read about 20 of its traces for the first unexpected step; diagnosis is lesson 4.1.
 

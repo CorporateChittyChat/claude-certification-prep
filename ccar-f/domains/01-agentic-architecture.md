@@ -58,7 +58,7 @@ Current Claude Code and Agent SDK docs add things the exam guide does not cover:
 
 ### Move 3 — Spawn with the Task tool, pass everything in the prompt (1.3)
 
-- The coordinator spawns subagents with the **Task** tool, and `allowedTools` must include `"Task"`. Defining subagents is not enough. Without the tool, the coordinator tends to describe delegating instead of doing it, and nothing is logged as an error. (Current docs name the tool `Agent`, with `Task` as an alias; the exam guide says Task.)
+- The coordinator spawns subagents with the **Task** tool, and `allowedTools` must include `"Task"`. Defining subagents is not enough. Without the tool, the coordinator cannot invoke any subagent, however well each is defined. (Current docs name the tool `Agent`, with `Task` as an alias, and treat `allowedTools` as an auto-approve list: leave `Agent` off and each spawn goes to the permission callback, which denies it in an unattended run. The exam guide says Task.)
 - Each subagent is an **AgentDefinition**: a description (when to use it), a system prompt, and tool restrictions scoped to its role.
 - **Complete findings** from earlier agents go directly into the next agent's prompt.
 - **Structured data** keeps content and metadata apart: the claim in one field, its source URL, document name and page number in others. Attribution survives only if the metadata travels with the claim.
@@ -96,6 +96,8 @@ A good gate checks that the verified ID belongs to **this** session and matches 
 | PostToolUse | After the tool executes, before the model reads the result | Normalise mixed formats: Unix timestamps, ISO 8601 strings, regional dates, numeric or one-letter status codes |
 
 By the time PostToolUse fires, the action has happened. It can change what the model reads. It cannot un-send a refund.
+
+*Beyond the guide (course notes, checked against the hooks reference in September 2026): hooks also fire on session events. **PreCompact** runs just before compaction, with the matcher `manual` for a typed `/compact` or `auto` when the context reaches the auto-compact size. It receives the transcript path, the trigger and any `/compact` instructions, so it can archive the full transcript first; exit code 2 or a block decision stops the compaction. **PostCompact** fires afterwards with the summary. Same pattern: pre can block, post can only react.*
 
 Normalise in a hook, not in the model's head. Left alone, the model re-interprets `1710489600`, `03/04/2026` and `"P"` on every turn, and its readings vary. Map an unknown code to an explicit error, not a guess.
 

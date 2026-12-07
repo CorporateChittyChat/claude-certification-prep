@@ -403,10 +403,10 @@
 <script src="pulse.js?v=2026120701" defer></script>
 <script src="md-view.js?v=2026120705"></script>
 <script src="learn-data-ccao-f.js?v=2026120501"></script>
-<script src="learn-data-ccdv-f.js?v=2026120501"></script>
-<script src="learn-data-ccar-f.js?v=2026120501"></script>
-<script src="learn-data-ccar-p.js?v=2026120704"></script>
-<script src="learn-data-ccdv-p.js?v=2026120705"></script>
+<script src="learn-data-ccdv-f.js?v=2026120706"></script>
+<script src="learn-data-ccar-f.js?v=2026120706"></script>
+<script src="learn-data-ccar-p.js?v=2026120706"></script>
+<script src="learn-data-ccdv-p.js?v=2026120706"></script>
 <script>
 const DATA = window.LEARN_DATA || {};
 const $ = id => document.getElementById(id);
@@ -687,7 +687,7 @@ if(!T){
     sec.append(below);
     if(s.build){
       const isWQ = /episode-questions\.md#/.test(s.build[1]);
-      // a worked question shared by several skills appears once, on the first of them; the others show nothing
+      // a worked question shared by several skills appears once, on the skill labelled exactly "Worked question" (else the first); the others show nothing
       const first = isWQ && firstWQ ? firstWQ[s.build[1]] : null;
       if(!first || first.sid === d.id + "-" + (i + 1)){
         const wq = isWQ ? workedQuestion(s.build[1]) : null;
@@ -776,7 +776,7 @@ if(!T){
     const idx = T.domains.indexOf(d);
     const isT = d.code === "\u2605";
     const firstWQ = {};
-    d.subs.forEach((x, i) => { if(x.build && /episode-questions\.md#/.test(x.build[1]) && !firstWQ[x.build[1]]) firstWQ[x.build[1]] = { sid: d.id + "-" + (i + 1), label: (isT ? "" : d.code + ".") + (i + 1) }; });
+    [true, false].forEach(exact => d.subs.forEach((x, i) => { if(x.build && /episode-questions\.md#/.test(x.build[1]) && (!exact || x.build[0] === "Worked question") && !firstWQ[x.build[1]]) firstWQ[x.build[1]] = { sid: d.id + "-" + (i + 1), label: (isT ? "" : d.code + ".") + (i + 1) }; }));
     const here = PAGES_SEQ.findIndex(pg => pg.d === d && pg.si === si);
     const prev = PAGES_SEQ[here - 1], next = PAGES_SEQ[here + 1];
 

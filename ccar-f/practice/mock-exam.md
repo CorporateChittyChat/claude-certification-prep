@@ -31,7 +31,7 @@ Thirty original scenario questions across the five CCAR-F domains, weighted like
 - C. At the web search subagent's queries, which were too narrow to surface the other causes of delay
 - D. At the document analysis subagent's tool access, which may not have included sources on staffing and fleet
 
-**4.** A coordinator has three subagents defined with clear descriptions, system prompts and scoped tools. In testing it never invokes any of them. Instead it writes replies such as 'I will ask the document analyst to review this' and then answers from its own knowledge. No errors are logged. What is the most likely cause?
+**4.** A coordinator has three subagents defined with clear descriptions, system prompts and scoped tools. In testing it never invokes any of them: no subagent ever runs, and the coordinator answers every request from its own knowledge. What is the most likely cause?
 
 - A. The subagents' descriptions are too similar, so the coordinator cannot decide which specialist to choose
 - B. The subagents do not share the coordinator's conversation history, so it cannot hand the task to them

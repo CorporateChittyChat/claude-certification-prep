@@ -195,6 +195,24 @@
     #topbar .hbtn{min-height:40px; padding:6px 9px; white-space:nowrap;}
     #timer{font-size:17px; padding:5px 9px;}
   }
+  /* phone pass: one-row exam bar, touch wording, stacked review buttons, results rows as cards */
+  .hint-touch{display:none;}
+  @media (hover:none){ .hint-mouse{display:none;} .hint-touch{display:inline;} }
+  @media (max-width:640px){
+    .navbar{flex-wrap:nowrap; gap:6px; padding:8px 10px calc(8px + env(safe-area-inset-bottom));}
+    .navbar .nbtn{flex:1 1 0; min-width:0; padding:8px 6px; font-size:15.5px; min-height:46px; white-space:nowrap;}
+    .navbar .nbtn.primary{flex:1.5 1 0;}
+    .exam-wrap{margin-bottom:96px;}
+    #reviewScreen .nbtn, #reviewScreen .big-btn{display:block; width:100%; margin:0 0 10px;}
+    #domainTable{display:block; overflow:visible; background:none; margin:12px 0 22px;}
+    #domainTable tbody{display:block;}
+    #domainTable tr:first-child{display:none;}
+    #domainTable tr{display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; background:var(--card); border:1px solid var(--line); border-radius:10px; margin-bottom:8px; overflow:hidden;}
+    #domainTable td{border:0; padding:8px 12px; font-size:16px;}
+    #domainTable td:first-child{grid-column:1 / -1; font-weight:700; padding-bottom:2px;}
+    #domainTable td:nth-child(2){color:var(--grey);}
+    #domainTable td:nth-child(3){text-align:right; white-space:nowrap;}
+  }
   .pill{display:inline-block; background:var(--slate-deep); color:#fff; font-size:13px; padding:4px 12px; border-radius:999px; letter-spacing:.5px; text-transform:uppercase;}
 </style>
 </head>
@@ -239,7 +257,7 @@
       <div class="fact"><b>2 min</b><span>per question</span></div>
     </div>
     <ul class="rules">
-      <li>Click to select. Right-click or <b>abc̶</b> to strike out.</li>
+      <li>Click or tap to select. Right-click an option or press <b><s>abc</s></b> to strike it out.</li>
       <li><b>⚑ Flag</b> to revisit. Review shows flagged and unanswered questions before you submit.</li>
       <li>At zero the exam submits itself.</li>
       <li>From 7 December 2026 the real exam has 70 items in 120 minutes, about 1 min 43 s each. To rehearse that pace, finish these 30 in about 51 minutes: add <b>?min=51</b> to the address.</li>
@@ -264,7 +282,7 @@
   </div>
   <div class="stem" id="stem"></div>
   <div id="opts"></div>
-  <div class="hint">Right-click or abc̶ to strike out · select it again to clear</div>
+  <div class="hint"><span class="hint-mouse">Right-click or <s>abc</s> to strike out</span><span class="hint-touch">Tap <s>abc</s> to strike out</span> · select it again to clear</div>
 </section>
 
 <!-- REVIEW -->
@@ -505,7 +523,7 @@ function render(){
   q.disp.forEach((authIdx, dPos)=>{
     const div = document.createElement("div");
     div.className = "opt" + (sel[cur]===dPos?" selected":"") + (struck[cur][dPos]?" struck":"");
-    div.innerHTML = `<div class="letter">${LETTERS[dPos]}</div><div class="txt"></div><button class="strike-btn" title="Strike out">abc̶</button>`;
+    div.innerHTML = `<div class="letter">${LETTERS[dPos]}</div><div class="txt"></div><button class="strike-btn" title="Strike out" aria-label="Strike out"><s>abc</s></button>`;
     div.querySelector(".txt").textContent = q.o[authIdx];
     div.onclick = e => {
       if(e.target.classList.contains("strike-btn")) return;

@@ -88,6 +88,7 @@ Diagnose before you fix:
 
 - **Constrained alternatives.** `fetch_url` reaches anything. `load_document`, which validates that the address is a document, reaches only what the role needs. That is least privilege applied to a tool.
 - **Scoped cross-role tools.** A drafting agent that needs a simple check on almost every paragraph should not send each one through the coordinator; every request costs extra round trips and latency. Give it a narrow tool for the frequent, simple case (the guide's example is `verify_fact` on the synthesis agent) and keep routing the complex cases through the coordinator.
+- **Scope in the schema, within what strict mode accepts.** `verify_fact` takes one `claim` string and one `source_id` with a `pattern`, both required, `additionalProperties: false`. Under `strict: true`, `enum`, `pattern` and `minItems` of 0 or 1 work, while `maxItems`, `maxLength`, `minimum` and `maximum` are rejected with a 400 (course notes; confirm at docs.claude.com). So "one claim per call" is a single string field, not an array with `maxItems: 1`, and any limit the schema cannot express goes in the tool's code.
 - **Moving tools to a second MCP server changes nothing.** The model still sees one flat list.
 
 **`tool_choice`** decides how the model treats the tools on a given request:
@@ -109,10 +110,11 @@ Diagnose before you fix:
 | `.mcp.json` in the project root | Project | Yes, through version control | Servers the whole team needs |
 | `~/.claude.json` in your home directory | User | No | Personal and experimental servers |
 
-- **Credentials never go in the shared file.** `.mcp.json` supports `${GITHUB_TOKEN}` expansion: the file names the variable, each developer sets the value on their own machine. The file is safe to commit, everyone authenticates as themselves, and rotating a token changes no file. `${VAR:-default}` supplies a fallback.
+- **Credentials never go in the shared file.** `.mcp.json` supports `${GITHUB_TOKEN}` expansion: the file names the variable, each developer sets the value on their own machine. The file is safe to commit, everyone authenticates as themselves, and rotating a token changes no file. `${VAR:-default}` supplies a fallback. An unset `${VAR}` with no default only produces a warning and the rest of the file still loads, so a missing token may not fail visibly.
+- **Two entry shapes.** A remote server needs `"type": "http"` and a `url`; a local server needs `command` and `args` and talks over stdio. A `url` with no `type` is read as stdio, skipped, and Claude Code asks you to add the type.
 - **All servers at once.** Tools from every configured server are discovered at connection time and are available together. There is no "active server" to switch.
-- **Resources show; tools act.** An MCP resource exposes a content catalogue (issue summaries, a documentation tree, a database schema) so the agent can see what exists without spending calls on `list_tables` and `describe_table`.
-- **Describe MCP tools as fully as built-in ones.** If a capable MCP tool has a one-line description, the agent keeps reaching for Grep. Say what it does, what it returns and when it beats the built-in. Do not remove the built-in tool or lean on a prompt rule.
+- **Resources show; tools act.** An MCP resource exposes a content catalogue (issue summaries, a documentation tree, a database schema) so the agent can see what exists without spending calls on `list_tables` and `describe_table`. (Current state, course notes checked 6 October 2026: the MCP specification makes resources application-driven, so the host decides when one reaches the model; Claude Code uses `@server:resource` mentions and a resource-listing tool. Answer the exam with the guide's framing.)
+- **Describe MCP tools as fully as built-in ones.** If a capable MCP tool has a one-line description, the agent keeps reaching for Grep. Say what it does, what it returns and when it beats the built-in, and say it in the first sentence: Claude Code cuts a description longer than its length limit, and the model sees only the text before the cut. Do not remove the built-in tool or lean on a prompt rule.
 - **Use before you build.** For a standard integration such as Jira, evaluate an existing community server first. Build a custom server only for team-specific workflows or internal systems nothing else covers.
 
 > **The exam trap:** "put the team's server in `~/.claude.json` so each developer can configure it" and "the repository is private, so commit the token". The first is personal configuration that nobody else receives. The second puts a secret into every clone and into history.
@@ -138,6 +140,8 @@ Diagnose before you fix:
 > **The exam trap:** "Glob for `*calculateOvertime*` to find the callers". Glob only sees paths. And its mirror: "Read all the source files first to understand the codebase", which sounds thorough and burns the context before the work starts.
 
 *In current Claude Code you can also widen the Edit match with surrounding lines, or replace every occurrence, before falling back. On the exam, the named fallback is Read then Write.*
+
+*Version note (course notes, checked 14 October 2026): on macOS, Linux and WSL, current Claude Code leaves Glob and Grep out of the default tool set and searches with `find` and `grep` through Bash; naming them in `--tools` or `--allowedTools` restores them. On the exam, treat Grep and Glob as built-in tools, as the guide lists them.*
 
 ## Remember
 

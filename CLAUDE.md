@@ -162,3 +162,9 @@ Do these in order; the home page counts and the readiness maths depend on the da
 
 Commit on `main` and push; one commit per coherent change with a title line and a body that says what changed and why
 in plain prose. End with `Co-Authored-By: Claude <model name> <noreply@anthropic.com>` when Claude wrote it.
+
+## Paid exam drills
+The four paid exam drills ($9.99 each) are NOT part of this public repo. Their questions live in the private folder
+`C:\Users\Sandhya G\Claude\Claude Code\certprep-drills` (no GitHub remote) and are served only by the Cloudflare Worker
+after a Stripe payment is verified. Never copy drill questions, drill HTML or their explanations into this repo, its
+pages, flashcards or mocks. `.gitignore` blocks `*exam-drill*` and `drills/`.

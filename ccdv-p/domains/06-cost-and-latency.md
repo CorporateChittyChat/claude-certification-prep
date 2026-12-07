@@ -99,7 +99,7 @@ Task budgets are a soft hint; `max_tokens` caps one response. Neither is a month
 
 1. **Application ledger.** Count tokens (free endpoint, own rate limit, estimate); price a high estimate (input at the 5-minute write price plus p99 output); **reserve** it; block over the allowance, warn past 80%; settle with priced usage or release on error. Any downgrade past 80% changes answers: run the eval.
 2. **Workspace spend limit** for large tenants: HTTP 400 with the workspace message; cannot raise organisation limits; batches may overshoot slightly; a default-workspace limit may miss usage such as Managed Agents sessions. Not one per small tenant: the cache splits, the default ceiling is 1,000 workspaces, and there is no warning.
-3. **Session budget** (Claude Managed Agents, beta, not the Messages API): set at session creation; counts list cost of tokens, web searches and running time; checked between model requests, so it can overshoot slightly; pauses idle and resumes when changed or removed; covers every thread, advisor included; a deployment copies it onto each session.
+3. **Session budget** (Claude Managed Agents, beta, not the Messages API): set at session creation; counts list cost of tokens, web searches and running time; checked between model requests, so it can overshoot slightly; it counts list cost, so it stops at or before your actual charge reaches the cap; pauses idle and resumes when changed or removed; covers every thread, advisor included; a deployment copies it onto each session, and each session is limited separately.
 
 The 429 cap error is not a rate limit: the SDK retries 429 by default, so send with `max_retries=0`.
 
@@ -157,7 +157,7 @@ Two engineering habits, not API features: **join before you depend** (wait for e
 
 A cached prefix is not reprocessed, so TTFT falls, more with long prefixes and many calls (on short cookbook tasks the cost fell 85% while the wait change stayed inside noise). Breakpoints: system prompt with tools before it, the first user turn, the newest user turn (limit four). Rules: changing content after the static part; append only; keep tools, thinking configuration, top-level effort, speed and model fixed; check `cache_read_input_tokens` every call. The Ride planner's request ID at the top of the system prompt gave zero reads until it moved out.
 
-Entries live 5 minutes, refreshed on each read. **Pre-warm** with `max_tokens: 0` (not with streaming, and the docs list more refusals, such as structured outputs, a forced `tool_choice` and batch requests; same model, thinking and effort; breakpoint on the last shared block; a write is billed) only for a long prefix with bursty traffic. Simultaneous requests: an entry is readable only once the first response starts, so pre-warm or send one subagent first.
+Entries live 5 minutes, refreshed on each read. **Pre-warm** with `max_tokens: 0` (not with streaming; as of December 2026 the docs also refuse it with manual extended thinking, structured outputs, a forced `tool_choice` and batch requests, and say nothing about adaptive thinking, so test that once; an agent on manual extended thinking cannot pre-warm and accepts the uncached first read; same model, thinking and effort; breakpoint on the last shared block; a write is billed) only for a long prefix with bursty traffic. Simultaneous requests: an entry is readable only once the first response starts, so pre-warm or send one subagent first.
 
 > **The exam trap:** a timestamp at the top of the system prompt treated as a cost problem only. It lengthens every TTFT too.
 
