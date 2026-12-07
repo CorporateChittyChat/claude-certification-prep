@@ -1,0 +1,19 @@
+name = "certprep-pulse"
+main = "src/index.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+REPORT_TO = "hello@cardzo.co.in"
+REPORT_FROM = "Cert Prep <reports@hirevelle.cardzo.co.in>"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "certprep-pulse"
+database_id = "2939329c-4417-4de4-9cdf-584700efe2b8"
+
+[triggers]
+crons = ["30 2 * * *"]
+
+[observability]
+enabled = false

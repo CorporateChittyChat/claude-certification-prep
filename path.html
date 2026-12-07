@@ -200,6 +200,7 @@
 <div class="toast hidden" id="toast" role="status"></div>
 
 <script src="site-nav.js?v=2026120501"></script>
+<script src="pulse.js?v=2026120701" defer></script>
 <script src="path-data.js?v=2026120501"></script>
 <script src="learn-data-ccao-f.js?v=2026120501"></script>
 <script src="learn-data-ccdv-f.js?v=2026120501"></script>
@@ -286,7 +287,7 @@ function renderCurriculum(){
     sec.lessons.forEach(l => {
       const row = el("div", "lesson" + (done[l.id] ? " done" : ""));
       const cb = el("input"); cb.type = "checkbox"; cb.checked = !!done[l.id]; cb.setAttribute("aria-label", "Mark done: " + l.title);
-      cb.onchange = () => { if(cb.checked) done[l.id] = true; else delete done[l.id]; save("path-done-" + track, done); renderCurriculum(); renderReadiness(); };
+      cb.onchange = () => { if(cb.checked && window.cpPulse) window.cpPulse("tick"); if(cb.checked) done[l.id] = true; else delete done[l.id]; save("path-done-" + track, done); renderCurriculum(); renderReadiness(); };
       const body = el("div");
       const t = el("div", "t", l.title); if(l.opt) t.appendChild(el("span", "opt", "optional")); body.appendChild(t);
       if(l.exam && ex && ex.best){ body.appendChild(el("span", "score", `Best score ${ex.best.pct}% (${ex.best.right} of ${ex.best.n}) · ${ex.attempts} attempt${ex.attempts > 1 ? "s" : ""}`)); }

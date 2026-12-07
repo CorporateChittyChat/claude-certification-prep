@@ -309,6 +309,7 @@
   <button class="nbtn primary" onclick="openReview()">Review &amp; submit</button>
 </div>
 
+<script src="../../pulse.js?v=2026120701" defer></script>
 <script>
 /* 30 original questions — claude-certification-prep, ccao-f/practice/mock-exam.md.
    Domains follow the exam guide v1.1 (effective 7 December 2026): six domains, 4/6/4/6/5/5 questions.
@@ -464,6 +465,7 @@ function startExam(){
   $("examScreen").classList.remove("hidden");
   $("navbar").classList.remove("hidden");
   timerId = setInterval(tick, 1000);
+  if(window.cpPulse) window.cpPulse("mock_start");
   render();
   window.scrollTo(0, 0);   // the start screen may have been scrolled; the first question opens at the top
 }
@@ -631,6 +633,7 @@ function submitExam(auto){
 /* Remember the result in this browser only (no account, no server), so the learning path can show a
    readiness score and unlock the completion certificate. Storage is optional: every call is guarded. */
 function saveResult(pct, right, dom){
+  if(window.cpPulse) window.cpPulse("mock_done", {v: Math.round(pct)});
   const key = "exam-ccao-f";
   try{
     const prev = JSON.parse(localStorage.getItem(key) || "null");

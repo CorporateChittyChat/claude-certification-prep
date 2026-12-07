@@ -400,6 +400,7 @@
 </main>
 
 <script src="site-nav.js?v=2026120501"></script>
+<script src="pulse.js?v=2026120701" defer></script>
 <script src="md-view.js?v=2026120501"></script>
 <script src="learn-data-ccao-f.js?v=2026120501"></script>
 <script src="learn-data-ccdv-f.js?v=2026120501"></script>
@@ -438,7 +439,7 @@ function watchPanel(vids){
   let cur = 0;
   function poster(){
     frame.replaceChildren();
-    const b = el("button", "poster"); b.type = "button"; b.setAttribute("aria-label", "Play: " + vids[cur].label);
+    const b = el("button", "poster"); b.type = "button"; b.dataset.pulse = "video"; b.setAttribute("aria-label", "Play: " + vids[cur].label);
     const img = el("img"); img.alt = ""; img.src = "https://i.ytimg.com/vi/" + vids[cur].id + "/hqdefault.jpg";
     b.append(img, el("span", "", "\u25B6"));
     b.addEventListener("click", () => {
@@ -570,6 +571,7 @@ if(!T){
   if(mq.addEventListener) mq.addEventListener("change", fitAbout);
 
   function toggleSkill(sid, on){
+    if(on && !done.includes(sid) && window.cpPulse) window.cpPulse("tick");
     done = on ? (done.includes(sid) ? done : done.concat(sid)) : done.filter(x => x !== sid);
     save(DONE_KEY, done);
   }

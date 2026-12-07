@@ -25,7 +25,9 @@ have, in the same shape, and so nothing here ever drifts into claiming to be off
   verb-first choice, the staircase) as the thing being taught.
 - **Learner text is data.** Pages render card text, question text and learner input with `textContent`, never
   `innerHTML` with data in it. Progress lives in the browser only (localStorage, every call guarded); no accounts, no
-  server, no analytics.
+  server for learners. The one exception is `pulse.js`: anonymous daily totals for the owner's report (see "Daily
+  report"). It sends no identifier, sets no cookie, counts nothing under Global Privacy Control or Do Not Track, and
+  the home page FAQ says so; keep that answer true if the counts ever change.
 - **Links stay on the site.** Study guides, worked questions and answer files open in read.html, never on GitHub;
   link them as `read.html?doc=<track>/<path>.md#<github-style-anchor>`. Learn tracks per-skill progress in
   `learn-done-<track>`, and CCAO-F worked questions are answered inline on the Learn page.
@@ -46,6 +48,9 @@ videos.html             Videos per track, built from the video links in path-dat
 read.html               on-site reader for the repo's own .md docs (?doc=<track>/...md#anchor); md-view.js renders them safely
 flashcards.html         flip cards + printable traps sheet (data in flashcards-data.js)
 supporters.json         coffee count, written daily by .github/workflows/supporters.yml
+pulse.js                anonymous daily counts (visit, learn, tick, flash, video, mock_start, mock_done); every page and
+                        every mock-exam-player.html loads it with defer and calls window.cpPulse at those moments
+pulse/                  Cloudflare Worker certprep-pulse: stores the counts in D1 and emails the daily dashboard
 <track>/README.md       the track's map: domains or episodes -> guide, video, code
 <track>/domains/*.md    one study guide per domain (CCAO-F style) or episode map (CCDV-F style)
 <track>/exam-logistics.md, exam-tips.md
@@ -133,6 +138,21 @@ Do these in order; the home page counts and the readiness maths depend on the da
 - Keep scratch output (screenshots, downloaded pages, scripts) out of this repo and out of any other project folder;
   browser tools that write snapshot files into a project directory must have that directory deleted afterwards.
 - Report status honestly: implemented, checked in a browser, or pushed. Pushed to `main` means live within minutes.
+
+## Daily report (pulse/)
+
+- `pulse.js` posts `{e, t, p, v}` to `https://certprep-pulse.sandhya-gunturi88.workers.dev/e`. The Worker keeps only
+  known event, track and page names from `https://certprep.cardzo.co.in` and adds them to per-day totals in the D1
+  database `certprep-pulse` (table `counts`; finished mocks also add their score under `score`). A visitor or learner
+  is one browser on one UTC day, remembered in localStorage `cp-pulse`.
+- At 02:30 UTC (08:00 India) the Worker emails yesterday's dashboard (tiles, a table per certification, 14 days of
+  visitors, pages viewed, with the site's icon) from `reports@hirevelle.cardzo.co.in`, the domain verified in the
+  owner's Resend account, to hello@cardzo.co.in, once per day (table `sent`), and drops totals older than 400 days.
+- Secrets: `RESEND_API_KEY` (set with `pulse/set-resend-key.ps1`) and `REPORT_KEY` (kept in the gitignored
+  `pulse/.report-key`), which unlocks `GET /preview?day=YYYY-MM-DD` and `POST /send?day=` as `Authorization: Bearer`.
+- A new track needs its id in `TRACKS` in both `pulse.js` and `pulse/src/counts.mjs`, and a name in
+  `pulse/src/report.mjs`. A new page needs its name in `PAGES` there. Tests: `cd pulse && npm test`; deploy with
+  `npm run deploy`.
 
 ## Commits
 

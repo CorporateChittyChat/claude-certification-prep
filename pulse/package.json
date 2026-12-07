@@ -1,0 +1,9 @@
+{
+  "name": "certprep-pulse",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/pulse.test.mjs",
+    "deploy": "npx wrangler@4.171.1 deploy"
+  }
+}
