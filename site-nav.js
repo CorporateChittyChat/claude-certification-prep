@@ -57,8 +57,17 @@ const TRACKS = {
   .sn-cta{background:#EE9D44; color:#24263A!important; font-weight:800; font-size:15px; padding:10px 16px; border-radius:9px; white-space:nowrap;}
   .sn-cta:hover{filter:brightness(1.08);}
   button.sn-cta{font-family:inherit; border:0; cursor:pointer;}
+  .sn-cta.sn-free, .sn-cta.sn-paid{font-size:15px; height:42px; box-sizing:border-box; padding-top:0; padding-bottom:0;}
+  .sn-cta.sn-free{background:transparent; color:#fff!important; border:1px solid #6B7A92; display:inline-flex; align-items:center; gap:8px; padding:9px 14px;}
+  .sn-cta.sn-free:hover{border-color:#fff; filter:none;}
+  .sn-tag{font-size:11px; font-weight:800; letter-spacing:.6px; text-transform:uppercase; border-radius:999px; padding:2px 7px; line-height:1.3;}
+  .sn-free .sn-tag{background:#2F6B4F; color:#fff;}
+  .sn-paid .sn-tag{background:#24263A; color:#FFD2A6;}
+  .sn-cta.sn-paid{display:inline-flex; align-items:center; gap:8px;}
+  .sn-ctas{display:flex; gap:8px; align-items:center; margin-left:8px;}
+  .sn-menu .sn-note{display:block; padding:10px 12px 6px; font-size:13.5px; line-height:1.45; color:#5D6078; border-top:1px solid #EADFCF; margin-top:4px;}
   .sn-mock{position:relative;}
-  .sn-mock .sn-menu{left:auto; right:0; top:48px;}
+  .sn-mock .sn-menu{left:auto; right:0; top:48px; min-width:340px;}
   .sn-mock .sn-menu a b{display:block;}
   .sn-install{font-family:inherit; font-size:15px; font-weight:700; color:#FFD2A6; background:transparent; border:1px solid rgba(255,210,166,.5); border-radius:9px; padding:9px 14px; cursor:pointer; white-space:nowrap;}
   .sn-install:hover{background:rgba(255,210,166,.1); border-color:#FFD2A6;}
@@ -75,7 +84,13 @@ const TRACKS = {
   .sn-burger .sn-ico{font-size:20px; line-height:1;}
   /* Narrow screens: one 56px row (mark, short name, cert picker, menu button). The links open as a panel that
      overlays the page instead of pushing it down. */
-  @media (max-width:1020px){
+  @media (min-width:1101px) and (max-width:1340px){
+    .sn-links a{padding:8px 8px;}
+    .sn-links .sn-mid{display:none;}
+    .sn-ctas{margin-left:4px; gap:6px;}
+    .sn-install{padding:9px 10px; font-size:14px;}
+  }
+  @media (max-width:1100px){
     :root{--sn-h:56px;}
     .sn-in{height:56px; padding:0 12px 0 16px; gap:10px;}
     .sn-burger{display:inline-flex;}
@@ -87,6 +102,9 @@ const TRACKS = {
     .sn-sep{display:block; width:auto; height:1px; margin:6px 0;}
     .sn-cta{justify-content:center; margin-top:8px; font-size:17px;}
     .sn-mock .sn-cta{width:100%;}
+    .sn-ctas{flex-direction:column; align-items:stretch; margin-left:0; gap:0;}
+    .sn-ctas>.sn-cta{width:100%;}
+    .sn-ctas .sn-cta.sn-free, .sn-ctas .sn-cta.sn-paid{height:48px; font-size:17px;}
     .sn-install{width:100%; min-height:48px; font-size:17px; margin-top:8px;}
     .sn-inst{margin-left:0;}
     .sn-mock .sn-menu{position:static; box-shadow:none; margin-top:8px; min-width:0;}
@@ -160,18 +178,10 @@ const TRACKS = {
     if(id === page) a.setAttribute("aria-current", "page");
     links.append(a);
   });
-  if(track){
-    const mock = el("a", "", "Mock exam");
-    mock.href = TRACKS[track].exam;
-    links.append(mock);
-  }
-  // paid timed drills live on their own site; a track with a drill links straight to its page
-  const drills = el("a", "", "Exam drills");
-  drills.href = "https://drills.cardzo.co.in/" + (track && TRACKS[track].drill ? "buy/" + track : "");
-  links.append(drills);
-  links.append(el("span", "sn-sep"));
-  const faq = el("a", "", "FAQ"); faq.href = "./#faq";
-  const gh = el("a", "", "GitHub"); gh.href = "https://github.com/CorporateChittyChat/claude-certification-prep";
+  const sep = el("span", "sn-sep sn-mid");
+  links.append(sep);
+  const faq = el("a", "sn-mid", "FAQ"); faq.href = "./#faq";
+  const gh = el("a", "sn-mid", "GitHub"); gh.href = "https://github.com/CorporateChittyChat/claude-certification-prep";
   links.append(faq, gh);
 
   // Install app, always visible unless the site already runs as an installed app. When the browser is ready to install,
@@ -210,31 +220,61 @@ const TRACKS = {
     installWrap = iw;
   }
 
-  if(track){
-    const cta = el("a", "sn-cta", "Take " + TRACKS[track].code + " mock exam");
-    cta.href = TRACKS[track].exam;
-    links.append(cta);
-  } else {
-    // no certification chosen yet: let the learner pick which mock exam
+  // Two calls to action, told apart at a glance: the free mock exam (outlined, "Free" tag) and the paid timed drill
+  // (filled, price tag). The drill button goes straight to that drill's pay page; no sign-in comes before paying.
+  const DRILL = "https://drills.cardzo.co.in/buy/";
+  const fullName = t => t.full || "Claude Certified " + t.name + " – Foundations";
+  const ctaLabel = (b, text, tag) => { b.append(document.createTextNode(text), el("span", "sn-tag", tag)); };
+  const dropdown = (cls, text, tag, aria, items) => {
     const wrap = el("div", "sn-mock");
-    const cb = el("button", "sn-cta", "Take a mock exam ▾");
-    cb.type = "button"; cb.setAttribute("aria-haspopup", "true"); cb.setAttribute("aria-expanded", "false");
+    const cb = el("button", "sn-cta " + cls);
+    ctaLabel(cb, text + " ▾", tag);
+    cb.type = "button"; cb.setAttribute("aria-haspopup", "true"); cb.setAttribute("aria-expanded", "false"); cb.setAttribute("aria-label", aria);
     const m = el("div", "sn-menu");
-    Object.entries(TRACKS).forEach(([id, t]) => {
+    items.forEach(n => m.append(n));
+    cb.addEventListener("click", e => { e.stopPropagation(); const wasOpen = m.classList.contains("open"); closeAll(); if(!wasOpen){ m.classList.add("open"); cb.setAttribute("aria-expanded", "true"); } });
+    wrap.append(cb, m);
+    return wrap;
+  };
+  const remember = id => () => { try{ localStorage.setItem("fc-track", JSON.stringify(id)); }catch(e){} };
+  const ctas = el("div", "sn-ctas");
+  if(track){
+    const free = el("a", "sn-cta sn-free");
+    ctaLabel(free, TRACKS[track].code + " mock exam", "Free");
+    free.href = TRACKS[track].exam;
+    free.setAttribute("aria-label", "Free " + TRACKS[track].code + " mock exam");
+    ctas.append(free);
+  } else {
+    const items = Object.entries(TRACKS).map(([id, t]) => {
       const a = el("a"); a.href = t.exam;
-      a.append(el("b", "", t.code + " mock exam"), document.createTextNode(t.full || "Claude Certified " + t.name + " – Foundations"));
-      a.addEventListener("click", () => { try{ localStorage.setItem("fc-track", JSON.stringify(id)); }catch(e){} });
-      m.append(a);
+      a.append(el("b", "", t.code + " mock exam"), document.createTextNode(fullName(t)));
+      a.addEventListener("click", remember(id));
+      return a;
     });
     SOON.forEach(([code, name]) => {
       const sp = el("span", "soon"); sp.setAttribute("aria-disabled", "true");
       const b = el("b", "", code); b.append(el("i", "", "Coming soon"));
-      sp.append(b, document.createTextNode(name)); m.append(sp);
+      sp.append(b, document.createTextNode(name)); items.push(sp);
     });
-    cb.addEventListener("click", e => { e.stopPropagation(); const wasOpen = m.classList.contains("open"); closeAll(); if(!wasOpen){ m.classList.add("open"); cb.setAttribute("aria-expanded", "true"); } });
-    wrap.append(cb, m);
-    links.append(wrap);
+    ctas.append(dropdown("sn-free", "Mock exam", "Free", "Free mock exam, choose a certification", items));
   }
+  if(track && TRACKS[track].drill){
+    const paid = el("a", "sn-cta sn-paid");
+    ctaLabel(paid, "Timed drill", "US$9.99");
+    paid.href = DRILL + track;
+    paid.setAttribute("aria-label", "Paid " + TRACKS[track].code + " timed drill, US$9.99");
+    ctas.append(paid);
+  } else if(!track){
+    const items = Object.entries(TRACKS).filter(([, t]) => t.drill).map(([id, t]) => {
+      const a = el("a"); a.href = DRILL + id;
+      a.append(el("b", "", t.code + " timed drill · US$9.99"), document.createTextNode(fullName(t)));
+      a.addEventListener("click", remember(id));
+      return a;
+    });
+    items.push(el("span", "sn-note", "Each drill: 30 days, unlimited attempts, timed like the real exam. Pay first, then open it from the link we email you."));
+    ctas.append(dropdown("sn-paid", "Timed drill", "US$9.99", "Paid timed drill, US$9.99, choose a certification", items));
+  }
+  links.append(ctas);
 
   if(installWrap) links.append(installWrap);
   links.id = "snLinks";

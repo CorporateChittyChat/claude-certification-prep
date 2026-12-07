@@ -169,7 +169,9 @@ The four paid exam drills ($9.99 each) are NOT part of this public repo. Their q
 after a Stripe payment is verified. Never copy drill questions, drill HTML or their explanations into this repo, its
 pages, flashcards or mocks. `.gitignore` blocks `*exam-drill*` and `drills/`.
 The site links to them in four places only: the hero's "Timed exam drills" button (to `#drills`), the "Timed drill"
-link on each drill track's home card, the "Exam drills" link in site-nav.js (to `https://drills.cardzo.co.in/buy/<track>`
-when the track has a drill, flagged `drill: true` in `TRACKS`, otherwise to the drills home) and the "Timed exam drills"
+link on each drill track's home card, the header's paid "Timed drill · US$9.99" button in site-nav.js (filled orange,
+to `https://drills.cardzo.co.in/buy/<track>` when the track has a drill, flagged `drill: true` in `TRACKS`, otherwise a
+menu of the four drills; it sits beside the outlined "Mock exam · Free" button so free and paid are never confused, and
+the drill's buy page shows Pay straight away, with sign-in only after payment) and the "Timed exam drills"
 section on the home page (`#drills`). Never link them from inside lessons, notes, flashcards or mock exams, and keep the
 home FAQ's "Is it really free?" answer saying that the drills are optional and need a sign-in on their own site.
