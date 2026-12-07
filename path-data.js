@@ -170,7 +170,7 @@ window.PATH_DATA = {
  ],
  "prereqs": [
   "You design or run production systems built on Claude; the Architect – Foundations material is recommended first",
-  "About 12 hours in total, in lessons of 15 to 25 minutes",
+  "About 14 hours in total, in lessons of 15 to 25 minutes",
   "Nothing to install: every lesson is reading, a worked question and flashcards"
  ],
  "examMap": {
@@ -1024,6 +1024,644 @@ window.PATH_DATA = {
        "📝",
        "Answers explained",
        "read.html?doc=ccar-p/practice/mock-exam-answers.md"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+},
+"ccdv-p": {
+ "title": "CCDV-P",
+ "name": "Claude Certified Developer – Professional",
+ "who": "For senior and staff engineers who own Claude systems in production: orchestration, reliability, observability, evaluation, cost, security and coding-agent fleets.",
+ "exam": "ccdv-p/practice/mock-exam-player.html",
+ "flash": "flashcards.html?track=ccdv-p",
+ "outcomes": [
+  "Design multi-agent orchestration, durable state and context policies that hold up in long production runs",
+  "Make Claude services resilient: retries, rate limits, throughput, production MCP change management and grounded retrieval",
+  "Instrument, monitor and trace Claude systems so a failing run can be found and explained from its telemetry",
+  "Diagnose complex production failures and run incidents that end in fixes, tests and lasting learning",
+  "Engineer evaluations, calibrate LLM judges and measure quality online without fooling yourself",
+  "Cut cost and latency at fleet scale without giving up quality",
+  "Enforce runtime guardrails, defend agents against injection and abuse, and manage identity, secrets and audit",
+  "Run fleets of coding agents for delivery: parallel work, verification and review, unattended runs and organisation-wide settings"
+ ],
+ "prereqs": [
+  "You build and run Claude-powered systems in production; the CCDV-F material on this site is a good foundation",
+  "About 10 hours in total, in lessons of 15 to 30 minutes",
+  "Nothing to install: every lesson is reading, a worked question and flashcards"
+ ],
+ "examMap": {
+  "Domain 1": 0,
+  "Domain 2": 1,
+  "Domain 3": 2,
+  "Domain 4": 3,
+  "Domain 5": 4,
+  "Domain 6": 5,
+  "Domain 7": 6,
+  "Domain 8": 7
+ },
+ "sections": [
+  {
+   "title": "Before you start",
+   "lessons": [
+    {
+     "id": "dp-00",
+     "title": "Start here · The exam format, how production scenarios are decided and the recurring traps",
+     "mins": 20,
+     "t": 8,
+     "links": [
+      [
+       "📖",
+       "Exam technique notes",
+       "learn.html?track=ccdv-p#technique"
+      ],
+      [
+       "📄",
+       "Exam logistics and the domain weights",
+       "read.html?doc=ccdv-p/exam-logistics.md"
+      ],
+      [
+       "🎯",
+       "Eight exam tips",
+       "read.html?doc=ccdv-p/exam-tips.md"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The eight domains",
+   "lessons": [
+    {
+     "id": "dp-11",
+     "title": "1.1 · Multi-agent orchestration",
+     "mins": 25,
+     "t": 0,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccdv-p#d1-1"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccdv-p/domains/01-agent-architecture-and-orchestration.md"
+      ],
+      [
+       "❓",
+       "Worked question",
+       "read.html?doc=ccdv-p/practice/episode-questions.md#q1--domain-1-the-score-that-went-up"
+      ]
+     ]
+    },
+    {
+     "id": "dp-12",
+     "title": "1.2 · Durable execution and state management",
+     "mins": 15,
+     "t": 0,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccdv-p#d1-2"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccdv-p/domains/01-agent-architecture-and-orchestration.md"
+      ]
+     ]
+    },
+    {
+     "id": "dp-13",
+     "title": "1.3 · Architecture selection at scale",
+     "mins": 15,
+     "t": 0,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccdv-p#d1-3"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccdv-p/domains/01-agent-architecture-and-orchestration.md"
+      ]
+     ]
+    },
+    {
+     "id": "dp-14",
+     "title": "1.4 · Context and memory architecture",
+     "mins": 15,
+     "t": 0,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccdv-p#d1-4"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccdv-p/domains/01-agent-architecture-and-orchestration.md"
+      ],
+      [
+       "🃏",
+       "Flashcards",
+       "flashcards.html?track=ccdv-p&topic=0"
+      ]
+     ]
+    },
+    {
+     "id": "dp-21",
+     "title": "2.1 · Reliability engineering for Claude services",
+     "mins": 25,
+     "t": 1,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccdv-p#d2-1"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccdv-p/domains/02-integration-reliability-and-grounding.md"
+      ],
+      [
+       "❓",
+       "Worked question",
+       "read.html?doc=ccdv-p/practice/episode-questions.md#q2--domain-2-the-inspection-reports-that-waited-for-every-retry"
+      ]
+     ]
+    },
+    {
+     "id": "dp-22",
+     "title": "2.2 · Scale and throughput management",
+     "mins": 15,
+     "t": 1,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccdv-p#d2-2"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccdv-p/domains/02-integration-reliability-and-grounding.md"
+      ]
+     ]
+    },
+    {
+     "id": "dp-23",
+     "title": "2.3 · Production MCP and change management",
+     "mins": 15,
+     "t": 1,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccdv-p#d2-3"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccdv-p/domains/02-integration-reliability-and-grounding.md"
+      ]
+     ]
+    },
+    {
+     "id": "dp-24",
+     "title": "2.4 · Retrieval and knowledge grounding at scale",
+     "mins": 15,
+     "t": 1,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccdv-p#d2-4"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccdv-p/domains/02-integration-reliability-and-grounding.md"
+      ],
+      [
+       "🃏",
+       "Flashcards",
+       "flashcards.html?track=ccdv-p&topic=1"
+      ]
+     ]
+    },
+    {
+     "id": "dp-31",
+     "title": "3.1 · Telemetry and instrumentation",
+     "mins": 25,
+     "t": 2,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccdv-p#d3-1"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccdv-p/domains/03-observability-and-monitoring.md"
+      ],
+      [
+       "❓",
+       "Worked question",
+       "read.html?doc=ccdv-p/practice/episode-questions.md#q3--domain-3-the-chapters-that-never-arrived"
+      ]
+     ]
+    },
+    {
+     "id": "dp-32",
+     "title": "3.2 · Production monitoring and alerting",
+     "mins": 15,
+     "t": 2,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccdv-p#d3-2"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccdv-p/domains/03-observability-and-monitoring.md"
+      ]
+     ]
+    },
+    {
+     "id": "dp-33",
+     "title": "3.3 · Trace analysis at scale",
+     "mins": 15,
+     "t": 2,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccdv-p#d3-3"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccdv-p/domains/03-observability-and-monitoring.md"
+      ],
+      [
+       "🃏",
+       "Flashcards",
+       "flashcards.html?track=ccdv-p&topic=2"
+      ]
+     ]
+    },
+    {
+     "id": "dp-41",
+     "title": "4.1 · Complex failure diagnosis",
+     "mins": 25,
+     "t": 3,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccdv-p#d4-1"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccdv-p/domains/04-debugging-and-incident-response.md"
+      ],
+      [
+       "❓",
+       "Worked question",
+       "read.html?doc=ccdv-p/practice/episode-questions.md#q4--domain-4-the-rollback-that-looked-finished"
+      ]
+     ]
+    },
+    {
+     "id": "dp-42",
+     "title": "4.2 · Incident response and learning loops",
+     "mins": 15,
+     "t": 3,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccdv-p#d4-2"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccdv-p/domains/04-debugging-and-incident-response.md"
+      ],
+      [
+       "🃏",
+       "Flashcards",
+       "flashcards.html?track=ccdv-p&topic=3"
+      ]
+     ]
+    },
+    {
+     "id": "dp-51",
+     "title": "5.1 · Evaluation system design",
+     "mins": 25,
+     "t": 4,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccdv-p#d5-1"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccdv-p/domains/05-evaluation-engineering.md"
+      ],
+      [
+       "❓",
+       "Worked question",
+       "read.html?doc=ccdv-p/practice/episode-questions.md#q5--domain-5-the-answer-nobody-agreed-on"
+      ]
+     ]
+    },
+    {
+     "id": "dp-52",
+     "title": "5.2 · LLM-as-judge engineering",
+     "mins": 15,
+     "t": 4,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccdv-p#d5-2"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccdv-p/domains/05-evaluation-engineering.md"
+      ]
+     ]
+    },
+    {
+     "id": "dp-53",
+     "title": "5.3 · Online quality measurement",
+     "mins": 15,
+     "t": 4,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccdv-p#d5-3"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccdv-p/domains/05-evaluation-engineering.md"
+      ],
+      [
+       "🃏",
+       "Flashcards",
+       "flashcards.html?track=ccdv-p&topic=4"
+      ]
+     ]
+    },
+    {
+     "id": "dp-61",
+     "title": "6.1 · Cost architecture at scale",
+     "mins": 25,
+     "t": 5,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccdv-p#d6-1"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccdv-p/domains/06-cost-and-latency.md"
+      ],
+      [
+       "❓",
+       "Worked question",
+       "read.html?doc=ccdv-p/practice/episode-questions.md#q6--domain-6-three-thousand-bookshops-one-allowance-each"
+      ]
+     ]
+    },
+    {
+     "id": "dp-62",
+     "title": "6.2 · Latency engineering",
+     "mins": 15,
+     "t": 5,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccdv-p#d6-2"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccdv-p/domains/06-cost-and-latency.md"
+      ],
+      [
+       "🃏",
+       "Flashcards",
+       "flashcards.html?track=ccdv-p&topic=5"
+      ]
+     ]
+    },
+    {
+     "id": "dp-71",
+     "title": "7.1 · Runtime guardrail systems",
+     "mins": 25,
+     "t": 6,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccdv-p#d7-1"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccdv-p/domains/07-guardrails-and-security.md"
+      ],
+      [
+       "❓",
+       "Worked question",
+       "read.html?doc=ccdv-p/practice/episode-questions.md#q7--domain-7-the-key-that-still-won"
+      ]
+     ]
+    },
+    {
+     "id": "dp-72",
+     "title": "7.2 · Threat defence and adversarial testing",
+     "mins": 15,
+     "t": 6,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccdv-p#d7-2"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccdv-p/domains/07-guardrails-and-security.md"
+      ]
+     ]
+    },
+    {
+     "id": "dp-73",
+     "title": "7.3 · Identity, secrets and audit at scale",
+     "mins": 15,
+     "t": 6,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccdv-p#d7-3"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccdv-p/domains/07-guardrails-and-security.md"
+      ],
+      [
+       "🃏",
+       "Flashcards",
+       "flashcards.html?track=ccdv-p&topic=6"
+      ]
+     ]
+    },
+    {
+     "id": "dp-81",
+     "title": "8.1 · Parallel fan-out and fleet telemetry",
+     "mins": 25,
+     "t": 7,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccdv-p#d8-1"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccdv-p/domains/08-agent-fleet-operations.md"
+      ],
+      [
+       "❓",
+       "Worked question",
+       "read.html?doc=ccdv-p/practice/episode-questions.md#q8--domain-8-the-weekend-the-reconciler-slept"
+      ]
+     ]
+    },
+    {
+     "id": "dp-82",
+     "title": "8.2 · AI code review: shadow, calibrate, gate",
+     "mins": 15,
+     "t": 7,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccdv-p#d8-2"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccdv-p/domains/08-agent-fleet-operations.md"
+      ]
+     ]
+    },
+    {
+     "id": "dp-83",
+     "title": "8.3 · Unattended and event-driven runs",
+     "mins": 15,
+     "t": 7,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccdv-p#d8-3"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccdv-p/domains/08-agent-fleet-operations.md"
+      ]
+     ]
+    },
+    {
+     "id": "dp-84",
+     "title": "8.4 · Organisation-wide configuration",
+     "mins": 15,
+     "t": 7,
+     "links": [
+      [
+       "📖",
+       "Study notes",
+       "learn.html?track=ccdv-p#d8-4"
+      ],
+      [
+       "📘",
+       "Study guide",
+       "read.html?doc=ccdv-p/domains/08-agent-fleet-operations.md"
+      ],
+      [
+       "🃏",
+       "Flashcards",
+       "flashcards.html?track=ccdv-p&topic=7"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Exam rehearsal",
+   "lessons": [
+    {
+     "id": "dp-cards",
+     "title": "All 52 flashcards, then the traps sheet",
+     "mins": 30,
+     "t": 8,
+     "links": [
+      [
+       "🃏",
+       "Flashcards",
+       "flashcards.html?track=ccdv-p"
+      ],
+      [
+       "⚠",
+       "Traps and tricks sheet",
+       "flashcards.html?track=ccdv-p&mode=traps"
+      ]
+     ]
+    },
+    {
+     "id": "dp-exam",
+     "title": "Timed mock exam: 70 questions in 120 minutes, the real length",
+     "mins": 120,
+     "exam": true,
+     "links": [
+      [
+       "▶",
+       "Sit the mock exam",
+       "ccdv-p/practice/mock-exam-player.html"
+      ],
+      [
+       "📝",
+       "Answers explained",
+       "read.html?doc=ccdv-p/practice/mock-exam-answers.md"
       ]
      ]
     }

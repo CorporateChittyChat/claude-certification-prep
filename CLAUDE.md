@@ -3,9 +3,10 @@
 Free, unofficial study material for Anthropic's Claude certifications, published as a static GitHub Pages site
 (https://certprep.cardzo.co.in/; the CNAME file and a DNS-only Cloudflare CNAME to corporatechittychat.github.io keep that
 address; the old github.io links forward to it). The domain is vendor-neutral on purpose: other AI certifications may be
-added later as more tracks on the same site. Four tracks are live (CCAO-F, CCDV-F, CCAR-F, CCAR-P); any new track must
-follow the same build. CCAR-P launched on 7 December 2026 with notes, flashcards and the mock exam and no videos yet;
-when its videos go live, add them the same way as CCAR-F's below and add a `playlist` to its `path-data.js` entry. CCAR-F's notes cover all 30 task statements while its videos are still being released: when a
+added later as more tracks on the same site. Five tracks are live (CCAO-F, CCDV-F, CCDV-P, CCAR-F, CCAR-P); any new track must
+follow the same build. CCAR-P and CCDV-P launched on 7 December 2026 with notes, flashcards and the mock exam and no videos yet (CCDV-P lesson
+ids are `dp-..`, CCAR-P's `ap-..`); when their videos go live, add them the same way as CCAR-F's below and add a `playlist`
+to the track's `path-data.js` entry. CCAR-F's notes cover all 30 task statements while its videos are still being released: when a
 video goes live, add it to the lesson in `path-data.js`, to the domain's `links` in `learn-data-ccar-f.js` and to the
 table in `ccar-f/README.md`, then re-count against the playlist. These rules exist so a new track ships with everything the live tracks
 have, in the same shape, and so nothing here ever drifts into claiming to be official.
@@ -59,7 +60,7 @@ pulse/                  Cloudflare Worker certprep-pulse: stores the counts in D
 <track>/assets/         recap deck PDF/PPTX and other printables
 ```
 
-Track ids are lower-case with the hyphen: `ccao-f`, `ccdv-f`, `ccar-f`, `ccar-p`. They are used as folder names,
+Track ids are lower-case with the hyphen: `ccao-f`, `ccdv-f`, `ccdv-p`, `ccar-f`, `ccar-p`. They are used as folder names,
 URL parameters (`?track=`), localStorage key suffixes and keys in the two data files.
 
 ## When Anthropic changes an exam guide
@@ -122,7 +123,8 @@ Do these in order; the home page counts and the readiness maths depend on the da
 - **Exam technique is a topic** in every track: strike the panicker and the do-nothing, compare the last two, pick the
   boring one; AI drafts, a person decides; policy and data sensitivity outrank everything (CCAO-F); if it must always
   hold, enforce it in code (CCDV-F); fix the cause not the symptom, and match the mechanism to the scope (CCAR-F);
-  name the binding constraint first, and decide who acts by reversibility, stakes and accountability (CCAR-P).
+  name the binding constraint first, and decide who acts by reversibility, stakes and accountability (CCAR-P); read the
+  evidence and name the failure class before the options, and branch on the signal (CCDV-P).
 - **Copy voice:** short sentences, British spelling, no hype, the trap named as a trap. Say "practice badge",
   "completion certificate", "readiness", never "certified", "pass guarantee" or "official".
 

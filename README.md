@@ -14,6 +14,7 @@ Built alongside the **[CCAO-F Exam Prep video series](https://www.youtube.com/pl
 |---|---|---|
 | **Claude Certified Associate – Foundations (CCAO-F)** | Complete | [`ccao-f/`](ccao-f/) — study notes for the six domains and 21 skills of the guide that applies from 7 December 2026, 7 study guides, 38 practice questions, recap deck, video series |
 | **Claude Certified Developer – Foundations (CCDV-F)** | Complete | [`ccdv-f/`](ccdv-f/) — episode index, video series, 30-question mock exam; runnable code per episode in [chittychat-studio/ccdvf-course](https://github.com/chittychat-studio/ccdvf-course) |
+| Claude Certified Developer – Professional (CCDV-P) | Study notes, flashcards and mock exam live; videos being recorded | [`ccdv-p/`](ccdv-p/): eight domains, 25 lessons, on the exam guide v1.0 (November 2026) |
 | **Claude Certified Architect – Foundations (CCAR-F)** | Notes complete; videos in progress | [`ccar-f/`](ccar-f/) — 5 domain study guides, notes for all 30 task statements, 10 worked questions, 30-question mock exam, 6 videos so far, and a runnable build for lessons 1.1 and 1.3 (free mock mode, offline tests) |
 | Claude Certified Architect – Professional (CCAR-P) | Study notes, flashcards and mock exam live; videos being recorded | [`ccar-p/`](ccar-p/): seven domains, 39 skills, on the guide that applies from 7 December 2026 |
 
@@ -59,7 +60,7 @@ Not affiliated with Anthropic; the home page FAQ says so plainly.
 
 ## Flashcards and traps
 
-**[Flashcards & traps](https://certprep.cardzo.co.in/flashcards.html)** — illustrated flip-card revision for every live track (CCAO-F, CCDV-F, CCAR-F and CCAR-P), each answer with a mini diagram, a worked example and a memory hook, plus a "traps only" filter, saved progress, and a printable sheet that puts every exam trap next to the rule that beats it. ([source](flashcards.html))
+**[Flashcards & traps](https://certprep.cardzo.co.in/flashcards.html)** — illustrated flip-card revision for every live track (CCAO-F, CCDV-F, CCDV-P, CCAR-F and CCAR-P), each answer with a mini diagram, a worked example and a memory hook, plus a "traps only" filter, saved progress, and a printable sheet that puts every exam trap next to the rule that beats it. ([source](flashcards.html))
 
 ## Contributing
 

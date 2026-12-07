@@ -7,6 +7,7 @@ const SOON = [["GITHUB", "GitHub Foundations"], ["PYTHON", "Python – Foundatio
 const TRACKS = {
     "ccao-f": { code: "CCAO-F", name: "Associate", exam: "ccao-f/practice/mock-exam-player.html" },
     "ccdv-f": { code: "CCDV-F", name: "Developer", exam: "ccdv-f/practice/mock-exam-player.html" },
+    "ccdv-p": { code: "CCDV-P", name: "Developer Pro", full: "Claude Certified Developer – Professional", exam: "ccdv-p/practice/mock-exam-player.html" },
     "ccar-f": { code: "CCAR-F", name: "Architect", exam: "ccar-f/practice/mock-exam-player.html" },
     "ccar-p": { code: "CCAR-P", name: "Architect Pro", full: "Claude Certified Architect – Professional", exam: "ccar-p/practice/mock-exam-player.html" }
   };

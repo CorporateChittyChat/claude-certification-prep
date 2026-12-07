@@ -5,7 +5,7 @@
 (function(){
   const el = (tag, cls, text) => { const e = document.createElement(tag); if(cls) e.className = cls; if(text !== undefined) e.textContent = text; return e; };
   const slug = t => t.toLowerCase().replace(/[^\w\- ]/g, "").replace(/ /g, "-");
-  const DOC_RE = /^(ccao-f|ccdv-f|ccar-f|ccar-p)\/[\w\-\/]+\.md$/;
+  const DOC_RE = /^(ccao-f|ccdv-f|ccar-f|ccar-p|ccdv-p)\/[\w\-\/]+\.md$/;
   const REPO = "https://github.com/CorporateChittyChat/claude-certification-prep/";
 
   /* Turn a link target inside a doc at `base` into a site URL: repo .md files open in the reader, the rest stay as they are. */
