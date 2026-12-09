@@ -154,6 +154,12 @@ Do these in order; the home page counts and the readiness maths depend on the da
 - Secrets: `RESEND_API_KEY` (the same key as the diyadvent-pay Cloud Run service, copied on 7 December 2026; if
   it is rotated, update both, here with `pulse/set-resend-key.ps1`) and `REPORT_KEY` (kept in the gitignored
   `pulse/.report-key`), which unlocks `GET /preview?day=YYYY-MM-DD` and `POST /send?day=` as `Authorization: Bearer`.
+- Paid drills: the `certprep-drills` Worker reports `drill_view` (buy page shown to a non-owner), `drill_buy` (a
+  purchase linked to an account, once), `drill_start` and `drill_done` (with its percentage, summed as `drill_score`)
+  by calling the `DrillCounts` RPC entrypoint through its `PULSE` service binding. It has no URL and needs no secret,
+  and only the event and the drill slug are passed. The report shows them as tiles, a "Timed exam drills" table and a
+  14-day total, and puts "N drills bought" in the subject. Deploy `certprep-pulse` before `certprep-drills` when the
+  entrypoint changes.
 - A new track needs its id in `TRACKS` in both `pulse.js` and `pulse/src/counts.mjs`, and a name in
   `pulse/src/report.mjs`. A new page needs its name in `PAGES` there. Tests: `cd pulse && npm test`; deploy with
   `npm run deploy`.

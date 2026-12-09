@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test test/pulse.test.mjs",
+    "test": "node --import ./test/cf-stub.mjs --test test/pulse.test.mjs",
     "deploy": "npx wrangler@4.171.1 deploy"
   }
 }

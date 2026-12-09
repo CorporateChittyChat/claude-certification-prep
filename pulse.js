@@ -5,7 +5,7 @@
    nothing. The receiver is pulse/ in this repo. */
 (function(){
   var URL_ = "https://certprep-pulse.sandhya-gunturi88.workers.dev/e";
-  var TRACKS = ["ccao-f", "ccdv-f", "ccar-f", "ccar-p"];
+  var TRACKS = ["ccao-f", "ccdv-f", "ccdv-p", "ccar-f", "ccar-p"];
   var off = location.hostname !== "certprep.cardzo.co.in" || navigator.globalPrivacyControl === true ||
     navigator.doNotTrack === "1" || navigator.webdriver === true;
 

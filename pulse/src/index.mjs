@@ -4,38 +4,27 @@
    GET  /preview   the report as HTML, for ?day=YYYY-MM-DD or yesterday. Needs "Authorization: Bearer <REPORT_KEY>".
    POST /send      sends that report now (a test or a resend; the morning email still goes). Same key.
    cron            02:30 UTC (08:00 India): sends yesterday's report once, then drops totals older than 400 days.
+   DrillCounts     RPC entrypoint for the certprep-drills Worker, reachable only through its service binding (no
+                   URL): count(ev, track, score) adds one drill page view, purchase, attempt start or finished
+                   attempt to the same daily totals. No account, email or purchase number is passed or kept.
 
    Settings: REPORT_TO and REPORT_FROM in wrangler.toml; RESEND_API_KEY and REPORT_KEY are secrets. Nothing about the
    request (address, user agent, headers) is read or kept apart from the Origin check. */
 
-import { parseCount, countStatements, utcDay } from "./counts.mjs";
-import { buildReport, renderReport } from "./report.mjs";
+import { WorkerEntrypoint } from "cloudflare:workers";
+import { parseCount, parseDrill, countStatements, utcDay } from "./counts.mjs";
+import { makeReport, sendReport } from "./send.mjs";
 
 const SITE = "https://certprep.cardzo.co.in";
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 
-async function loadRows(env, day) {
-  const from = utcDay(new Date(day + "T00:00:00Z"), -13);
-  const { results } = await env.DB.prepare("SELECT day, ev, track, page, n FROM counts WHERE day BETWEEN ?1 AND ?2")
-    .bind(from, day).all();
-  return results;
-}
-
-export async function makeReport(env, day) {
-  return renderReport(buildReport(await loadRows(env, day), day));
-}
-
-export async function sendReport(env, day, fetchImpl = fetch) {
-  if (!env.RESEND_API_KEY || !env.REPORT_TO || !env.REPORT_FROM) return "off";
-  const { subject, html, text } = await makeReport(env, day);
-  const res = await fetchImpl("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: env.REPORT_FROM, to: [env.REPORT_TO], subject, html, text }),
-    signal: AbortSignal.timeout(10000),
-  });
-  if (!res.ok) throw new Error(`Resend said ${res.status}: ${(await res.text()).slice(0, 200)}`);
-  return "sent";
+export class DrillCounts extends WorkerEntrypoint {
+  async count(ev, track, score) {
+    const c = parseDrill(ev, track, score);
+    if (!c) return false;
+    await this.env.DB.batch(countStatements(this.env.DB, c, utcDay(new Date())));
+    return true;
+  }
 }
 
 async function keyOk(request, env) {

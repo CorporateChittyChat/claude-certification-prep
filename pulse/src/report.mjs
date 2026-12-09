@@ -1,14 +1,15 @@
-/* The owner's daily email: yesterday's totals (UTC day) as tiles, a table per certification, a 14-day visitor
-   trend and the pages viewed. Email clients run no scripts and drop most CSS, so everything is tables with inline
+/* The owner's daily email: yesterday's totals (UTC day) as tiles, a table per certification, the paid exam drills
+   (buy page, purchases, attempts), a 14-day visitor trend and the pages viewed. Email clients run no scripts and drop most CSS, so everything is tables with inline
    styles, and the logo is the site's own PNG icon. */
 
-import { utcDay } from "./counts.mjs";
+import { utcDay, DRILL_TRACKS } from "./counts.mjs";
 
 const SITE = "https://certprep.cardzo.co.in";
 const INK = "#2A3446", MUTED = "#5D6078", ORANGE = "#EE9D44", CREAM = "#FFF1DC", PAPER = "#FFFFFB", LINE = "#EADFCF";
 const FONT = "Arial,Helvetica,sans-serif";
+const DRILL_PRICE = 9.99;
 const TRACK_NAMES = {
-  "ccao-f": "CCAO-F Associate", "ccdv-f": "CCDV-F Developer", "ccar-f": "CCAR-F Architect",
+  "ccao-f": "CCAO-F Associate", "ccdv-f": "CCDV-F Developer", "ccdv-p": "CCDV-P Developer Pro", "ccar-f": "CCAR-F Architect",
   "ccar-p": "CCAR-P Architect Pro", "": "None picked",
 };
 const PAGE_NAMES = {
@@ -21,16 +22,20 @@ export function esc(v) {
 }
 
 const num = (n) => Number(n || 0).toLocaleString("en-GB");
+const usd = (n) => "US$" + (Math.round(n * 100) / 100).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const plural = (n, one, many) => `${num(n)} ${n === 1 ? one : many}`;
 const dayName = (day, opts) => new Date(day + "T00:00:00Z").toLocaleDateString("en-GB", { timeZone: "UTC", ...opts });
 
 /** Sums the rows of one day, optionally for one track. */
 function totals(rows, day, track) {
-  const t = { visit: 0, view: 0, learn: 0, tick: 0, flash: 0, video: 0, mock_start: 0, mock_done: 0, score: 0 };
+  const t = { visit: 0, view: 0, learn: 0, tick: 0, flash: 0, video: 0, mock_start: 0, mock_done: 0, score: 0,
+    drill_view: 0, drill_buy: 0, drill_start: 0, drill_done: 0, drill_score: 0 };
   for (const r of rows) {
     if (r.day !== day || (track !== undefined && r.track !== track)) continue;
     if (r.ev in t) t[r.ev] += r.n;
   }
   t.avg = t.mock_done ? Math.round(t.score / t.mock_done) : null;
+  t.drillAvg = t.drill_done ? Math.round(t.drill_score / t.drill_done) : null;
   return t;
 }
 
@@ -38,7 +43,7 @@ function totals(rows, day, track) {
 export function buildReport(rows, day) {
   const prev = utcDay(new Date(day + "T00:00:00Z"), -1);
   const today = totals(rows, day), before = totals(rows, prev);
-  const tracks = [...new Set(rows.filter((r) => r.day === day && r.ev !== "visit" && r.ev !== "view").map((r) => r.track))]
+  const tracks = [...new Set(rows.filter((r) => r.day === day && r.ev !== "visit" && r.ev !== "view" && !r.ev.startsWith("drill_")).map((r) => r.track))]
     .sort((a, b) => (a === "") - (b === "") || a.localeCompare(b))
     .map((t) => ({ track: t, ...totals(rows, day, t) }));
   const pages = {};
@@ -47,10 +52,13 @@ export function buildReport(rows, day) {
   for (let i = 13; i >= 0; i--) {
     const d = utcDay(new Date(day + "T00:00:00Z"), -i);
     const t = totals(rows, d);
-    trend.push({ day: d, visitors: t.visit, mocks: t.mock_done });
+    trend.push({ day: d, visitors: t.visit, mocks: t.mock_done, bought: t.drill_buy });
   }
+  const drills = DRILL_TRACKS.map((t) => ({ track: t, ...totals(rows, day, t) }))
+    .filter((x) => x.drill_view || x.drill_buy || x.drill_start || x.drill_done);
+  const bought14 = trend.reduce((a, x) => a + x.bought, 0);
   return {
-    day, prev, today, before, tracks, trend,
+    day, prev, today, before, tracks, trend, drills, bought14,
     pages: Object.entries(pages).map(([page, n]) => ({ page, n })).sort((a, b) => b.n - a.n),
   };
 }
@@ -90,7 +98,8 @@ export function renderReport(r) {
   const longDay = dayName(r.day, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
   const shortDay = dayName(r.day, { weekday: "short", day: "numeric", month: "short" });
   const subject = `Cert Prep, ${shortDay}: ${num(t.visit)} visitor${t.visit === 1 ? "" : "s"}, ` +
-    `${num(t.mock_done)} mock exam${t.mock_done === 1 ? "" : "s"} finished`;
+    `${num(t.mock_done)} mock exam${t.mock_done === 1 ? "" : "s"} finished` +
+    (t.drill_buy ? `, ${plural(t.drill_buy, "drill", "drills")} bought` : "");
 
   const tiles = [
     ["Visitors", num(t.visit), change(t.visit, b.visit, prevLabel)],
@@ -102,6 +111,9 @@ export function renderReport(r) {
     ["Videos opened", num(t.video), change(t.video, b.video, prevLabel)],
     ["Flashcard users", num(t.flash), change(t.flash, b.flash, prevLabel)],
     ["Lessons ticked", num(t.tick), change(t.tick, b.tick, prevLabel)],
+    ["Drills bought", num(t.drill_buy), t.drill_buy ? usd(t.drill_buy * DRILL_PRICE) + " at list price" : change(t.drill_buy, b.drill_buy, prevLabel)],
+    ["Drill attempts started", num(t.drill_start), change(t.drill_start, b.drill_start, prevLabel)],
+    ["Drill attempts finished", num(t.drill_done), t.drillAvg === null ? change(t.drill_done, b.drill_done, prevLabel) : "average " + t.drillAvg + "%"],
   ];
   let tileRows = "";
   for (let i = 0; i < tiles.length; i += 3) tileRows += `<tr>${tiles.slice(i, i + 3).map((x) => tile(...x)).join("")}</tr>`;
@@ -114,6 +126,16 @@ export function renderReport(r) {
       r.tracks.map((x) => `<tr>${td(TRACK_NAMES[x.track] || x.track, true)}${td(num(x.learn))}${td(num(x.tick))}${td(num(x.video))}${td(num(x.mock_done))}${td(x.avg === null ? "none" : x.avg + "%")}</tr>`).join("") +
       `</table>`
     : `<p style="font-family:${FONT};font-size:14px;color:${MUTED};margin:0">No study activity on this day.</p>`;
+
+  const drillNote = `Last 14 days: ${plural(r.bought14, "drill", "drills")} bought` +
+    (r.bought14 ? `, about ${usd(r.bought14 * DRILL_PRICE)} at list price before Stripe fees.` : ".");
+  const drillTable = (r.drills.length
+    ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${PAPER};border:1px solid ${LINE};border-radius:10px">` +
+      `<tr>${th("Drill", true)}${th("Buy page")}${th("Bought")}${th("Started")}${th("Finished")}${th("Avg")}</tr>` +
+      r.drills.map((x) => `<tr>${td(TRACK_NAMES[x.track] || x.track, true)}${td(num(x.drill_view))}${td(num(x.drill_buy))}${td(num(x.drill_start))}${td(num(x.drill_done))}${td(x.drillAvg === null ? "none" : x.drillAvg + "%")}</tr>`).join("") +
+      `</table>`
+    : `<p style="font-family:${FONT};font-size:14px;color:${MUTED};margin:0">No drill pages opened, bought or taken on this day.</p>`) +
+    `<p style="font-family:${FONT};font-size:13px;color:${MUTED};margin:8px 0 0">${esc(drillNote)}</p>`;
 
   const maxV = Math.max(...r.trend.map((x) => x.visitors));
   const trendTable = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${PAPER};border:1px solid ${LINE};border-radius:10px;padding:6px 0">` +
@@ -146,12 +168,14 @@ export function renderReport(r) {
     `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${tileRows}</table>` +
     `<div style="padding:0 6px">` +
     heading("By certification") + trackTable +
+    heading("Timed exam drills (paid)") + drillTable +
     heading("Visitors, last 14 days") + trendTable +
     heading("Pages viewed") + pageTable +
     `</div></td></tr>` +
     `<tr><td style="padding:18px 20px 20px;font-family:${FONT};font-size:12px;line-height:18px;color:${MUTED}">` +
     `How this is counted: a visitor is one browser on one day; a learner opened the study notes or a study guide; ` +
-    `videos opened counts each play or YouTube link pressed. The site keeps no cookies and sends no identifier, only ` +
+    `videos opened counts each play or YouTube link pressed; drill figures come from drills.cardzo.co.in (a purchase is ` +
+    `counted once, when it is linked to an account). The site keeps no cookies and sends no identifier, only ` +
     `anonymous totals, and browsers that ask not to be tracked are not counted. ` +
     `<a href="${SITE}/" style="color:${INK}">certprep.cardzo.co.in</a></td></tr>` +
     `</table></div></body></html>`;
@@ -161,6 +185,9 @@ export function renderReport(r) {
     ...tiles.map(([l, v, n]) => `${l}: ${v}${n ? ` (${n})` : ""}`), "",
     "By certification:",
     ...(r.tracks.length ? r.tracks.map((x) => `  ${TRACK_NAMES[x.track] || x.track}: ${x.learn} learners, ${x.tick} lessons ticked, ${x.video} videos, ${x.mock_done} mocks finished${x.avg === null ? "" : `, avg ${x.avg}%`}`) : ["  No study activity."]),
+    "", "Timed exam drills (paid):",
+    ...(r.drills.length ? r.drills.map((x) => `  ${TRACK_NAMES[x.track] || x.track}: ${x.drill_view} buy page views, ${x.drill_buy} bought, ${x.drill_start} started, ${x.drill_done} finished${x.drillAvg === null ? "" : `, avg ${x.drillAvg}%`}`) : ["  None on this day."]),
+    "  " + drillNote,
     "", "Visitors, last 14 days:",
     ...r.trend.map((x) => `  ${dayName(x.day, { weekday: "short", day: "numeric", month: "short" })}: ${x.visitors} visitors, ${x.mocks} mocks`),
     "", "Pages viewed:",

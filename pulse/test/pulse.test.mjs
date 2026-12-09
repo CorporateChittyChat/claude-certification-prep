@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseCount, utcDay } from "../src/counts.mjs";
+import { parseCount, parseDrill, countStatements, utcDay } from "../src/counts.mjs";
 import { buildReport, renderReport } from "../src/report.mjs";
-import { sendReport } from "../src/index.mjs";
+import { sendReport } from "../src/send.mjs";
 
 const O = "https://certprep.cardzo.co.in";
 
@@ -21,6 +21,40 @@ test("parseCount accepts known counts from the site only", () => {
   assert.equal(parseCount('{"e":"mock_done"}', O), null);
   assert.equal(parseCount("not json", O), null);
   assert.equal(parseCount("x".repeat(201), O), null);
+});
+
+test("ccdv-p counts from the site are kept", () => {
+  assert.deepEqual(parseCount('{"e":"learn","t":"ccdv-p","p":"learn"}', O), { ev: "learn", track: "ccdv-p", page: "learn", n: 1 });
+});
+
+test("parseDrill accepts the four drill counts for the four drills only", () => {
+  assert.deepEqual(parseDrill("drill_buy", "ccar-f"), { ev: "drill_buy", track: "ccar-f", page: "", n: 1 });
+  assert.deepEqual(parseDrill("drill_view", "ccdv-p"), { ev: "drill_view", track: "ccdv-p", page: "", n: 1 });
+  assert.deepEqual(parseDrill("drill_done", "ccdv-f", 64), { ev: "drill_done", track: "ccdv-f", page: "", n: 1, score: 64 });
+  assert.equal(parseDrill("drill_done", "ccdv-f"), null);
+  assert.equal(parseDrill("drill_done", "ccdv-f", 101), null);
+  assert.equal(parseDrill("drill_buy", "ccao-f"), null);
+  assert.equal(parseDrill("visit", "ccar-f"), null);
+  assert.equal(parseDrill("drill_buy", "alice@example.com"), null);
+});
+
+test("a finished drill adds its score under drill_score, not the mock average", () => {
+  const binds = [];
+  const db = { prepare: () => ({ bind: (...a) => { binds.push(a); return a; } }) };
+  countStatements(db, parseDrill("drill_done", "ccar-f", 70), "2026-12-09");
+  assert.deepEqual(binds.map((b) => b[1]), ["drill_done", "drill_score"]);
+  assert.equal(binds[1][4], 70);
+});
+
+test("the DrillCounts entrypoint stores valid counts and refuses junk", async () => {
+  const { DrillCounts } = await import("../src/index.mjs");
+  const batches = [];
+  const env = { DB: { prepare: () => ({ bind: (...a) => a }), batch: async (st) => { batches.push(st); } } };
+  const rpc = new DrillCounts({}, env);
+  assert.equal(await rpc.count("drill_buy", "ccdv-f"), true);
+  assert.equal(await rpc.count("drill_buy", "nope"), false);
+  assert.equal(batches.length, 1);
+  assert.equal(batches[0][0][1], "drill_buy");
 });
 
 test("utcDay steps across month ends", () => {
@@ -43,6 +77,33 @@ const rows = [
   { day: "2026-12-05", ev: "score", track: "ccdv-f", page: "mock", n: 140 },
   { day: "2026-11-23", ev: "visit", track: "", page: "", n: 30 },
 ];
+const drillRows = [
+  ...rows,
+  { day: "2026-12-06", ev: "drill_view", track: "ccar-f", page: "", n: 9 },
+  { day: "2026-12-06", ev: "drill_buy", track: "ccar-f", page: "", n: 2 },
+  { day: "2026-12-06", ev: "drill_start", track: "ccar-f", page: "", n: 3 },
+  { day: "2026-12-06", ev: "drill_done", track: "ccar-f", page: "", n: 2 },
+  { day: "2026-12-06", ev: "drill_score", track: "ccar-f", page: "", n: 150 },
+  { day: "2026-12-06", ev: "drill_view", track: "ccdv-p", page: "", n: 1 },
+  { day: "2026-12-01", ev: "drill_buy", track: "ccdv-f", page: "", n: 1 },
+];
+
+test("drills: bought and taken show in the tiles, their own table, the subject and the 14-day total", () => {
+  const r = buildReport(drillRows, "2026-12-06");
+  assert.equal(r.today.drill_buy, 2);
+  assert.equal(r.today.drillAvg, 75);
+  assert.deepEqual(r.drills.map((x) => x.track), ["ccdv-p", "ccar-f"]);
+  assert.deepEqual(r.tracks.map((t) => t.track), ["ccar-f", "ccdv-f"]); // drill counts stay out of the study table
+  assert.equal(r.bought14, 3);
+  assert.equal(r.today.avg, 73); // the mock average is unchanged
+  const { subject, html, text } = renderReport(r);
+  assert.equal(subject, "Cert Prep, Sun 6 Dec: 120 visitors, 4 mock exams finished, 2 drills bought");
+  assert.match(html, /Timed exam drills \(paid\)/);
+  assert.match(html, /Drills bought[\s\S]*US\$19\.98 at list price/);
+  assert.match(html, /CCDV-P Developer Pro/);
+  assert.match(html, /Last 14 days: 3 drills bought, about US\$29\.97/);
+  assert.match(text, /CCAR-F Architect: 9 buy page views, 2 bought, 3 started, 2 finished, avg 75%/);
+});
 
 test("buildReport totals the day, its tracks, pages and 14-day trend", () => {
   const r = buildReport(rows, "2026-12-06");
@@ -75,6 +136,7 @@ test("renderReport copes with an empty day", () => {
   assert.equal(subject, "Cert Prep, Sun 6 Dec: 0 visitors, 0 mock exams finished");
   assert.match(html, /No study activity on this day/);
   assert.match(html, /Average mock score[\s\S]*none/);
+  assert.match(html, /No drill pages opened, bought or taken on this day/);
 });
 
 function fakeDb(data) {

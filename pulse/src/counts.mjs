@@ -2,7 +2,11 @@
    holds nothing but small totals: no IP address, no user agent, no identifier of any kind is read or stored. */
 
 export const EVENTS = ["view", "visit", "learn", "tick", "flash", "video", "mock_start", "mock_done"];
-export const TRACKS = ["", "ccao-f", "ccdv-f", "ccar-f", "ccar-p"];
+export const TRACKS = ["", "ccao-f", "ccdv-f", "ccdv-p", "ccar-f", "ccar-p"];
+/* Counted by the certprep-drills Worker: its buy page shown, a purchase linked to an account (once per purchase),
+   an attempt started, an attempt finished (with its percentage score). */
+export const DRILL_EVENTS = ["drill_view", "drill_buy", "drill_start", "drill_done"];
+export const DRILL_TRACKS = ["ccdv-f", "ccdv-p", "ccar-f", "ccar-p"];
 export const PAGES = ["", "home", "journey", "learn", "videos", "flashcards", "read", "mock", "404", "other"];
 
 const ORIGIN = /^https:\/\/certprep\.cardzo\.co\.in$/;
@@ -25,17 +29,30 @@ export function parseCount(body, origin) {
   return out;
 }
 
+/** Returns {ev, track, page, n} (and score for a finished attempt) for a valid drill count, or null. */
+export function parseDrill(ev, track, score) {
+  if (!DRILL_EVENTS.includes(ev) || !DRILL_TRACKS.includes(track)) return null;
+  const out = { ev, track, page: "", n: 1 };
+  if (ev === "drill_done") {
+    const v = Number(score);
+    if (!Number.isInteger(v) || v < 0 || v > 100) return null;
+    out.score = v;
+  }
+  return out;
+}
+
 /** The UTC day, as YYYY-MM-DD, `offset` days from `date`. */
 export function utcDay(date, offset = 0) {
   const d = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate() + offset));
   return d.toISOString().slice(0, 10);
 }
 
-/** Statements that add one count (and a finished mock's score) to today's totals. */
+/** Statements that add one count (and a finished mock's or drill's score) to today's totals. */
 export function countStatements(db, c, day) {
   const sql = "INSERT INTO counts (day, ev, track, page, n) VALUES (?1, ?2, ?3, ?4, ?5) " +
     "ON CONFLICT (day, ev, track, page) DO UPDATE SET n = n + excluded.n";
   const out = [db.prepare(sql).bind(day, c.ev, c.track, c.page, 1)];
-  if (c.score !== undefined) out.push(db.prepare(sql).bind(day, "score", c.track, c.page, c.score));
+  const scoreEv = c.ev === "drill_done" ? "drill_score" : "score";
+  if (c.score !== undefined) out.push(db.prepare(sql).bind(day, scoreEv, c.track, c.page, c.score));
   return out;
 }
