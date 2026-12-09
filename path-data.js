@@ -1,7 +1,7 @@
 /* Learning-path data for path.html. Lesson fields: id, title, mins (estimated), links ([icon, label, url]),
    t = flashcard topic index in flashcards-data.js (for the weak-area readout), opt = optional (not needed for
    the certificate). examMap turns the mock exam's domain keys into flashcard topic indexes. Video lengths were
-   read from the playlists on 2026-10-23 (CCAR-F on 2026-12-04); reading and build times are estimates. */
+   read from the playlists on 2026-10-23 (CCAR-F on 2026-12-09); reading and build times are estimates. */
 window.PATH_DATA = {
 "ccao-f": {
   "title": "CCAO-F", "name": "Claude Certified Associate – Foundations",
@@ -118,7 +118,7 @@ window.PATH_DATA = {
     "Keep long-running work reliable: preserve key facts, escalate on the right triggers and report errors with context",
     "Trace every claim to its source and send low-confidence results to a person"
   ],
-  "prereqs": ["You have built with the Claude API, the Agent SDK, Claude Code or MCP; about six months helps", "About 8 hours in total, in lessons of 15 to 55 minutes", "Nothing to install for the notes; the two optional builds run free in mock mode"],
+  "prereqs": ["You have built with the Claude API, the Agent SDK, Claude Code or MCP; about six months helps", "About 9 hours in total, in lessons of 15 to 55 minutes", "Nothing to install for the notes; the two optional builds run free in mock mode"],
   "examMap": {"Domain 1": 0, "Domain 2": 1, "Domain 3": 2, "Domain 4": 3, "Domain 5": 4},
   "sections": [
     {"title": "Before you start", "lessons": [
@@ -136,8 +136,12 @@ window.PATH_DATA = {
        "links": [["▶", "Watch Lessons 1.4 and 1.5 (8 min)", "https://youtu.be/hzUY5_b5FcU"], ["📖", "Study notes", "learn.html?track=ccar-f#d1"], ["📘", "Study guide", "read.html?doc=ccar-f/domains/01-agentic-architecture.md"]]},
       {"id": "ar-16", "title": "1.6 and 1.7 · Task decomposition, session state and resumption", "mins": 31, "t": 0,
        "links": [["▶", "Watch Lessons 1.6 and 1.7 (11 min)", "https://youtu.be/EGyku36yqec"], ["📖", "Study notes", "learn.html?track=ccar-f#d1"], ["📘", "Study guide", "read.html?doc=ccar-f/domains/01-agentic-architecture.md"]]},
-      {"id": "ar-d2", "title": "Domain 2 · Tool design and MCP integration (notes; videos to come)", "mins": 45, "t": 1,
-       "links": [["📖", "Study notes", "learn.html?track=ccar-f#d2"], ["📘", "Study guide", "read.html?doc=ccar-f/domains/02-tool-design-and-mcp.md"], ["❓", "Worked questions Q3 and Q4", "read.html?doc=ccar-f/practice/episode-questions.md"], ["🃏", "Flashcards", "flashcards.html?track=ccar-f&topic=1"]]},
+      {"id": "ar-d2", "title": "Domain 2 overview · Tool contracts, errors, scoping and MCP (2.1 to 2.5)", "mins": 31, "t": 1,
+       "links": [["▶", "Watch Domain 2 overview (11 min)", "https://youtu.be/LYwXRTEsmJI"], ["📖", "Study notes", "learn.html?track=ccar-f#d2"], ["📘", "Study guide", "read.html?doc=ccar-f/domains/02-tool-design-and-mcp.md"], ["❓", "Worked questions Q3 and Q4", "read.html?doc=ccar-f/practice/episode-questions.md"], ["🃏", "Flashcards", "flashcards.html?track=ccar-f&topic=1"]]},
+      {"id": "ar-21", "title": "2.1 and 2.3 · Tool interfaces, tool distribution and tool_choice", "mins": 25, "t": 1,
+       "links": [["▶", "Watch Lessons 2.1 and 2.3 (10 min)", "https://youtu.be/ISqMs35FzcM"], ["📖", "Study notes", "learn.html?track=ccar-f#d2"], ["📘", "Study guide", "read.html?doc=ccar-f/domains/02-tool-design-and-mcp.md"]]},
+      {"id": "ar-22", "title": "2.2 · Structured error responses", "mins": 18, "t": 1,
+       "links": [["▶", "Watch Lesson 2.2 (8 min)", "https://youtu.be/Wuv38uT2NlY"], ["📖", "Study notes", "learn.html?track=ccar-f#d2"], ["📘", "Study guide", "read.html?doc=ccar-f/domains/02-tool-design-and-mcp.md"]]},
       {"id": "ar-d3", "title": "Domain 3 · Claude Code configuration and workflows (notes; videos to come)", "mins": 50, "t": 2,
        "links": [["📖", "Study notes", "learn.html?track=ccar-f#d3"], ["📘", "Study guide", "read.html?doc=ccar-f/domains/03-claude-code-configuration.md"], ["❓", "Worked questions Q5 and Q6", "read.html?doc=ccar-f/practice/episode-questions.md"], ["🃏", "Flashcards", "flashcards.html?track=ccar-f&topic=2"]]},
       {"id": "ar-d4", "title": "Domain 4 · Prompt engineering and structured output (notes; videos to come)", "mins": 50, "t": 3,

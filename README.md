@@ -15,7 +15,7 @@ Built alongside the **[CCAO-F Exam Prep video series](https://www.youtube.com/pl
 | **Claude Certified Associate – Foundations (CCAO-F)** | Complete | [`ccao-f/`](ccao-f/) — study notes for the six domains and 21 skills of the guide that applies from 7 December 2026, 7 study guides, 38 practice questions, recap deck, video series |
 | **Claude Certified Developer – Foundations (CCDV-F)** | Complete | [`ccdv-f/`](ccdv-f/) — episode index, video series, 30-question mock exam; runnable code per episode in [chittychat-studio/ccdvf-course](https://github.com/chittychat-studio/ccdvf-course) |
 | Claude Certified Developer – Professional (CCDV-P) | Study notes, flashcards and mock exam live; videos being recorded | [`ccdv-p/`](ccdv-p/): eight domains, 25 lessons, on the exam guide v1.0 (November 2026) |
-| **Claude Certified Architect – Foundations (CCAR-F)** | Notes complete; videos in progress | [`ccar-f/`](ccar-f/) — 5 domain study guides, notes for all 30 task statements, 10 worked questions, 30-question mock exam, 6 videos so far, and a runnable build for lessons 1.1 and 1.3 (free mock mode, offline tests) |
+| **Claude Certified Architect – Foundations (CCAR-F)** | Notes complete; videos in progress | [`ccar-f/`](ccar-f/) — 5 domain study guides, notes for all 30 task statements, 10 worked questions, 30-question mock exam, 9 videos so far, and a runnable build for lessons 1.1 and 1.3 (free mock mode, offline tests) |
 | Claude Certified Architect – Professional (CCAR-P) | Study notes, flashcards and mock exam live; videos being recorded | [`ccar-p/`](ccar-p/): seven domains, 39 skills, on the guide that applies from 7 December 2026 |
 
 Each certification gets its own top-level folder with the same shape: `domains/` study notes, `practice/` questions and mock exams, `assets/` printable material, and a README mapping everything to the companion videos. The developer track is code-first, so its runnable builds live in a separate companion repo and `ccdv-f/` maps each episode to them.
@@ -39,7 +39,7 @@ Exam format, registration, and validity details: [`ccao-f/exam-logistics.md`](cc
 ## Start here (CCAR-F)
 
 1. **Read** the [CCAR-F overview](ccar-f/) for the lesson-to-video map and the six exam scenarios in [exam-logistics.md](ccar-f/exam-logistics.md).
-2. **Study** each task statement in the [study notes](https://certprep.cardzo.co.in/learn.html?track=ccar-f), and **watch** the lesson where a video exists: the [playlist](https://www.youtube.com/playlist?list=PLAn8gbZHOszE) has 6 videos so far (an introduction and all seven Domain 1 task statements).
+2. **Study** each task statement in the [study notes](https://certprep.cardzo.co.in/learn.html?track=ccar-f), and **watch** the lesson where a video exists: the [playlist](https://www.youtube.com/playlist?list=PLAn8gbZHOszE) has 9 videos so far (an introduction, all seven Domain 1 task statements, and three for Domain 2).
 3. **Answer** the [worked questions](ccar-f/practice/episode-questions.md) cold, two per domain.
 4. **Test yourself** with the [30-question mock exam](ccar-f/practice/mock-exam.md) ([interactive version](https://certprep.cardzo.co.in/ccar-f/practice/mock-exam-player.html)).
 

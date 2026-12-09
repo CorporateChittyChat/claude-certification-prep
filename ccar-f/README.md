@@ -2,7 +2,7 @@
 
 Study material for Anthropic's architect-track Claude certification. The [CCAO-F track](../ccao-f/) is for people who use Claude at work without writing code, and the [CCDV-F track](../ccdv-f/) is for people who build with it. This one is for people who design the system: agent loops, multi-agent orchestration, tools and MCP, Claude Code for a team, structured output and reliability.
 
-The notes follow Anthropic's exam guide: five domains and 30 task statements, one lesson per task statement. The video series is being released lesson by lesson. Six videos are out so far, covering the introduction and all of Domain 1. Every task statement has written notes whether or not its video exists yet.
+The notes follow Anthropic's exam guide: five domains and 30 task statements, one lesson per task statement. The video series is being released lesson by lesson. Nine videos are out so far: the introduction, all of Domain 1, and three for Domain 2 (an overview of 2.1 to 2.5, 2.1 with 2.3, and 2.2). Every task statement has written notes whether or not its video exists yet.
 
 > Independent study material. Not affiliated with, endorsed by or approved by Anthropic. All practice questions are original, written for this project. None are from the real exam. Exam details change; confirm the current exam guide before you book.
 
@@ -14,7 +14,7 @@ The foundations exams ask whether you can use Claude well. This one asks whether
 
 - **Study notes:** [learn.html?track=ccar-f](https://certprep.cardzo.co.in/learn.html?track=ccar-f) — every task statement with its lesson, decision tables, what to know and the exam traps.
 - **Journey:** [path.html?track=ccar-f](https://certprep.cardzo.co.in/path.html?track=ccar-f) — the lessons in order with time estimates, readiness and the completion certificate.
-- **Videos:** [CCAR-F playlist](https://www.youtube.com/playlist?list=PLAn8gbZHOszE) — 6 videos so far.
+- **Videos:** [CCAR-F playlist](https://www.youtube.com/playlist?list=PLAn8gbZHOszE) — 9 videos so far.
 - **Exam facts:** [exam-logistics.md](exam-logistics.md) and [exam-tips.md](exam-tips.md).
 
 ## Domains, guides and videos
@@ -22,7 +22,7 @@ The foundations exams ask whether you can use Claude well. This one asks whether
 | Domain | Weight | Study guide | Videos out so far |
 |---|---|---|---|
 | 1. Agentic Architecture & Orchestration | 27% | [01-agentic-architecture.md](domains/01-agentic-architecture.md) | All seven task statements: 1.1, 1.2, 1.3, 1.4 with 1.5, and 1.6 with 1.7 |
-| 2. Tool Design & MCP Integration | 18% | [02-tool-design-and-mcp.md](domains/02-tool-design-and-mcp.md) | Not yet |
+| 2. Tool Design & MCP Integration | 18% | [02-tool-design-and-mcp.md](domains/02-tool-design-and-mcp.md) | An overview of all five task statements, 2.1 with 2.3, and 2.2 |
 | 3. Claude Code Configuration & Workflows | 20% | [03-claude-code-configuration.md](domains/03-claude-code-configuration.md) | Not yet |
 | 4. Prompt Engineering & Structured Output | 20% | [04-prompt-engineering-and-structured-output.md](domains/04-prompt-engineering-and-structured-output.md) | Not yet |
 | 5. Context Management & Reliability | 15% | [05-context-management-and-reliability.md](domains/05-context-management-and-reliability.md) | Not yet |
@@ -39,7 +39,11 @@ The foundations exams ask whether you can use Claude well. This one asks whether
 | 1.5 | Agent SDK hooks: intercepting calls and normalising tool results | [Watch (8 min)](https://youtu.be/hzUY5_b5FcU), shared with 1.4 | — |
 | 1.6 | Task decomposition | [Watch (11 min)](https://youtu.be/EGyku36yqec), shared with 1.7 | — |
 | 1.7 | Session state, resumption and forking | [Watch (11 min)](https://youtu.be/EGyku36yqec), shared with 1.6 | — |
-| 2.1 to 2.5 | Tool interfaces, structured errors, tool distribution, MCP servers, built-in tools | Notes only for now | — |
+| 2.1 to 2.5 | Domain 2 overview: tool contracts, errors, scoping and MCP | [Watch (11 min)](https://youtu.be/LYwXRTEsmJI) | — |
+| 2.1 | Tool interfaces and descriptions | [Watch (10 min)](https://youtu.be/ISqMs35FzcM), shared with 2.3 | — |
+| 2.2 | Structured error responses | [Watch (8 min)](https://youtu.be/Wuv38uT2NlY) | — |
+| 2.3 | Tool distribution and tool_choice | [Watch (10 min)](https://youtu.be/ISqMs35FzcM), shared with 2.1 | — |
+| 2.4 and 2.5 | MCP servers, built-in tools | In the Domain 2 overview; no lesson video yet | — |
 | 3.1 to 3.6 | CLAUDE.md, commands and skills, path rules, plan mode, iterative refinement, CI/CD | Notes only for now | — |
 | 4.1 to 4.6 | Explicit criteria, few-shot, tool use and schemas, validation and retry, batch, multi-pass review | Notes only for now | — |
 | 5.1 to 5.6 | Context preservation, escalation, error propagation, codebase exploration, human review, provenance | Notes only for now | — |

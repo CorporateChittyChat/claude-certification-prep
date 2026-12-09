@@ -1178,10 +1178,25 @@ window.LEARN_DATA["ccar-f"] = {
    "code": "D2",
    "title": "Tool design and MCP integration",
    "w": 18,
-   "eps": "Study notes",
+   "eps": "Lessons 2.1 to 2.5",
    "t": 1,
    "summary": "How an agent comes to pick the right tool and recover when one fails: descriptions the model can choose from, error responses that say what to do next, small role-scoped tool sets with the right tool_choice, MCP servers wired at the right scope, and the built-in tool that fits each job.",
    "links": [
+    [
+     "▶",
+     "Watch Domain 2 overview ·Tool contracts, errors, scoping and MCP (11 min)",
+     "https://youtu.be/LYwXRTEsmJI"
+    ],
+    [
+     "▶",
+     "Watch Lessons 2.1 and 2.3 · Tool interfaces, distribution and tool_choice (10 min)",
+     "https://youtu.be/ISqMs35FzcM"
+    ],
+    [
+     "▶",
+     "Watch Lesson 2.2 · Structured error responses (8 min)",
+     "https://youtu.be/Wuv38uT2NlY"
+    ],
     [
      "📘",
      "Study guide",
