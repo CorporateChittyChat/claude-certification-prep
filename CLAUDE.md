@@ -42,7 +42,9 @@ have, in the same shape, and so nothing here ever drifts into claiming to be off
 
 ```
 theme.css               the palette (#FFFFFB #FFF1DC #FFD2A6 #EE9D44 #2A3446) and type scale; every page links it first
-site-nav.js             shared header on every page: cert picker, Journey · Learn · Videos · Flashcards · Mock exam
+site-nav.js             shared header on every page: cert picker, Journey · Learn · Videos · Flashcards · Mock exam;
+                        also the "Questions? Ask us in ChatGPT" pill (new tab to https://chatgpt.com/b/cardzo-co-in,
+                        which cannot be framed), left off flashcards.html; mock-exam players never load site-nav.js
 index.html              home: hero, "choose your certification" cards, five-step journey, FAQ (not affiliated), coffee
 path.html               Journey per track: step cards, outcomes, lessons, readiness, certificate (data in path-data.js)
 learn.html              Learn: study notes per track (data in learn-data-<track>.js), organised by the official exam guide

@@ -115,7 +115,23 @@ const TRACKS = {
     .sn-brand .sn-short{display:inline;}
     .sn-burger .sn-lbl{display:none;}
     .sn-menu{position:fixed; left:12px; right:12px; top:62px; min-width:0;}
-  }`;
+  }
+  /* "Questions? Ask us in ChatGPT": a pill at the bottom right. Below the header (20), the Learn pager (14) and the
+     Learn drawer (55/60); above it only the short-lived toasts. Only transform and opacity move. */
+  .cpc{position:fixed; right:max(16px, env(safe-area-inset-right, 0px)); bottom:calc(16px + env(safe-area-inset-bottom, 0px)); z-index:9; display:inline-flex; align-items:center; gap:9px; min-height:48px; box-sizing:border-box; padding:0 18px 0 14px; background:#2A3446; color:#fff; border:1px solid rgba(255,210,166,.55); border-radius:999px; font-family:inherit; font-size:15.5px; font-weight:700; line-height:1.2; text-decoration:none; box-shadow:0 6px 18px rgba(29,36,47,.22); animation:cpc-in .32s ease-out both; transition:transform .16s ease;}
+  .cpc svg{width:22px; height:22px; flex:none; color:#EE9D44;}
+  body.cpc-on footer::after{content:""; display:block; height:60px;}   /* room so the pill never sits on the disclaimer */
+  .cpc:hover{transform:translateY(-2px); border-color:#EE9D44;}
+  .cpc:focus-visible{outline:3px solid #EE9D44; outline-offset:3px;}
+  @keyframes cpc-in{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
+  @media (max-width:999.98px){ body:has(.pager) .cpc{bottom:calc(84px + env(safe-area-inset-bottom, 0px));} }
+  @media (max-width:479.98px){
+    .cpc{width:52px; height:52px; padding:0; justify-content:center;}
+    .cpc-lbl{display:none;}
+    .cpc svg{width:24px; height:24px;}
+  }
+  @media (prefers-reduced-motion:reduce){ .cpc{animation:none; transition:none;} .cpc:hover{transform:none;} }
+  @media print{ .cpc, body.cpc-on footer::after{display:none !important;} }`;
   const style = document.createElement("style");
   style.textContent = css;
   document.head.append(style);
@@ -300,4 +316,31 @@ const TRACKS = {
   inner.append(brand, pick, burger, links);
   bar.append(inner);
   host.replaceWith(bar);
+
+  /* Cardzo's public ChatGPT agent answers questions about the site. ChatGPT refuses to be framed, so this is a plain link
+     that opens a new tab. Left off the flashcards page so it never sits over the cards; the mock-exam players do not
+     load this file, so timed exams never show it either. */
+  if(page !== "flashcards"){
+    const chat = el("a", "cpc");
+    chat.href = "https://chatgpt.com/b/cardzo-co-in";
+    chat.target = "_blank";
+    chat.rel = "noopener";
+    chat.setAttribute("aria-label", "Questions? Ask us in ChatGPT (opens in a new tab)");
+    const bubble = document.createElementNS(NS, "svg");
+    bubble.setAttribute("viewBox", "0 0 24 24"); bubble.setAttribute("aria-hidden", "true"); bubble.setAttribute("focusable", "false");
+    bubble.setAttribute("fill", "none"); bubble.setAttribute("stroke", "currentColor"); bubble.setAttribute("stroke-width", "2");
+    bubble.setAttribute("stroke-linecap", "round"); bubble.setAttribute("stroke-linejoin", "round");
+    const outline = document.createElementNS(NS, "path");
+    outline.setAttribute("d", "M20.5 11.5a8.5 8.5 0 0 1-12.3 7.6L3.5 20.5l1.4-4.5A8.5 8.5 0 1 1 20.5 11.5z");
+    bubble.append(outline);
+    [8.2, 12, 15.8].forEach(x => {
+      const dot = document.createElementNS(NS, "circle");
+      dot.setAttribute("cx", x); dot.setAttribute("cy", "11.5"); dot.setAttribute("r", "1.1");
+      dot.setAttribute("fill", "currentColor"); dot.setAttribute("stroke", "none");
+      bubble.append(dot);
+    });
+    chat.append(bubble, el("span", "cpc-lbl", "Questions? Ask us in ChatGPT"));
+    document.body.append(chat);
+    document.body.classList.add("cpc-on");
+  }
 })();
