@@ -178,7 +178,7 @@ is India's (`window.CP_DRILL`, which index.html reuses); the drills Worker decid
 `C:\Users\Sandhya G\Claude\Claude Code\certprep-drills` (no GitHub remote) and are served only by the Cloudflare Worker
 after a Stripe or Razorpay payment is verified. Never copy drill questions, drill HTML or their explanations into this repo, its
 pages, flashcards or mocks. `.gitignore` blocks `*exam-drill*` and `drills/`.
-The site links to them in four places only: the hero's "Timed exam drills" button (to `#drills`), the "Timed drill"
+The site links to them in four places only: the hero's "Timed exam drill" dropdown (pick the exam, straight to that drill's pay page), the "Timed drill"
 link on each drill track's home card, the header's paid "Timed drill · US$9.99" button in site-nav.js (filled orange,
 to `https://drills.cardzo.co.in/buy/<track>` when the track has a drill, flagged `drill: true` in `TRACKS`, otherwise a
 menu of the four drills; it sits beside the outlined "Mock exam · Free" button so free and paid are never confused, and

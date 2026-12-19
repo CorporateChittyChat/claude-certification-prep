@@ -271,6 +271,14 @@
   details p{padding:0 0 18px; color:#3B3E55; max-width:72ch;}
   details p + p{margin-top:-6px;}
   details a{color:var(--orange-ink); font-weight:600;}
+  /* hero: pick the exam and go straight to its payment (placed after the FAQ's details rules, which it undoes) */
+  details.hdrill, details.hdrill[open]{position:relative; background:none; border:0; border-radius:0; padding:0; box-shadow:none;}
+  .hdrill summary.btn{display:inline-flex; justify-content:center; padding:13px 22px; font-size:17px; color:#fff; min-height:0; user-select:none;}
+  .hdrill summary::after, details.hdrill[open] summary::after{content:none;}
+  .hdrill-menu{position:absolute; top:calc(100% + 8px); left:0; z-index:20; min-width:100%; background:#fff; border-radius:12px; padding:6px; box-shadow:0 12px 32px rgba(0,0,0,.35);}
+  details.hdrill .hdrill-menu a{display:block; padding:12px 14px; border-radius:8px; color:var(--ink); font-weight:400; text-decoration:none; white-space:nowrap; font-size:17px;}
+  .hdrill-menu a:hover, .hdrill-menu a:focus-visible{background:var(--cream);}
+  @media (max-width:760px){ details.hdrill{width:100%;} .hdrill summary.btn{width:100%; min-height:46px;} .hdrill-menu{position:static; margin-top:8px;} }
 
   /* support */
   .teams{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:28px; align-items:center; background:var(--slate-deep); color:#fff; border-radius:20px; padding:32px 36px;}
@@ -353,7 +361,15 @@
       <p class="lead">Notes for every exam-guide skill, videos, flashcards and timed mock exams. All five Claude certifications are live: Associate, Developer and Architect at Foundations level, Developer and Architect at Professional level. GitHub Foundations and Python are next.</p>
       <div class="cta">
         <a class="btn primary" href="#certs">Choose your certification</a>
-        <a class="btn ghost" href="#drills">Timed exam drills · <span data-drill-price>US$9.99</span></a>
+        <details class="hdrill">
+          <summary class="btn ghost">Timed exam drill · <span data-drill-price>US$9.99</span> <span aria-hidden="true">▾</span></summary>
+          <div class="hdrill-menu">
+            <a href="https://drills.cardzo.co.in/buy/ccdv-f"><b>CCDV-F</b> Developer</a>
+            <a href="https://drills.cardzo.co.in/buy/ccdv-p"><b>CCDV-P</b> Developer Pro</a>
+            <a href="https://drills.cardzo.co.in/buy/ccar-f"><b>CCAR-F</b> Architect</a>
+            <a href="https://drills.cardzo.co.in/buy/ccar-p"><b>CCAR-P</b> Architect Pro</a>
+          </div>
+        </details>
       </div>
       <div class="stats" id="facts"></div>
     </div>
@@ -551,7 +567,8 @@ const heroBadges = document.getElementById("heroBadges");
 const DRILLS = ["ccdv-f", "ccdv-p", "ccar-f", "ccar-p"];
 /* the rupee price and checkout for visitors in India, as site-nav.js worked it out */
 document.querySelectorAll("[data-drill-price]").forEach(n => { n.textContent = CP_DRILL.price; });
-document.querySelectorAll(".drills-list a").forEach(a => { a.href = CP_DRILL.url(a.href.split("/").pop()); });
+document.querySelectorAll(".drills-list a, .hdrill-menu a").forEach(a => { a.href = CP_DRILL.url(a.href.split("/").pop()); });
+document.addEventListener("click", e => { const d = document.querySelector(".hdrill"); if(d.open && !d.contains(e.target)) d.open = false; });
 
 const grid = document.getElementById("certGrid");
 let totals = { notes: 0, traps: 0, cards: 0, videos: 0 };
