@@ -46,7 +46,8 @@ The foundations exams ask whether you can use Claude well. This one asks whether
 | 2.4 and 2.5 | MCP servers, built-in tools | In the Domain 2 overview; no lesson video yet | — |
 | 3.1 to 3.6 | CLAUDE.md, commands and skills, path rules, plan mode, iterative refinement, CI/CD | Notes only for now | — |
 | 4.1 to 4.6 | Explicit criteria, few-shot, tool use and schemas, validation and retry, batch, multi-pass review | Notes only for now | — |
-| 5.1 to 5.6 | Context preservation, escalation, error propagation, codebase exploration, human review, provenance | Notes only for now | — |
+| 5.1 to 5.3 | Context preservation, escalation and error propagation | Notes | — |
+| 5.4 to 5.6 | Codebase exploration, human review and provenance | Episode 17 | [Python lab and interactive quiz](builds/5-4-exploration-review-provenance/) |
 
 When a new video goes live, add it to `path-data.js` and `learn-data-ccar-f.js`, update the counts here, and re-check the playlist total (see the repository's CLAUDE.md, step 1).
 

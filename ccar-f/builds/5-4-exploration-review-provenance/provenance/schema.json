@@ -1,0 +1,32 @@
+{
+  "type": "object",
+  "required": [
+    "claim",
+    "sourceUrl",
+    "documentName",
+    "relevantExcerpt",
+    "publicationDate"
+  ],
+  "properties": {
+    "claim": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceUrl": {
+      "type": "string",
+      "minLength": 1
+    },
+    "documentName": {
+      "type": "string",
+      "minLength": 1
+    },
+    "relevantExcerpt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "publicationDate": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

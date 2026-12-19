@@ -1,0 +1,56 @@
+python -m exploration.coordinator --crash-after 1
+{'keyFindings': 'OrderService 87% vs RefundProcessor 12% (made-up teaching data)', 'filePaths': ['src/tests/order.test.ts', 'src/tests/refund.test.ts'], 'classNames': ['OrderRepository', 'RefundProcessor']}
+Simulated crash. Resume from manifest.
+
+python -m exploration.coordinator --resume
+{'keyFindings': 'RefundController → RefundProcessor → OrderService.getOrderWithItems() → OrderRepository → Postgres', 'filePaths': ['src/controllers/refund.ts', 'src/services/refund.ts'], 'classNames': ['OrderService', 'PaymentGateway', 'RefundController', 'RefundProcessor']}
+{'keyFindings': 'PaymentGateway → Stripe API. Errors propagate without retries.', 'filePaths': ['src/gateways/payment.ts'], 'classNames': ['API', 'Error', 'Missing', 'PaymentGateway', 'Stripe']}
+
+python -m exploration.demo_degradation
+Attention simulation only. No model measurement.
+Question 6: follows the typical repository pattern
+Question 6: OrderRepository in src/repos/order.ts caches in findById
+
+python -m review.demo_new_layout
+Simulated validation {('standard', 'date', None): 0.9947872340425532, ('all', 'date', None): 0.9699666666666666, ('standard', 'amount', None): 0.9813475177304964, ('all', 'amount', None): 0.9564666666666667, ('standard', 'vendorName', None): 0.9775531914893617, ('all', 'vendorName', None): 0.9607666666666667, ('international', 'date', None): 0.465, ('international', 'amount', None): 0.515, ('international', 'vendorName', None): 0.6316666666666667, ('scan', 'date', None): 0.7422222222222222, ('scan', 'amount', None): 0.6933333333333334, ('scan', 'vendorName', None): 0.78, ('handwritten', 'date', None): 0.5773333333333334, ('handwritten', 'amount', None): 0.532, ('handwritten', 'vendorName', None): 0.7013333333333334} {('standard', 'date'): 0.9, ('standard', 'amount'): 0.9, ('standard', 'vendorName'): 0.9}
+Review next {'kind': 'international', 'field': 'date', 'value': 'label', 'confidence': 0.9, 'correct': True}
+('standard', 'date', 0.9) proportional 6 checked 30 new layout errors 0
+('standard', 'amount', 0.95) proportional 7 checked 30 new layout errors 0
+('standard', 'vendorName', 0.9) proportional 6 checked 30 new layout errors 0
+('standard', 'date', 0.99) proportional 6 checked 30 new layout errors 0
+('standard', 'amount', 0.9) proportional 6 checked 30 new layout errors 0
+('standard', 'vendorName', 0.95) proportional 6 checked 30 new layout errors 0
+('standard', 'date', 0.95) proportional 6 checked 30 new layout errors 0
+('standard', 'vendorName', 0.99) proportional 6 checked 30 new layout errors 0
+('standard', 'amount', 0.99) proportional 7 checked 30 new layout errors 30
+
+python -m provenance.synthesis
+CONTESTED / SINGLE SOURCE • Global renewable energy investment reached $495 billion in 2023 [1]
+CONTESTED / SINGLE SOURCE • Growth of 12% [2]
+CONTESTED / SINGLE SOURCE • Growth of 8% [3]
+## References
+[1] Example Energy Outlook 2024 • 2024-06-15 • https://example.com/energy-outlook-2024 • Total investment in renewable energy technologies reached approximately $495 billion in calendar year 2023, representing a 17% increase over 2022.
+[2] Example Energy Outlook 2024 • 2024-06-15 • https://example.com/energy-outlook-2024 • Calendar year 2023 growth reached 12%.
+[3] Example Market Review • 2024-03 • https://example.com/market-review-2024 • Growth from July 2022 through June 2023 reached 8%.
+{'measure': 'growth', 'values': [{'claim': 'Growth of 12%', 'sourceUrl': 'https://example.com/energy-outlook-2024', 'documentName': 'Example Energy Outlook 2024', 'relevantExcerpt': 'Calendar year 2023 growth reached 12%.', 'publicationDate': '2024-06-15'}, {'claim': 'Growth of 8%', 'sourceUrl': 'https://example.com/market-review-2024', 'documentName': 'Example Market Review', 'relevantExcerpt': 'Growth from July 2022 through June 2023 reached 8%.', 'publicationDate': '2024-03'}], 'possibleExplanation': 'Check reporting periods, methods and audit status.', 'decisionOwner': 'coordinator'} {'measure': 'annualRevenue', 'values': [{'value': '$4.2M', 'source': 'Annual report', 'basis': 'audited, fiscal year ending December'}, {'value': '$3.8M', 'source': 'Quarterly filing', 'basis': 'preliminary, calendar year'}], 'possibleExplanation': 'Check reporting periods, methods and audit status.', 'decisionOwner': 'coordinator'}
+|Year|Investment ($B)|
+|---|---|
+|2021|366|
+|2022|423|
+|2023|495|
+A policy change slowed new projects.
+- model
+- max_tokens
+
+python -m unittest discover -v
+test_links (tests.test_lesson.TestLesson.test_links) ... ok
+test_minimum (tests.test_lesson.TestLesson.test_minimum) ... ok
+test_notes (tests.test_lesson.TestLesson.test_notes) ... ok
+test_override (tests.test_lesson.TestLesson.test_override) ... ok
+test_priority (tests.test_lesson.TestLesson.test_priority) ... ok
+test_time (tests.test_lesson.TestLesson.test_time) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+OK
