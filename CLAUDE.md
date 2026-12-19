@@ -171,6 +171,11 @@ Do these in order; the home page counts and the readiness maths depend on the da
 Commit on `main` and push; one commit per coherent change with a title line and a body that says what changed and why
 in plain prose. End with `Co-Authored-By: Claude <model name> <noreply@anthropic.com>` when Claude wrote it.
 
+## The coffee link
+Every "Buy me a coffee" link points at `https://drills.cardzo.co.in/coffee`. The drills Worker sends visitors in India
+to a rupee page (Razorpay, Rs 99 by default, their own amount) and redirects everyone else to the Stripe coffee link
+(`COFFEE_STRIPE` in its `wrangler.toml`). `supporters.json` still counts Stripe coffees only.
+
 ## Paid exam drills
 The four paid exam drills (US$9.99 each through Stripe; ₹499 through Razorpay for buyers in India) are NOT part of
 this public repo. `site-nav.js` shows the rupee price and adds `?cur=inr` to the buy links when the browser's time zone
