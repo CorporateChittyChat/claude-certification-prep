@@ -7,7 +7,7 @@ import { utcDay, DRILL_TRACKS } from "./counts.mjs";
 const SITE = "https://certprep.cardzo.co.in";
 const INK = "#2A3446", MUTED = "#5D6078", ORANGE = "#EE9D44", CREAM = "#FFF1DC", PAPER = "#FFFFFB", LINE = "#EADFCF";
 const FONT = "Arial,Helvetica,sans-serif";
-const DRILL_PRICE = 9.99;
+const DRILL_PRICE = 9.99, DRILL_PRICE_INR = 499;
 const TRACK_NAMES = {
   "ccao-f": "CCAO-F Associate", "ccdv-f": "CCDV-F Developer", "ccdv-p": "CCDV-P Developer Pro", "ccar-f": "CCAR-F Architect",
   "ccar-p": "CCAR-P Architect Pro", "": "None picked",
@@ -23,13 +23,15 @@ export function esc(v) {
 
 const num = (n) => Number(n || 0).toLocaleString("en-GB");
 const usd = (n) => "US$" + (Math.round(n * 100) / 100).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+/** List-price income for `buy` drills, `inr` of them paid in rupees: "US$19.98 + ₹499". */
+const income = (buy, inr) => [buy > inr ? usd((buy - inr) * DRILL_PRICE) : "", inr ? "₹" + num(inr * DRILL_PRICE_INR) : ""].filter(Boolean).join(" + ");
 const plural = (n, one, many) => `${num(n)} ${n === 1 ? one : many}`;
 const dayName = (day, opts) => new Date(day + "T00:00:00Z").toLocaleDateString("en-GB", { timeZone: "UTC", ...opts });
 
 /** Sums the rows of one day, optionally for one track. */
 function totals(rows, day, track) {
   const t = { visit: 0, view: 0, learn: 0, tick: 0, flash: 0, video: 0, mock_start: 0, mock_done: 0, score: 0,
-    drill_view: 0, drill_buy: 0, drill_start: 0, drill_done: 0, drill_score: 0 };
+    drill_view: 0, drill_buy: 0, drill_buy_inr: 0, drill_start: 0, drill_done: 0, drill_score: 0 };
   for (const r of rows) {
     if (r.day !== day || (track !== undefined && r.track !== track)) continue;
     if (r.ev in t) t[r.ev] += r.n;
@@ -52,13 +54,13 @@ export function buildReport(rows, day) {
   for (let i = 13; i >= 0; i--) {
     const d = utcDay(new Date(day + "T00:00:00Z"), -i);
     const t = totals(rows, d);
-    trend.push({ day: d, visitors: t.visit, mocks: t.mock_done, bought: t.drill_buy });
+    trend.push({ day: d, visitors: t.visit, mocks: t.mock_done, bought: t.drill_buy, boughtInr: t.drill_buy_inr });
   }
   const drills = DRILL_TRACKS.map((t) => ({ track: t, ...totals(rows, day, t) }))
     .filter((x) => x.drill_view || x.drill_buy || x.drill_start || x.drill_done);
-  const bought14 = trend.reduce((a, x) => a + x.bought, 0);
+  const bought14 = trend.reduce((a, x) => a + x.bought, 0), inr14 = trend.reduce((a, x) => a + x.boughtInr, 0);
   return {
-    day, prev, today, before, tracks, trend, drills, bought14,
+    day, prev, today, before, tracks, trend, drills, bought14, inr14,
     pages: Object.entries(pages).map(([page, n]) => ({ page, n })).sort((a, b) => b.n - a.n),
   };
 }
@@ -111,7 +113,7 @@ export function renderReport(r) {
     ["Videos opened", num(t.video), change(t.video, b.video, prevLabel)],
     ["Flashcard users", num(t.flash), change(t.flash, b.flash, prevLabel)],
     ["Lessons ticked", num(t.tick), change(t.tick, b.tick, prevLabel)],
-    ["Drills bought", num(t.drill_buy), t.drill_buy ? usd(t.drill_buy * DRILL_PRICE) + " at list price" : change(t.drill_buy, b.drill_buy, prevLabel)],
+    ["Drills bought", num(t.drill_buy), t.drill_buy ? income(t.drill_buy, t.drill_buy_inr) + " at list price" : change(t.drill_buy, b.drill_buy, prevLabel)],
     ["Drill attempts started", num(t.drill_start), change(t.drill_start, b.drill_start, prevLabel)],
     ["Drill attempts finished", num(t.drill_done), t.drillAvg === null ? change(t.drill_done, b.drill_done, prevLabel) : "average " + t.drillAvg + "%"],
   ];
@@ -128,7 +130,7 @@ export function renderReport(r) {
     : `<p style="font-family:${FONT};font-size:14px;color:${MUTED};margin:0">No study activity on this day.</p>`;
 
   const drillNote = `Last 14 days: ${plural(r.bought14, "drill", "drills")} bought` +
-    (r.bought14 ? `, about ${usd(r.bought14 * DRILL_PRICE)} at list price before Stripe fees.` : ".");
+    (r.bought14 ? `, about ${income(r.bought14, r.inr14)} at list price before payment fees.` : ".");
   const drillTable = (r.drills.length
     ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${PAPER};border:1px solid ${LINE};border-radius:10px">` +
       `<tr>${th("Drill", true)}${th("Buy page")}${th("Bought")}${th("Started")}${th("Finished")}${th("Avg")}</tr>` +

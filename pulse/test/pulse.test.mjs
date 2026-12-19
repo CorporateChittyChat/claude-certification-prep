@@ -198,3 +198,14 @@ test("the morning run sends yesterday once and marks it sent", async () => {
     assert.deepEqual([...sentDays], ["2026-12-07"]);
   } finally { globalThis.fetch = realFetch; }
 });
+
+test("drills paid in rupees through Razorpay are priced at Rs 499, the rest at the dollar price", () => {
+  assert.deepEqual(parseDrill("drill_buy_inr", "ccar-f"), { ev: "drill_buy_inr", track: "ccar-f", page: "", n: 1 });
+  const r = buildReport([...drillRows, { day: "2026-12-06", ev: "drill_buy_inr", track: "ccar-f", page: "", n: 1 },
+    { day: "2026-12-01", ev: "drill_buy_inr", track: "ccdv-f", page: "", n: 1 }], "2026-12-06");
+  assert.equal(r.today.drill_buy, 2); // a rupee sale is still one drill bought, not two
+  const { subject, html } = renderReport(r);
+  assert.match(subject, /2 drills bought$/);
+  assert.match(html, /Drills bought[\s\S]*US\$9\.99 \+ ₹499 at list price/);
+  assert.match(html, /Last 14 days: 3 drills bought, about US\$9\.99 \+ ₹998 at list price before payment fees\./);
+});

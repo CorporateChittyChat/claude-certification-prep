@@ -4,8 +4,9 @@
 export const EVENTS = ["view", "visit", "learn", "tick", "flash", "video", "mock_start", "mock_done"];
 export const TRACKS = ["", "ccao-f", "ccdv-f", "ccdv-p", "ccar-f", "ccar-p"];
 /* Counted by the certprep-drills Worker: its buy page shown, a purchase linked to an account (once per purchase),
-   an attempt started, an attempt finished (with its percentage score). */
-export const DRILL_EVENTS = ["drill_view", "drill_buy", "drill_start", "drill_done"];
+   an attempt started, an attempt finished (with its percentage score). A purchase paid in rupees through Razorpay is
+   counted under drill_buy and again under drill_buy_inr, so the report can price it at Rs 499. */
+export const DRILL_EVENTS = ["drill_view", "drill_buy", "drill_buy_inr", "drill_start", "drill_done"];
 export const DRILL_TRACKS = ["ccdv-f", "ccdv-p", "ccar-f", "ccar-p"];
 export const PAGES = ["", "home", "journey", "learn", "videos", "flashcards", "read", "mock", "404", "other"];
 

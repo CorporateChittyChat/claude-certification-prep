@@ -353,7 +353,7 @@
       <p class="lead">Notes for every exam-guide skill, videos, flashcards and timed mock exams. All five Claude certifications are live: Associate, Developer and Architect at Foundations level, Developer and Architect at Professional level. GitHub Foundations and Python are next.</p>
       <div class="cta">
         <a class="btn primary" href="#certs">Choose your certification</a>
-        <a class="btn ghost" href="#drills">Timed exam drills · US$9.99</a>
+        <a class="btn ghost" href="#drills">Timed exam drills · <span data-drill-price>US$9.99</span></a>
       </div>
       <div class="stats" id="facts"></div>
     </div>
@@ -391,7 +391,7 @@
       <div>
         <span class="label">Optional, paid</span>
         <h2>Timed exam drills</h2>
-        <p>Finished the free mock exam and want more? Each drill is a timed practice exam with new questions written for it, drawn fresh on every attempt and marked with explanations. US$9.99 each, tax included, for 30 days of unlimited attempts on any device where you sign in with the same email address. Everything else on this site stays free.</p>
+        <p>Finished the free mock exam and want more? Each drill is a timed practice exam with new questions written for it, drawn fresh on every attempt and marked with explanations. US$9.99 each, or ₹499 in India by UPI, card or netbanking, tax included, for 30 days of unlimited attempts on any device where you sign in with the same email address. Everything else on this site stays free.</p>
       </div>
       <div class="drills-list">
         <a class="btn primary" href="https://drills.cardzo.co.in/buy/ccdv-f">CCDV-F drill</a>
@@ -509,7 +509,7 @@
   </div>
 </footer>
 
-<script src="site-nav.js?v=2026121501"></script>
+<script src="site-nav.js?v=2026122001"></script>
 <script src="pulse.js?v=2026120901" defer></script>
 <script src="path-data.js?v=2026120901"></script>
 <script src="flashcards-data.js?v=2026120706"></script>
@@ -549,6 +549,9 @@ function badge(id, soon){
 }
 const heroBadges = document.getElementById("heroBadges");
 const DRILLS = ["ccdv-f", "ccdv-p", "ccar-f", "ccar-p"];
+/* the rupee price and checkout for visitors in India, as site-nav.js worked it out */
+document.querySelectorAll("[data-drill-price]").forEach(n => { n.textContent = CP_DRILL.price; });
+document.querySelectorAll(".drills-list a").forEach(a => { a.href = CP_DRILL.url(a.href.split("/").pop()); });
 
 const grid = document.getElementById("certGrid");
 let totals = { notes: 0, traps: 0, cards: 0, videos: 0 };
@@ -566,7 +569,7 @@ CERTS.forEach(c => {
       const li = el("li"), a = el("a"); a.href = h; a.textContent = t; li.append(a); ul.append(li);
     });
     if(DRILLS.includes(c.id)){
-      const li = el("li"), a = el("a", "drill", "Timed drill · US$9.99"); a.href = "https://drills.cardzo.co.in/buy/" + c.id; li.append(a); ul.append(li);
+      const li = el("li"), a = el("a", "drill", "Timed drill · " + CP_DRILL.price); a.href = CP_DRILL.url(c.id); li.append(a); ul.append(li);
     }
     card.append(ul);
   }

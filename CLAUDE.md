@@ -157,7 +157,7 @@ Do these in order; the home page counts and the readiness maths depend on the da
   it is rotated, update both, here with `pulse/set-resend-key.ps1`) and `REPORT_KEY` (kept in the gitignored
   `pulse/.report-key`), which unlocks `GET /preview?day=YYYY-MM-DD` and `POST /send?day=` as `Authorization: Bearer`.
 - Paid drills: the `certprep-drills` Worker reports `drill_view` (buy page shown to a non-owner), `drill_buy` (a
-  purchase linked to an account, once), `drill_start` and `drill_done` (with its percentage, summed as `drill_score`)
+  purchase linked to an account, once), `drill_start` and `drill_done` (with its percentage, summed as `drill_score`), plus `drill_buy_inr` beside `drill_buy` for a sale paid in rupees
   by calling the `DrillCounts` RPC entrypoint through its `PULSE` service binding. It has no URL and needs no secret,
   and only the event and the drill slug are passed. The report shows them as tiles, a "Timed exam drills" table and a
   14-day total, and puts "N drills bought" in the subject. Deploy `certprep-pulse` before `certprep-drills` when the
@@ -172,9 +172,11 @@ Commit on `main` and push; one commit per coherent change with a title line and 
 in plain prose. End with `Co-Authored-By: Claude <model name> <noreply@anthropic.com>` when Claude wrote it.
 
 ## Paid exam drills
-The four paid exam drills ($9.99 each) are NOT part of this public repo. Their questions live in the private folder
+The four paid exam drills (US$9.99 each through Stripe; ₹499 through Razorpay for buyers in India) are NOT part of
+this public repo. `site-nav.js` shows the rupee price and adds `?cur=inr` to the buy links when the browser's time zone
+is India's (`window.CP_DRILL`, which index.html reuses); the drills Worker decides the checkout by the visitor's country. Their questions live in the private folder
 `C:\Users\Sandhya G\Claude\Claude Code\certprep-drills` (no GitHub remote) and are served only by the Cloudflare Worker
-after a Stripe payment is verified. Never copy drill questions, drill HTML or their explanations into this repo, its
+after a Stripe or Razorpay payment is verified. Never copy drill questions, drill HTML or their explanations into this repo, its
 pages, flashcards or mocks. `.gitignore` blocks `*exam-drill*` and `drills/`.
 The site links to them in four places only: the hero's "Timed exam drills" button (to `#drills`), the "Timed drill"
 link on each drill track's home card, the header's paid "Timed drill · US$9.99" button in site-nav.js (filled orange,

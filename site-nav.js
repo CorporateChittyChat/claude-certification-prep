@@ -239,6 +239,13 @@ const TRACKS = {
   // Two calls to action, told apart at a glance: the free mock exam (outlined, "Free" tag) and the paid timed drill
   // (filled, price tag). The drill button goes straight to that drill's pay page; no sign-in comes before paying.
   const DRILL = "https://drills.cardzo.co.in/buy/";
+  // Visitors on India's clock see the rupee price and land on the Razorpay (UPI) checkout; everyone else sees dollars
+  // and Stripe. Read from the browser's time zone, so nothing is looked up or sent. index.html uses the same two values.
+  let india = false;
+  try { india = /^Asia\/(Kolkata|Calcutta)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone); } catch(e) {}
+  const PRICE = india ? "₹499" : "US$9.99";
+  const drillUrl = id => DRILL + id + (india ? "?cur=inr" : "");
+  window.CP_DRILL = { price: PRICE, url: drillUrl };
   const fullName = t => t.full || "Claude Certified " + t.name + " – Foundations";
   const ctaLabel = (b, text, tag) => { b.append(document.createTextNode(text), el("span", "sn-tag", tag)); };
   const dropdown = (cls, text, tag, aria, items) => {
@@ -276,19 +283,19 @@ const TRACKS = {
   }
   if(track && TRACKS[track].drill){
     const paid = el("a", "sn-cta sn-paid");
-    ctaLabel(paid, "Timed drill", "US$9.99");
-    paid.href = DRILL + track;
-    paid.setAttribute("aria-label", "Paid " + TRACKS[track].code + " timed drill, US$9.99");
+    ctaLabel(paid, "Timed drill", PRICE);
+    paid.href = drillUrl(track);
+    paid.setAttribute("aria-label", "Paid " + TRACKS[track].code + " timed drill, " + PRICE);
     ctas.append(paid);
   } else if(!track){
     const items = Object.entries(TRACKS).filter(([, t]) => t.drill).map(([id, t]) => {
-      const a = el("a"); a.href = DRILL + id;
-      a.append(el("b", "", t.code + " timed drill · US$9.99"), document.createTextNode(fullName(t)));
+      const a = el("a"); a.href = drillUrl(id);
+      a.append(el("b", "", t.code + " timed drill · " + PRICE), document.createTextNode(fullName(t)));
       a.addEventListener("click", remember(id));
       return a;
     });
     items.push(el("span", "sn-note", "Each drill: 30 days, unlimited attempts, timed like the real exam. Pay first, then open it from the link we email you."));
-    ctas.append(dropdown("sn-paid", "Timed drill", "US$9.99", "Paid timed drill, US$9.99, choose a certification", items));
+    ctas.append(dropdown("sn-paid", "Timed drill", PRICE, "Paid timed drill, " + PRICE + ", choose a certification", items));
   }
   links.append(ctas);
 
