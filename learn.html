@@ -458,7 +458,9 @@ function watchPanel(vids){
   }
   const title = el("span"), link = el("a", "", "YouTube \u2197"); link.target = "_blank"; link.rel = "noopener";
   const tabs = el("div", "tabs");
-  if(vids.length > 1) vids.forEach((v, j) => { const b = el("button", "", "Video " + (j + 1)); b.type = "button"; b.addEventListener("click", () => { cur = j; poster(); }); tabs.append(b); });
+  // a tab is named after the lessons its video covers ("1.4 and 1.5"), so a domain with shared videos does not look short of some
+  const tabName = (l, j) => { const m = /Lessons? (\d+\.\d+(?: (?:and|to) \d+\.\d+)?)/.exec(l); return m ? m[1] : /overview/i.test(l) ? "Overview" : "Video " + (j + 1); };
+  if(vids.length > 1) vids.forEach((v, j) => { const b = el("button", "", tabName(v.label, j)); b.type = "button"; b.title = v.label.replace(/^Watch\s*/, ""); b.addEventListener("click", () => { cur = j; poster(); }); tabs.append(b); });
   cap.append(title, tabs, link);
   box.append(frame, cap);
   poster();
