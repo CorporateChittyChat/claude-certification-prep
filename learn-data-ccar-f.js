@@ -129,6 +129,10 @@ window.LEARN_DATA["ccar-f"] = {
    "subs": [
     {
      "title": "1.1 · Agentic loops",
+     "video": [
+      "Watch Lesson 1.1 (39 min)",
+      "https://youtu.be/zWmoAmQ8yEc"
+     ],
      "w": null,
      "short": "Claude cannot run a tool; it asks, your code runs it and returns the result. The loop that does this is plain control flow in code, and the stop_reason field is the only signal that decides whether it runs again. Continue on 'tool_use', stop on 'end_turn'.",
      "terms": [
@@ -315,6 +319,10 @@ window.LEARN_DATA["ccar-f"] = {
     },
     {
      "title": "1.2 · Multi-agent orchestration: coordinator and subagents",
+     "video": [
+      "Watch Lesson 1.2 (31 min)",
+      "https://youtu.be/rN8Ca94FFv0"
+     ],
      "w": null,
      "short": "A coordinator sits at the hub and specialist subagents are the spokes. Every message goes through the coordinator, and each subagent starts with nothing but the prompt it is given. When a whole area is missing from the output, look at how the coordinator split the task.",
      "terms": [
@@ -462,6 +470,10 @@ window.LEARN_DATA["ccar-f"] = {
     },
     {
      "title": "1.3 · Subagent invocation, context passing and spawning",
+     "video": [
+      "Watch Lesson 1.3 (14 min)",
+      "https://youtu.be/5alGdyop_0g"
+     ],
      "w": null,
      "short": "The coordinator spawns subagents with the Task tool, which must be in its allowedTools. Whatever a subagent needs goes into its prompt in full, with each claim kept next to its source. Independent subagents are spawned in one response, and briefs state goals and quality criteria, not step-by-step procedures.",
      "terms": [
@@ -608,6 +620,10 @@ window.LEARN_DATA["ccar-f"] = {
     },
     {
      "title": "1.4 · Workflow enforcement and handoff",
+     "video": [
+      "Watch Lessons 1.4 and 1.5 (8 min)",
+      "https://youtu.be/hzUY5_b5FcU"
+     ],
      "w": null,
      "short": "A prompt can ask for an order of steps; only code can guarantee it. Where one failure costs money, security or compliance, block the downstream tool until the prerequisite has completed. Split multi-part requests, answer them in one reply, and hand a human a summary that stands on its own.",
      "terms": [
@@ -764,6 +780,10 @@ window.LEARN_DATA["ccar-f"] = {
     },
     {
      "title": "1.5 · Agent SDK hooks",
+     "video": [
+      "Watch Lessons 1.4 and 1.5 (8 min)",
+      "https://youtu.be/hzUY5_b5FcU"
+     ],
      "w": null,
      "short": "A hook is code that sits between the model and its tools. Intercepting the outgoing call lets you block or redirect an action before it happens; a PostToolUse hook lets you clean the result before the model reads it. Use hooks when a rule must hold every time.",
      "terms": [
@@ -915,6 +935,10 @@ window.LEARN_DATA["ccar-f"] = {
     },
     {
      "title": "1.6 · Task decomposition strategies",
+     "video": [
+      "Watch Lessons 1.6 and 1.7 (11 min)",
+      "https://youtu.be/EGyku36yqec"
+     ],
      "w": null,
      "short": "Use a fixed chain of prompts when the steps are known, and let the plan adapt when the scope is not. For many files, review each one in its own pass and then run a separate cross-file pass, because one big pass spreads attention too thin.",
      "terms": [
@@ -1039,6 +1063,10 @@ window.LEARN_DATA["ccar-f"] = {
     },
     {
      "title": "1.7 · Session state, resumption and forking",
+     "video": [
+      "Watch Lessons 1.6 and 1.7 (11 min)",
+      "https://youtu.be/EGyku36yqec"
+     ],
      "w": null,
      "short": "A session keeps every tool result it ever saw, including ones that are now out of date. Resume when the context is still mostly valid, fork to compare alternatives from a sound baseline, and start a new session with a structured summary when the old results are stale.",
      "terms": [
@@ -1198,6 +1226,11 @@ window.LEARN_DATA["ccar-f"] = {
      "https://youtu.be/Wuv38uT2NlY"
     ],
     [
+     "▶",
+     "Watch Lessons 2.4 and 2.5 · MCP servers and built-in tools (12 min)",
+     "https://youtu.be/LxcBuF6cUhA"
+    ],
+    [
      "📘",
      "Study guide",
      "read.html?doc=ccar-f/domains/02-tool-design-and-mcp.md"
@@ -1213,6 +1246,10 @@ window.LEARN_DATA["ccar-f"] = {
    "subs": [
     {
      "title": "2.1 · Tool interfaces and descriptions",
+     "video": [
+      "Watch Lessons 2.1 and 2.3 (10 min)",
+      "https://youtu.be/ISqMs35FzcM"
+     ],
      "w": null,
      "short": "The model chooses a tool by reading its description, so a thin description is a selection bug. Say what the tool does, what it takes, what it returns, where it stops and when to use its neighbour instead. Rename, split and a system-prompt review come after that.",
      "terms": [
@@ -1384,6 +1421,10 @@ window.LEARN_DATA["ccar-f"] = {
     },
     {
      "title": "2.2 · Structured error responses",
+     "video": [
+      "Watch Lesson 2.2 (8 min)",
+      "https://youtu.be/Wuv38uT2NlY"
+     ],
      "w": null,
      "short": "A failed tool call should tell the agent what kind of failure it was, whether sending the same call again can work, and what to do instead. The isError flag marks the result as a failure; category, retryable flag and a plain explanation carry the rest. A query that ran and found nothing is a success.",
      "terms": [
@@ -1582,6 +1623,10 @@ window.LEARN_DATA["ccar-f"] = {
     },
     {
      "title": "2.3 · Tool distribution and tool_choice",
+     "video": [
+      "Watch Lessons 2.1 and 2.3 (10 min)",
+      "https://youtu.be/ISqMs35FzcM"
+     ],
      "w": null,
      "short": "The more tools an agent holds, the less reliably it picks the right one, and tools outside its role get misused. Give each agent a small set scoped to its job, constrain generic tools, add a narrow cross-role tool for a frequent simple need, and use tool_choice to guarantee a tool call or a first step.",
      "terms": [
@@ -1781,6 +1826,10 @@ window.LEARN_DATA["ccar-f"] = {
     },
     {
      "title": "2.4 · MCP servers in Claude Code and agent workflows",
+     "video": [
+      "Watch Lessons 2.4 and 2.5 (12 min)",
+      "https://youtu.be/LxcBuF6cUhA"
+     ],
      "w": null,
      "short": "Shared MCP servers are configured in the project's .mcp.json, with ${VAR} expansion so no secret is committed; personal and experimental servers live in ~/.claude.json. All servers' tools are available together, resources expose catalogues so the agent need not explore, and a community server is the first choice for a standard integration.",
      "terms": [
@@ -1959,6 +2008,10 @@ window.LEARN_DATA["ccar-f"] = {
     },
     {
      "title": "2.5 · Built-in tools: Read, Write, Edit, Bash, Grep, Glob",
+     "video": [
+      "Watch Lessons 2.4 and 2.5 (12 min) · this skill starts at 5:40",
+      "https://youtu.be/LxcBuF6cUhA?t=340"
+     ],
      "w": null,
      "short": "Grep searches what files contain; Glob matches what files are called. Edit makes a targeted change by unique text match, with Read then Write as the fallback. Explore a codebase step by step from an entry point, and trace renamed exports before trusting a search.",
      "terms": [
@@ -2147,10 +2200,20 @@ window.LEARN_DATA["ccar-f"] = {
    "code": "D3",
    "title": "Claude Code configuration and workflows",
    "w": 20,
-   "eps": "Study notes",
+   "eps": "Lessons 3.1 to 3.6",
    "t": 2,
    "summary": "Where each instruction lives and when it loads: the CLAUDE.md levels, commands and skills, path-scoped rules, plan mode against direct execution, how to refine a result with evidence, and running Claude Code inside a CI pipeline.",
    "links": [
+    [
+     "▶",
+     "Watch Lessons 3.1 to 3.3 · CLAUDE.md, commands and skills, path rules (26 min)",
+     "https://youtu.be/FsKOIbR1WzM"
+    ],
+    [
+     "▶",
+     "Watch Lessons 3.4 to 3.6 · Plan mode, iterative refinement and CI/CD (30 min)",
+     "https://youtu.be/0i9JsoRGhE8"
+    ],
     [
      "📘",
      "Study guide",
@@ -2167,6 +2230,10 @@ window.LEARN_DATA["ccar-f"] = {
    "subs": [
     {
      "title": "3.1 · CLAUDE.md hierarchy, scope and modular files",
+     "video": [
+      "Watch Lessons 3.1 to 3.3 (26 min)",
+      "https://youtu.be/FsKOIbR1WzM"
+     ],
      "w": null,
      "short": "CLAUDE.md is read at three levels: user (only you), project (the whole team, through git) and directory (one folder). Put each instruction at the level of the people who need it, split large files with @ imports and .claude/rules/, and use /memory to see what a session loaded.",
      "terms": [
@@ -2332,6 +2399,10 @@ window.LEARN_DATA["ccar-f"] = {
     },
     {
      "title": "3.2 · Custom slash commands and skills",
+     "video": [
+      "Watch Lessons 3.1 to 3.3 (26 min)",
+      "https://youtu.be/FsKOIbR1WzM"
+     ],
      "w": null,
      "short": "Commands and skills in the repository are shared through git; the same folders under your home directory are personal. A skill's frontmatter can isolate its output (context: fork), limit its tools (allowed-tools) and ask for its argument (argument-hint). Skills are on demand; CLAUDE.md is always loaded.",
      "terms": [
@@ -2498,6 +2569,10 @@ window.LEARN_DATA["ccar-f"] = {
     },
     {
      "title": "3.3 · Path-specific rules",
+     "video": [
+      "Watch Lessons 3.1 to 3.3 (26 min)",
+      "https://youtu.be/FsKOIbR1WzM"
+     ],
      "w": null,
      "short": "A rule file in .claude/rules/ can carry YAML frontmatter with a paths field of glob patterns, so it loads only for matching files. That keeps irrelevant rules out of context and lets one file cover a file type scattered across many folders.",
      "terms": [
@@ -2619,6 +2694,10 @@ window.LEARN_DATA["ccar-f"] = {
     },
     {
      "title": "3.4 · Plan mode or direct execution",
+     "video": [
+      "Watch Lessons 3.4 to 3.6 (30 min) · this skill starts at 1:00",
+      "https://youtu.be/0i9JsoRGhE8?t=60"
+     ],
      "w": null,
      "short": "Use plan mode when the task is open: large-scale change, several valid approaches, an architectural decision, many files. Use direct execution when the task is closed: known change, clear scope. Combine them for migrations, and send noisy discovery to the Explore subagent.",
      "terms": [
@@ -2749,6 +2828,10 @@ window.LEARN_DATA["ccar-f"] = {
     },
     {
      "title": "3.5 · Iterative refinement",
+     "video": [
+      "Watch Lessons 3.4 to 3.6 (30 min) · this skill starts at 9:43",
+      "https://youtu.be/0i9JsoRGhE8?t=583"
+     ],
      "w": null,
      "short": "Match the technique to the problem: concrete input and output examples when prose is read inconsistently, tests first for complex changes, the interview pattern for unfamiliar domains. Send interacting problems in one message and independent ones in sequence.",
      "terms": [
@@ -2882,6 +2965,10 @@ window.LEARN_DATA["ccar-f"] = {
     },
     {
      "title": "3.6 · Claude Code in CI/CD pipelines",
+     "video": [
+      "Watch Lessons 3.4 to 3.6 (30 min) · this skill starts at 16:23",
+      "https://youtu.be/0i9JsoRGhE8?t=983"
+     ],
      "w": null,
      "short": "A pipeline has no keyboard, so run Claude Code with -p. Ask for JSON that follows a schema so a script can post findings. Give the run its project context through CLAUDE.md, review in a separate session from the one that wrote the code, and pass prior findings back in to avoid duplicates.",
      "terms": [
@@ -3117,10 +3204,20 @@ window.LEARN_DATA["ccar-f"] = {
    "code": "D4",
    "title": "Prompt engineering and structured output",
    "w": 20,
-   "eps": "Study notes",
+   "eps": "Lessons 4.1 to 4.6",
    "t": 3,
    "summary": "How to get output you can rely on: criteria the model can apply, a few examples with reasoning, a tool schema for the shape, validation and targeted retries for the meaning, batch processing for work nobody is waiting on, and independent, multi-pass review.",
    "links": [
+    [
+     "▶",
+     "Watch Lessons 4.1 to 4.3 · Explicit criteria, few-shot and schemas (31 min)",
+     "https://youtu.be/rsEmlAkrscM"
+    ],
+    [
+     "▶",
+     "Watch Lessons 4.4 to 4.6 · Validation and retry, batch, multi-pass review (29 min)",
+     "https://youtu.be/VkVqMaKbpsM"
+    ],
     [
      "📘",
      "Study guide",
@@ -3137,6 +3234,10 @@ window.LEARN_DATA["ccar-f"] = {
    "subs": [
     {
      "title": "4.1 · Explicit criteria",
+     "video": [
+      "Watch Lessons 4.1 to 4.3 (31 min) · this skill starts at 1:13",
+      "https://youtu.be/rsEmlAkrscM?t=73"
+     ],
      "w": null,
      "short": "A prompt improves precision when it names what to report, what to skip and what triggers each finding. Moods such as \"be conservative\" or \"only high-confidence findings\" change nothing. One noisy category costs trust in all of them, so switch it off while you repair it.",
      "terms": [
@@ -3286,6 +3387,10 @@ window.LEARN_DATA["ccar-f"] = {
     },
     {
      "title": "4.2 · Few-shot prompting",
+     "video": [
+      "Watch Lessons 4.1 to 4.3 (31 min) · this skill starts at 10:41",
+      "https://youtu.be/rsEmlAkrscM?t=641"
+     ],
      "w": null,
      "short": "When detailed instructions still give uneven output, show two to four targeted examples, each with the reasoning for the choice. Examples fix format drift, inconsistent calls on borderline cases and empty fields for data that sits in an unusual place. The reasoning is what lets the model generalise.",
      "terms": [
@@ -3433,6 +3538,10 @@ window.LEARN_DATA["ccar-f"] = {
     },
     {
      "title": "4.3 · Structured output with tool use and JSON schemas",
+     "video": [
+      "Watch Lessons 4.1 to 4.3 (31 min) · this skill starts at 19:10",
+      "https://youtu.be/rsEmlAkrscM?t=1150"
+     ],
      "w": null,
      "short": "Define an extraction tool whose input schema is the shape you want and read the data from the tool_use block: that removes JSON syntax errors. tool_choice decides whether a tool must be called. A schema cannot make the content right, so let fields be null, add \"unclear\" and \"other\", and validate meaning separately.",
      "terms": [
@@ -3604,6 +3713,10 @@ window.LEARN_DATA["ccar-f"] = {
     },
     {
      "title": "4.4 · Validation, retry and feedback loops",
+     "video": [
+      "Watch Lessons 4.4 to 4.6 (29 min) · this skill starts at 1:01",
+      "https://youtu.be/VkVqMaKbpsM?t=61"
+     ],
      "w": null,
      "short": "Schemas catch syntax; your code must catch meaning. On a validation failure, retry with the original document, the failed extraction and the specific error. A retry cannot produce information the source does not contain, so those cases go to null or to a person. Fields such as calculated_total, conflict_detected and detected_pattern make problems visible.",
      "terms": [
@@ -3750,6 +3863,10 @@ window.LEARN_DATA["ccar-f"] = {
     },
     {
      "title": "4.5 · Batch processing",
+     "video": [
+      "Watch Lessons 4.4 to 4.6 (29 min) · this skill starts at 11:01",
+      "https://youtu.be/VkVqMaKbpsM?t=661"
+     ],
      "w": null,
      "short": "The Message Batches API costs half as much and may take up to 24 hours, with no latency guarantee and no mid-request tool calls. Use it for work nobody is waiting on and keep blocking work synchronous. Match results by custom_id, resubmit only the failures with a change, and tune the prompt on a sample first.",
      "terms": [
@@ -3922,6 +4039,10 @@ window.LEARN_DATA["ccar-f"] = {
     },
     {
      "title": "4.6 · Multi-instance and multi-pass review",
+     "video": [
+      "Watch Lessons 4.4 to 4.6 (29 min) · this skill starts at 18:37",
+      "https://youtu.be/VkVqMaKbpsM?t=1117"
+     ],
      "w": null,
      "short": "A model reviewing its own work in the same session keeps the reasoning that produced it and tends to agree with itself. Use an independent instance that sees only the output. Split a large review into per-file passes and a separate cross-file integration pass. Have findings carry a confidence so review can be routed, and calibrate before relying on it.",
      "terms": [
@@ -4066,14 +4187,29 @@ window.LEARN_DATA["ccar-f"] = {
    "code": "D5",
    "title": "Context management and reliability",
    "w": 15,
-   "eps": "Study notes",
+   "eps": "Lessons 5.1 to 5.6",
    "t": 4,
    "summary": "What the model has in front of it and what happens when something goes wrong: keeping facts through long conversations, escalating for the right reasons, passing errors up with detail, exploring big codebases without losing findings, placing human reviewers where they count, and keeping every claim tied to its source.",
    "links": [
     [
+     "▶",
+     "Watch Lessons 5.1 to 5.3 · Context, escalation and error propagation (31 min)",
+     "https://youtu.be/LGQWVo2pxIo"
+    ],
+    [
+     "▶",
+     "Watch Lessons 5.4 to 5.6 · Codebase exploration, human review and provenance (35 min)",
+     "https://youtu.be/BgBaKGcwXkQ"
+    ],
+    [
      "📘",
      "Study guide",
      "read.html?doc=ccar-f/domains/05-context-management-and-reliability.md"
+    ],
+    [
+     "⌨",
+     "Build 5.4 to 5.6: exploration, review and provenance (Python, runs offline)",
+     "https://github.com/CorporateChittyChat/claude-certification-prep/tree/main/ccar-f/builds/5-4-exploration-review-provenance/"
     ]
    ],
    "highlights": [
@@ -4086,6 +4222,10 @@ window.LEARN_DATA["ccar-f"] = {
    "subs": [
     {
      "title": "5.1 · Preserving context in long conversations",
+     "video": [
+      "Watch Lessons 5.1 to 5.3 (31 min) · this skill starts at 1:13",
+      "https://youtu.be/LGQWVo2pxIo?t=73"
+     ],
      "w": null,
      "short": "Summarising a long conversation loses the exact figures a transaction depends on. Keep those in a structured case facts block that goes into every prompt and is never summarised, trim tool results before they enter the history, and put key findings at the start of long inputs.",
      "terms": [
@@ -4228,6 +4368,10 @@ window.LEARN_DATA["ccar-f"] = {
     },
     {
      "title": "5.2 · Escalation and resolving ambiguity",
+     "video": [
+      "Watch Lessons 5.1 to 5.3 (31 min) · this skill starts at 12:10",
+      "https://youtu.be/LGQWVo2pxIo?t=730"
+     ],
      "w": null,
      "short": "Hand over to a person when the customer asks for one, when the policy has a gap or needs an exception, or when the agent has tried and cannot make progress. Sentiment and the model's own confidence score are poor guides. When a lookup returns several matching customers, ask for another identifier.",
      "terms": [
@@ -4371,6 +4515,10 @@ window.LEARN_DATA["ccar-f"] = {
     },
     {
      "title": "5.3 · Error propagation across agents",
+     "video": [
+      "Watch Lessons 5.1 to 5.3 (31 min) · this skill starts at 20:20",
+      "https://youtu.be/LGQWVo2pxIo?t=1220"
+     ],
      "w": null,
      "short": "A subagent that fails tells the coordinator the failure type, what it attempted, any partial results and possible alternatives. It tries to recover locally first. A failed search and a search that found nothing are reported differently, and the final synthesis says where coverage is thin.",
      "terms": [
@@ -4532,6 +4680,10 @@ window.LEARN_DATA["ccar-f"] = {
     },
     {
      "title": "5.4 · Context in large codebase exploration",
+     "video": [
+      "Watch Lessons 5.4 to 5.6 (35 min) · this skill starts at 1:11",
+      "https://youtu.be/BgBaKGcwXkQ?t=71"
+     ],
      "w": null,
      "short": "In a long exploration the model starts describing typical patterns instead of the specific classes it found, because discovery output has buried its early findings. Keep findings in a scratchpad file, send noisy digging to subagents, summarise between phases, use /compact, and export state to a manifest so a crash does not cost the session.",
      "terms": [
@@ -4669,6 +4821,10 @@ window.LEARN_DATA["ccar-f"] = {
     },
     {
      "title": "5.5 · Human review and confidence calibration",
+     "video": [
+      "Watch Lessons 5.4 to 5.6 (35 min) · this skill starts at 12:15",
+      "https://youtu.be/BgBaKGcwXkQ?t=735"
+     ],
      "w": null,
      "short": "An overall accuracy figure can hide a document type or field that fails badly. Measure accuracy by document type and field, calibrate field-level confidence against labelled data, send the most uncertain items to reviewers, and keep sampling the automated high-confidence extractions.",
      "terms": [
@@ -4826,6 +4982,10 @@ window.LEARN_DATA["ccar-f"] = {
     },
     {
      "title": "5.6 · Provenance and uncertainty in synthesis",
+     "video": [
+      "Watch Lessons 5.4 to 5.6 (35 min) · this skill starts at 22:02",
+      "https://youtu.be/BgBaKGcwXkQ?t=1322"
+     ],
      "w": null,
      "short": "Every finding travels with its source, excerpt and date, and the synthesis agent keeps those links when it combines findings. When credible sources disagree, both values are reported with attribution. Dates stop a trend being mistaken for a contradiction, and each kind of content is rendered in the form that suits it.",
      "terms": [

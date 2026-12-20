@@ -133,6 +133,7 @@
   .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;}
   .chip{display:inline-flex; align-items:center; gap:6px; font-size:14.5px; font-weight:600; text-decoration:none; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:5px 10px; white-space:nowrap;}
   a.chip:hover{border-color:var(--orange); background:var(--cream);}
+  .skill-video{margin:0 0 16px;} .skill-video .chip{white-space:normal;}
 
   .hl{margin-top:22px; background:var(--cream); border:1px solid var(--peach); border-radius:var(--radius); padding:18px 22px;}
   .hl h3{font-size:17px; margin-bottom:10px; color:var(--slate-deep);}
@@ -404,7 +405,7 @@
 <script src="md-view.js?v=2026120705"></script>
 <script src="learn-data-ccao-f.js?v=2026120501"></script>
 <script src="learn-data-ccdv-f.js?v=2026120706"></script>
-<script src="learn-data-ccar-f.js?v=2026120901"></script>
+<script src="learn-data-ccar-f.js?v=2026122001"></script>
 <script src="learn-data-ccar-p.js?v=2026120706"></script>
 <script src="learn-data-ccdv-p.js?v=2026120706"></script>
 <script>
@@ -645,6 +646,9 @@ if(!T){
     if(s.w) h3.append(el("span", "weight sm", pct(s.w)));
     sec.append(h3);
     if(s.scope){ const sc = el("p", "scope"); sc.append(el("b", "", "Exam guide covers: "), document.createTextNode(s.scope)); sec.append(sc); }
+
+    // the video that teaches this skill (opens at the skill's own chapter when the data gives a start time)
+    if(s.video){ const vc = el("div", "chips skill-video"); const va = chip("\u25B6", s.video[0], s.video[1]); va.dataset.pulse = "video"; vc.append(va); sec.append(vc); }
 
     const grid = el("div", "subgrid"), main = el("div", "sg-main"), side = el("aside", "sg-side");
     grid.append(side, main); sec.append(grid);

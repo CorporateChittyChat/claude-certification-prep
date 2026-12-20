@@ -6,9 +6,10 @@ address; the old github.io links forward to it). The domain is vendor-neutral on
 added later as more tracks on the same site. Five tracks are live (CCAO-F, CCDV-F, CCDV-P, CCAR-F, CCAR-P); any new track must
 follow the same build. CCAR-P and CCDV-P launched on 7 December 2026 with notes, flashcards and the mock exam and no videos yet (CCDV-P lesson
 ids are `dp-..`, CCAR-P's `ap-..`); when their videos go live, add them the same way as CCAR-F's below and add a `playlist`
-to the track's `path-data.js` entry. CCAR-F's notes cover all 30 task statements while its videos are still being released: when a
-video goes live, add it to the lesson in `path-data.js`, to the domain's `links` in `learn-data-ccar-f.js` and to the
-table in `ccar-f/README.md`, then re-count against the playlist. These rules exist so a new track ships with everything the live tracks
+to the track's `path-data.js` entry. CCAR-F's notes and its 16 videos cover all 30 task statements (playlist counted on 20 December 2026): when a
+video is added or replaced, put it in the lesson in `path-data.js`, in the domain's `links` and the skill's `video`
+(`[label, url]`, with `?t=<seconds>` when the video has a chapter for that skill; learn.html shows it on the skill's page)
+in `learn-data-ccar-f.js` and in the table in `ccar-f/README.md`, then re-count against the playlist. These rules exist so a new track ships with everything the live tracks
 have, in the same shape, and so nothing here ever drifts into claiming to be official.
 
 ## Non-negotiables

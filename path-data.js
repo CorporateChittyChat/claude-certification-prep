@@ -1,7 +1,7 @@
 /* Learning-path data for path.html. Lesson fields: id, title, mins (estimated), links ([icon, label, url]),
    t = flashcard topic index in flashcards-data.js (for the weak-area readout), opt = optional (not needed for
    the certificate). examMap turns the mock exam's domain keys into flashcard topic indexes. Video lengths were
-   read from the playlists on 2026-10-23 (CCAR-F on 2026-12-09); reading and build times are estimates. */
+   read from the playlists on 2026-10-23 (CCAR-F on 2026-12-20); reading and build times are estimates. */
 window.PATH_DATA = {
 "ccao-f": {
   "title": "CCAO-F", "name": "Claude Certified Associate – Foundations",
@@ -118,7 +118,7 @@ window.PATH_DATA = {
     "Keep long-running work reliable: preserve key facts, escalate on the right triggers and report errors with context",
     "Trace every claim to its source and send low-confidence results to a person"
   ],
-  "prereqs": ["You have built with the Claude API, the Agent SDK, Claude Code or MCP; about six months helps", "About 9 hours in total, in lessons of 15 to 55 minutes", "Nothing to install for the notes; the two optional builds run free in mock mode"],
+  "prereqs": ["You have built with the Claude API, the Agent SDK, Claude Code or MCP; about six months helps", "About 12 hours in total, in lessons of 15 to 60 minutes", "Nothing to install for the notes; the three optional builds run free offline"],
   "examMap": {"Domain 1": 0, "Domain 2": 1, "Domain 3": 2, "Domain 4": 3, "Domain 5": 4},
   "sections": [
     {"title": "Before you start", "lessons": [
@@ -142,12 +142,20 @@ window.PATH_DATA = {
        "links": [["▶", "Watch Lessons 2.1 and 2.3 (10 min)", "https://youtu.be/ISqMs35FzcM"], ["📖", "Study notes", "learn.html?track=ccar-f#d2"], ["📘", "Study guide", "read.html?doc=ccar-f/domains/02-tool-design-and-mcp.md"]]},
       {"id": "ar-22", "title": "2.2 · Structured error responses", "mins": 18, "t": 1,
        "links": [["▶", "Watch Lesson 2.2 (8 min)", "https://youtu.be/Wuv38uT2NlY"], ["📖", "Study notes", "learn.html?track=ccar-f#d2"], ["📘", "Study guide", "read.html?doc=ccar-f/domains/02-tool-design-and-mcp.md"]]},
-      {"id": "ar-d3", "title": "Domain 3 · Claude Code configuration and workflows (notes; videos to come)", "mins": 50, "t": 2,
-       "links": [["📖", "Study notes", "learn.html?track=ccar-f#d3"], ["📘", "Study guide", "read.html?doc=ccar-f/domains/03-claude-code-configuration.md"], ["❓", "Worked questions Q5 and Q6", "read.html?doc=ccar-f/practice/episode-questions.md"], ["🃏", "Flashcards", "flashcards.html?track=ccar-f&topic=2"]]},
-      {"id": "ar-d4", "title": "Domain 4 · Prompt engineering and structured output (notes; videos to come)", "mins": 50, "t": 3,
-       "links": [["📖", "Study notes", "learn.html?track=ccar-f#d4"], ["📘", "Study guide", "read.html?doc=ccar-f/domains/04-prompt-engineering-and-structured-output.md"], ["❓", "Worked questions Q7 and Q8", "read.html?doc=ccar-f/practice/episode-questions.md"], ["🃏", "Flashcards", "flashcards.html?track=ccar-f&topic=3"]]},
-      {"id": "ar-d5", "title": "Domain 5 · Context management and reliability (notes; videos to come)", "mins": 45, "t": 4,
-       "links": [["📖", "Study notes", "learn.html?track=ccar-f#d5"], ["📘", "Study guide", "read.html?doc=ccar-f/domains/05-context-management-and-reliability.md"], ["❓", "Worked questions Q9 and Q10", "read.html?doc=ccar-f/practice/episode-questions.md"], ["🃏", "Flashcards", "flashcards.html?track=ccar-f&topic=4"]]}
+      {"id": "ar-24", "title": "2.4 and 2.5 · MCP servers and the built-in tools", "mins": 27, "t": 1,
+       "links": [["▶", "Watch Lessons 2.4 and 2.5 (12 min)", "https://youtu.be/LxcBuF6cUhA"], ["📖", "Study notes", "learn.html?track=ccar-f#d2"], ["📘", "Study guide", "read.html?doc=ccar-f/domains/02-tool-design-and-mcp.md"]]},
+      {"id": "ar-d3", "title": "3.1 to 3.3 · CLAUDE.md scope, commands and skills, path rules", "mins": 51, "t": 2,
+       "links": [["▶", "Watch Lessons 3.1 to 3.3 (26 min)", "https://youtu.be/FsKOIbR1WzM"], ["📖", "Study notes", "learn.html?track=ccar-f#d3"], ["📘", "Study guide", "read.html?doc=ccar-f/domains/03-claude-code-configuration.md"], ["❓", "Worked questions Q5 and Q6", "read.html?doc=ccar-f/practice/episode-questions.md"], ["🃏", "Flashcards", "flashcards.html?track=ccar-f&topic=2"]]},
+      {"id": "ar-34", "title": "3.4 to 3.6 · Plan mode, iterative refinement and CI/CD", "mins": 55, "t": 2,
+       "links": [["▶", "Watch Lessons 3.4 to 3.6 (30 min)", "https://youtu.be/0i9JsoRGhE8"], ["📖", "Study notes", "learn.html?track=ccar-f#d3"], ["📘", "Study guide", "read.html?doc=ccar-f/domains/03-claude-code-configuration.md"]]},
+      {"id": "ar-d4", "title": "4.1 to 4.3 · Explicit criteria, few-shot examples and schemas", "mins": 56, "t": 3,
+       "links": [["▶", "Watch Lessons 4.1 to 4.3 (31 min)", "https://youtu.be/rsEmlAkrscM"], ["📖", "Study notes", "learn.html?track=ccar-f#d4"], ["📘", "Study guide", "read.html?doc=ccar-f/domains/04-prompt-engineering-and-structured-output.md"], ["❓", "Worked questions Q7 and Q8", "read.html?doc=ccar-f/practice/episode-questions.md"], ["🃏", "Flashcards", "flashcards.html?track=ccar-f&topic=3"]]},
+      {"id": "ar-44", "title": "4.4 to 4.6 · Validation and retry, batch processing, multi-pass review", "mins": 54, "t": 3,
+       "links": [["▶", "Watch Lessons 4.4 to 4.6 (29 min)", "https://youtu.be/VkVqMaKbpsM"], ["📖", "Study notes", "learn.html?track=ccar-f#d4"], ["📘", "Study guide", "read.html?doc=ccar-f/domains/04-prompt-engineering-and-structured-output.md"]]},
+      {"id": "ar-d5", "title": "5.1 to 5.3 · Preserving context, escalation and error propagation", "mins": 53, "t": 4,
+       "links": [["▶", "Watch Lessons 5.1 to 5.3 (31 min)", "https://youtu.be/LGQWVo2pxIo"], ["📖", "Study notes", "learn.html?track=ccar-f#d5"], ["📘", "Study guide", "read.html?doc=ccar-f/domains/05-context-management-and-reliability.md"], ["❓", "Worked questions Q9 and Q10", "read.html?doc=ccar-f/practice/episode-questions.md"], ["🃏", "Flashcards", "flashcards.html?track=ccar-f&topic=4"]]},
+      {"id": "ar-54", "title": "5.4 to 5.6 · Codebase exploration, human review and provenance", "mins": 58, "t": 4,
+       "links": [["▶", "Watch Lessons 5.4 to 5.6 (35 min)", "https://youtu.be/BgBaKGcwXkQ"], ["📖", "Study notes", "learn.html?track=ccar-f#d5"], ["📘", "Study guide", "read.html?doc=ccar-f/domains/05-context-management-and-reliability.md"], ["⌨", "Build: 5-4-exploration-review-provenance (Python, runs offline)", "https://github.com/CorporateChittyChat/claude-certification-prep/tree/main/ccar-f/builds/5-4-exploration-review-provenance/"]]}
     ]},
     {"title": "Exam rehearsal", "lessons": [
       {"id": "ar-cards", "title": "All 53 flashcards, then the traps sheet", "mins": 25, "t": 5,
