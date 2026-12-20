@@ -781,8 +781,8 @@ window.LEARN_DATA["ccar-f"] = {
     {
      "title": "1.5 · Agent SDK hooks",
      "video": [
-      "Watch Lessons 1.4 and 1.5 (8 min)",
-      "https://youtu.be/hzUY5_b5FcU"
+      "Watch Lessons 1.4 and 1.5 (8 min) · this skill starts at 2:34",
+      "https://youtu.be/hzUY5_b5FcU?t=154"
      ],
      "w": null,
      "short": "A hook is code that sits between the model and its tools. Intercepting the outgoing call lets you block or redirect an action before it happens; a PostToolUse hook lets you clean the result before the model reads it. Use hooks when a rule must hold every time.",
@@ -1064,8 +1064,8 @@ window.LEARN_DATA["ccar-f"] = {
     {
      "title": "1.7 · Session state, resumption and forking",
      "video": [
-      "Watch Lessons 1.6 and 1.7 (11 min)",
-      "https://youtu.be/EGyku36yqec"
+      "Watch Lessons 1.6 and 1.7 (11 min) · this skill starts at 3:58",
+      "https://youtu.be/EGyku36yqec?t=238"
      ],
      "w": null,
      "short": "A session keeps every tool result it ever saw, including ones that are now out of date. Resume when the context is still mostly valid, fork to compare alternatives from a sound baseline, and start a new session with a structured summary when the old results are stale.",
@@ -1624,8 +1624,8 @@ window.LEARN_DATA["ccar-f"] = {
     {
      "title": "2.3 · Tool distribution and tool_choice",
      "video": [
-      "Watch Lessons 2.1 and 2.3 (10 min)",
-      "https://youtu.be/ISqMs35FzcM"
+      "Watch Lessons 2.1 and 2.3 (10 min) · this skill starts at 2:11",
+      "https://youtu.be/ISqMs35FzcM?t=131"
      ],
      "w": null,
      "short": "The more tools an agent holds, the less reliably it picks the right one, and tools outside its role get misused. Give each agent a small set scoped to its job, constrain generic tools, add a narrow cross-role tool for a frequent simple need, and use tool_choice to guarantee a tool call or a first step.",

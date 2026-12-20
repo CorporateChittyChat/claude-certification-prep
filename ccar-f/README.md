@@ -36,13 +36,13 @@ The foundations exams ask whether you can use Claude well. This one asks whether
 | 1.2 | Multi-agent orchestration: coordinator and subagents | [Watch (31 min)](https://youtu.be/rN8Ca94FFv0) | — |
 | 1.3 | Subagent invocation and context passing | [Watch (14 min)](https://youtu.be/5alGdyop_0g) | [`builds/1-3-subagent-context/`](builds/1-3-subagent-context/), with [practice questions](builds/1-3-subagent-context/practice-questions.md) |
 | 1.4 | Workflow enforcement and handoff | [Watch (8 min)](https://youtu.be/hzUY5_b5FcU), shared with 1.5 | — |
-| 1.5 | Agent SDK hooks: intercepting calls and normalising tool results | [Watch (8 min)](https://youtu.be/hzUY5_b5FcU), shared with 1.4 | — |
+| 1.5 | Agent SDK hooks: intercepting calls and normalising tool results | [Watch from 2:34](https://youtu.be/hzUY5_b5FcU?t=154), shared with 1.4 | — |
 | 1.6 | Task decomposition | [Watch (11 min)](https://youtu.be/EGyku36yqec), shared with 1.7 | — |
-| 1.7 | Session state, resumption and forking | [Watch (11 min)](https://youtu.be/EGyku36yqec), shared with 1.6 | — |
+| 1.7 | Session state, resumption and forking | [Watch from 3:58](https://youtu.be/EGyku36yqec?t=238), shared with 1.6 | — |
 | 2.1 to 2.5 | Domain 2 overview: tool contracts, errors, scoping and MCP | [Watch (11 min)](https://youtu.be/LYwXRTEsmJI) | — |
 | 2.1 | Tool interfaces and descriptions | [Watch (10 min)](https://youtu.be/ISqMs35FzcM), shared with 2.3 | — |
 | 2.2 | Structured error responses | [Watch (8 min)](https://youtu.be/Wuv38uT2NlY) | — |
-| 2.3 | Tool distribution and tool_choice | [Watch (10 min)](https://youtu.be/ISqMs35FzcM), shared with 2.1 | — |
+| 2.3 | Tool distribution and tool_choice | [Watch from 2:11](https://youtu.be/ISqMs35FzcM?t=131), shared with 2.1 | — |
 | 2.4 | MCP servers in Claude Code and agent workflows | [Watch (12 min)](https://youtu.be/LxcBuF6cUhA), shared with 2.5 | — |
 | 2.5 | Built-in tools: Read, Write, Edit, Bash, Grep, Glob | [Watch from 5:40](https://youtu.be/LxcBuF6cUhA?t=340), shared with 2.4 | — |
 | 3.1 | CLAUDE.md hierarchy, scope and modular files | [Watch from the start](https://youtu.be/FsKOIbR1WzM) (26 min video, shared with 3.2 and 3.3) | — |
@@ -64,7 +64,7 @@ The foundations exams ask whether you can use Claude well. This one asks whether
 | 5.5 | Human review and confidence calibration | [Watch from 12:15](https://youtu.be/BgBaKGcwXkQ?t=735) | — |
 | 5.6 | Provenance and uncertainty in synthesis | [Watch from 22:02](https://youtu.be/BgBaKGcwXkQ?t=1322) | — |
 
-The playlist was last counted on 20 December 2026: 16 videos. If a video is added or replaced, update `path-data.js`, the domain `links` and the skill's `video` in `learn-data-ccar-f.js`, and this table, then re-check the playlist total (see the repository's CLAUDE.md, step 1).
+The playlist was last counted on 20 December 2026: 16 videos, each checked against its captions for the task statements and start times shown here. If a video is added or replaced, update `path-data.js`, the domain `links` and the skill's `video` in `learn-data-ccar-f.js`, and this table, then re-check the playlist total (see the repository's CLAUDE.md, step 1).
 
 ## Running the builds
 
