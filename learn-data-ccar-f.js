@@ -2400,8 +2400,8 @@ window.LEARN_DATA["ccar-f"] = {
     {
      "title": "3.2 · Custom slash commands and skills",
      "video": [
-      "Watch Lessons 3.1 to 3.3 (26 min)",
-      "https://youtu.be/FsKOIbR1WzM"
+      "Watch Lessons 3.1 to 3.3 (26 min) · this skill starts at 11:08",
+      "https://youtu.be/FsKOIbR1WzM?t=668"
      ],
      "w": null,
      "short": "Commands and skills in the repository are shared through git; the same folders under your home directory are personal. A skill's frontmatter can isolate its output (context: fork), limit its tools (allowed-tools) and ask for its argument (argument-hint). Skills are on demand; CLAUDE.md is always loaded.",
@@ -2570,8 +2570,8 @@ window.LEARN_DATA["ccar-f"] = {
     {
      "title": "3.3 · Path-specific rules",
      "video": [
-      "Watch Lessons 3.1 to 3.3 (26 min)",
-      "https://youtu.be/FsKOIbR1WzM"
+      "Watch Lessons 3.1 to 3.3 (26 min) · this skill starts at 16:28",
+      "https://youtu.be/FsKOIbR1WzM?t=988"
      ],
      "w": null,
      "short": "A rule file in .claude/rules/ can carry YAML frontmatter with a paths field of glob patterns, so it loads only for matching files. That keeps irrelevant rules out of context and lets one file cover a file type scattered across many folders.",

@@ -45,9 +45,9 @@ The foundations exams ask whether you can use Claude well. This one asks whether
 | 2.3 | Tool distribution and tool_choice | [Watch (10 min)](https://youtu.be/ISqMs35FzcM), shared with 2.1 | — |
 | 2.4 | MCP servers in Claude Code and agent workflows | [Watch (12 min)](https://youtu.be/LxcBuF6cUhA), shared with 2.5 | — |
 | 2.5 | Built-in tools: Read, Write, Edit, Bash, Grep, Glob | [Watch from 5:40](https://youtu.be/LxcBuF6cUhA?t=340), shared with 2.4 | — |
-| 3.1 | CLAUDE.md hierarchy, scope and modular files | [Watch (26 min)](https://youtu.be/FsKOIbR1WzM), shared with 3.2 and 3.3 | — |
-| 3.2 | Custom slash commands and skills | [Watch (26 min)](https://youtu.be/FsKOIbR1WzM), shared with 3.1 and 3.3 | — |
-| 3.3 | Path-specific rules | [Watch (26 min)](https://youtu.be/FsKOIbR1WzM), shared with 3.1 and 3.2 | — |
+| 3.1 | CLAUDE.md hierarchy, scope and modular files | [Watch from the start](https://youtu.be/FsKOIbR1WzM) (26 min video, shared with 3.2 and 3.3) | — |
+| 3.2 | Custom slash commands and skills | [Watch from 11:08](https://youtu.be/FsKOIbR1WzM?t=668) | — |
+| 3.3 | Path-specific rules | [Watch from 16:28](https://youtu.be/FsKOIbR1WzM?t=988) | — |
 | 3.4 | Plan mode or direct execution | [Watch from 1:00](https://youtu.be/0i9JsoRGhE8?t=60) (30 min video, shared with 3.5 and 3.6) | — |
 | 3.5 | Iterative refinement | [Watch from 9:43](https://youtu.be/0i9JsoRGhE8?t=583) | — |
 | 3.6 | Claude Code in CI/CD pipelines | [Watch from 16:23](https://youtu.be/0i9JsoRGhE8?t=983) | — |
