@@ -177,6 +177,12 @@ Every "Buy me a coffee" link points at `https://drills.cardzo.co.in/coffee`. The
 to a rupee page (Razorpay, Rs 99 by default, their own amount) and redirects everyone else to the Stripe coffee link
 (`COFFEE_STRIPE` in its `wrangler.toml`). `supporters.json` still counts Stripe coffees only.
 
+Since 21 December 2026 the coffee link is hidden from visitors in India (Razorpay raised a problem with it); everyone
+else still sees it and pays in US dollars through Stripe. Every coffee block carries the class `cp-coffee`, each page
+with one has a one-line script straight after the theme.css link that puts `cp-in` on `<html>` when the browser's time
+zone is India's (the same test as `CP_DRILL` in site-nav.js), and theme.css hides `.cp-in .cp-coffee`. A new coffee
+link needs the class, and its page the script.
+
 ## Paid exam drills
 The four paid exam drills (US$9.99 each through Stripe; ₹499 through Razorpay for buyers in India) are NOT part of
 this public repo. `site-nav.js` shows the rupee price and adds `?cur=inr` to the buy links when the browser's time zone

@@ -190,7 +190,8 @@
  ]
 }
 </script>
-<link rel="stylesheet" href="theme.css?v=2026120501">
+<link rel="stylesheet" href="theme.css?v=2026122101">
+<script>/* visitors in India do not see the coffee link (theme.css hides .cp-coffee) */try{if(/^Asia\/(Kolkata|Calcutta)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone))document.documentElement.classList.add("cp-in")}catch(e){}</script>
 <style>
   *{box-sizing:border-box; margin:0; padding:0;}
   .wrap{max-width:var(--page-max); margin:0 auto; padding:0 var(--page-pad);}
@@ -488,7 +489,7 @@
   </div>
 </section>
 
-<section id="support">
+<section id="support" class="cp-coffee">
   <div class="wrap">
     <div class="coffee">
       <div class="cup" aria-hidden="true">☕</div>
@@ -498,7 +499,7 @@
       </div>
       <div class="coffee-cta">
         <a class="btn coffee-btn" href="https://drills.cardzo.co.in/coffee" target="_blank" rel="noopener">☕ Buy me a coffee</a>
-        <small>Optional · secure checkout by Stripe, or Razorpay in India</small>
+        <small>Optional · secure checkout by Stripe</small>
         <span class="supporters hidden" id="supporters"></span>
       </div>
     </div>

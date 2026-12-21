@@ -26,7 +26,8 @@
 <link rel="apple-touch-icon" href="../../icons/icon-192.png">
 <meta name="theme-color" content="#1D242F">
 <meta name="apple-mobile-web-app-title" content="Cert Prep">
-<link rel="stylesheet" href="../../theme.css?v=2026120501">
+<link rel="stylesheet" href="../../theme.css?v=2026122101">
+<script>/* visitors in India do not see the coffee link (theme.css hides .cp-coffee) */try{if(/^Asia\/(Kolkata|Calcutta)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone))document.documentElement.classList.add("cp-in")}catch(e){}</script>
 <style>
   /* palette tokens come from theme.css; these two are page-only names for palette colours */
   :root{ --orange-soft:var(--peach); --mark:var(--peach); }
@@ -306,7 +307,7 @@
   <div class="start-card">
     <h1 style="font-size:32px;">Results</h1>
     <div class="earned" id="earned"></div>
-    <p class="coffee-note">Found this mock exam useful? <a href="https://drills.cardzo.co.in/coffee" target="_blank" rel="noopener">☕ Buy me a coffee</a>.</p>
+    <p class="coffee-note cp-coffee">Found this mock exam useful? <a href="https://drills.cardzo.co.in/coffee" target="_blank" rel="noopener">☕ Buy me a coffee</a>.</p>
     <div class="score-line" id="scoreLine"></div>
     <div id="passNote" class="callout"></div>
     <div id="focusBox" class="focus"></div>

@@ -41,3 +41,6 @@ body{font-family:var(--font); background:var(--paper); color:var(--ink); font-si
 a{color:inherit;}
 ::selection{background:var(--peach);}
 :focus-visible{outline:3px solid var(--orange); outline-offset:2px;}
+
+/* The coffee link is hidden from visitors in India: each page with one sets .cp-in on <html> from the browser's time zone. */
+.cp-in .cp-coffee{display:none !important;}
